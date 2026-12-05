@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+import pytest
 from typer.testing import CliRunner
 
 from fastdocparse import __version__
@@ -175,6 +176,155 @@ def test_schema_from_text_success(tmp_path):
     saved = json.loads(output_path.read_text())
     assert saved["name"] == "ShipmentManifest"
 
+def test_schema_from_text_from_file_success(tmp_path):
+    description = 'Extract the "bill of lading" number.\nIt is required.'
+    description_path = tmp_path / "description.txt"
+    description_path.write_text(description, encoding="utf-8")
+    fake_schema = json.dumps({
+        "name": "ShipmentManifest",
+        "fields": [{
+            "name": "bill_of_lading",
+            "description": "B/L number",
+            "required": True,
+        }],
+    })
+    output_path = tmp_path / "generated.json"
+    mock_client = _mock_openai_returning(fake_schema)
+    with patch("fastdocparse.llm_client.OpenAI", return_value=mock_client):
+        result = runner.invoke(app, [
+            "schema-from-text",
+            "--from-file", str(description_path),
+            "--output", str(output_path),
+            "--api-key", "test-key",
+        ])
+    assert result.exit_code == 0, result.output
+
+    saved = json.loads(output_path.read_text())
+    assert saved["name"] == "ShipmentManifest"
+
+    mock_client.chat.completions.create.assert_called_once()
+    messages = mock_client.chat.completions.create.call_args.kwargs["messages"]
+    assert description in messages[0]["content"]
+
+def test_schema_from_text_rejects_both_inputs(tmp_path):
+    output_path = tmp_path / "generated.json"
+
+    with patch("fastdocparse.cli.LLMClient") as mock_client:
+        result = runner.invoke(app, [
+            "schema-from-text",
+            "Extract name",
+            "--from-file", str(tmp_path / "description.txt"),
+            "--output", str(output_path),
+        ])
+
+    assert result.exit_code == 1
+    assert "not both" in result.output
+    mock_client.assert_not_called()
+    assert not output_path.exists()
+
+def test_schema_from_text_rejects_missing_input(tmp_path):
+    output_path = tmp_path / "generated.json"
+
+    with patch("fastdocparse.cli.LLMClient") as mock_client:
+        result = runner.invoke(app, [
+            "schema-from-text",
+            "--output", str(output_path),
+        ])
+
+    assert result.exit_code == 1
+    assert "Provide an inline description or --from-file." in result.output
+    mock_client.assert_not_called()
+    assert not output_path.exists()
+
+def test_schema_from_text_rejects_missing_file(tmp_path):
+    output_path = tmp_path / "generated.json"
+
+    with patch("fastdocparse.cli.LLMClient") as mock_client:
+        result = runner.invoke(app, [
+            "schema-from-text",
+            "--from-file", str(tmp_path / "missing.txt"),
+            "--output", str(output_path),
+        ])
+
+    assert result.exit_code == 1
+    assert "Could not read description file:" in result.output
+    mock_client.assert_not_called()
+    assert not output_path.exists()
+
+@pytest.mark.parametrize("content", [
+    b"",
+    b"   \n\t",
+    b"\xef\xbb\xbf   \n\t",
+])
+def test_schema_from_text_rejects_empty_file(tmp_path, content):
+    description_path = tmp_path / "description.txt"
+    description_path.write_bytes(content)
+    output_path = tmp_path / "generated.json"
+
+    with patch("fastdocparse.cli.LLMClient") as mock_client:
+        result = runner.invoke(app, [
+            "schema-from-text",
+            "--from-file", str(description_path),
+            "--output", str(output_path),
+        ])
+
+    assert result.exit_code == 1
+    assert "Description file must not be empty." in result.output
+    mock_client.assert_not_called()
+    assert not output_path.exists()
+
+def test_schema_from_text_rejects_invalid_encoding(tmp_path):
+    description_path = tmp_path / "description.txt"
+    description_path.write_bytes(b"\xff\xfe")
+    output_path = tmp_path / "generated.json"
+
+    with patch("fastdocparse.cli.LLMClient") as mock_client:
+        result = runner.invoke(app, [
+            "schema-from-text",
+            "--from-file", str(description_path),
+            "--output", str(output_path),
+        ])
+
+    assert result.exit_code == 1
+    assert "Could not read description file:" in result.output
+    mock_client.assert_not_called()
+    assert not output_path.exists()
+
+def test_schema_from_text_rejects_directory(tmp_path):
+    output_path = tmp_path / "generated.json"
+
+    with patch("fastdocparse.cli.LLMClient") as mock_client:
+        result = runner.invoke(app, [
+            "schema-from-text",
+            "--from-file", str(tmp_path),
+            "--output", str(output_path),
+        ])
+
+    assert result.exit_code == 1
+    assert "Could not read description file:" in result.output
+    mock_client.assert_not_called()
+    assert not output_path.exists()
+
+def test_schema_from_text_rejects_unreadable_file(tmp_path):
+    description_path = tmp_path / "description.txt"
+    description_path.write_text("Extract name", encoding="utf-8")
+    output_path = tmp_path / "generated.json"
+
+    with (
+        patch("pathlib.Path.read_text", side_effect=PermissionError("Access denied")),
+        patch("fastdocparse.cli.LLMClient") as mock_client,
+    ):
+        result = runner.invoke(app, [
+            "schema-from-text",
+            "--from-file", str(description_path),
+            "--output", str(output_path),
+        ])
+
+    assert result.exit_code == 1
+    assert "Could not read description file:" in result.output
+    assert "Access denied" in result.output
+    mock_client.assert_not_called()
+    assert not output_path.exists()
 
 def test_extract_command_creates_missing_output_directory(tmp_path):
     fake_result = json.dumps({
