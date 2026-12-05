@@ -7,7 +7,8 @@ This list changes as priorities shift, if something here looks stale or wrong, o
 ## In progress / actively wanted
 
 - **Real accuracy/latency benchmark** ([#19](https://github.com/pranjalparmar/fastdocparse/issues/19)): the README and build history both make an honest-but-unverified claim, fastdocparse's text-first pipeline should be competitive with vision-LLM tools on clean-to-moderate documents, while losing ground on messy/handwritten/complex-table ones. That claim has never actually been measured. This is the single most important thing missing before making bigger comparison claims publicly.
-- **Cookbook / worked examples**: resume parsing ([#29](https://github.com/pranjalparmar/fastdocparse/issues/29)), bank statement extraction with cross-field validation ([#30](https://github.com/pranjalparmar/fastdocparse/issues/30)), contract/legal clause extraction with source-grounding ([#31](https://github.com/pranjalparmar/fastdocparse/issues/31)). Good first issues for anyone who wants a self-contained, real-world example to build.
+- **Existing baselines:** issue #98 refers to baselines under `benchmarks/` and `reports/`, but neither path exists on `main` today; there is no published OCR/layout baseline to link yet. A comparison against a vision-LLM is still the open work in [#19](https://github.com/pranjalparmar/fastdocparse/issues/19), not an existing result.
+- **Cookbook / worked examples**: resume parsing ([#83](https://github.com/pranjalparmar/fastdocparse/issues/83)), bank statement extraction with cross-field validation ([#84](https://github.com/pranjalparmar/fastdocparse/issues/84)), contract/legal clause extraction with source-grounding ([#93](https://github.com/pranjalparmar/fastdocparse/issues/93)). Good first issues for anyone who wants a self-contained, real-world example to build.
 
 ## Under discussion, not yet scoped
 
