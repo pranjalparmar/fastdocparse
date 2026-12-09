@@ -1,0 +1,110 @@
+[
+  {
+    "id": "inv_01_clean",
+    "document": "documents/inv_01_clean.pdf",
+    "ground_truth": "ground_truth/inv_01_clean.json",
+    "schema": "src/fastdocparse/schemas/invoice.json",
+    "format": "pdf",
+    "category": "sweet_spot",
+    "stress": "Baseline: clean digital invoice, three line items, US date format."
+  },
+  {
+    "id": "inv_02_hs_codes",
+    "document": "documents/inv_02_hs_codes.pdf",
+    "ground_truth": "ground_truth/inv_02_hs_codes.json",
+    "schema": "src/fastdocparse/schemas/invoice.json",
+    "format": "pdf",
+    "category": "sweet_spot",
+    "stress": "HS codes and per-item descriptions; DD.MM.YYYY date that must be normalized."
+  },
+  {
+    "id": "inv_03_clean_image",
+    "document": "documents/inv_03_clean_image.png",
+    "ground_truth": "ground_truth/inv_03_clean_image.json",
+    "schema": "src/fastdocparse/schemas/invoice.json",
+    "format": "png",
+    "category": "sweet_spot",
+    "stress": "Clean raster invoice: same difficulty as inv_01 but through local OCR instead of a text layer."
+  },
+  {
+    "id": "inv_04_label_variants",
+    "document": "documents/inv_04_label_variants.pdf",
+    "ground_truth": "ground_truth/inv_04_label_variants.json",
+    "schema": "src/fastdocparse/schemas/invoice.json",
+    "format": "pdf",
+    "category": "sweet_spot",
+    "stress": "Non-default labels (Bill No, Consignee, Amount Payable) and a DD-Mon-YYYY date."
+  },
+  {
+    "id": "inv_05_long_table",
+    "document": "documents/inv_05_long_table.pdf",
+    "ground_truth": "ground_truth/inv_05_long_table.json",
+    "schema": "src/fastdocparse/schemas/invoice.json",
+    "format": "pdf",
+    "category": "sweet_spot",
+    "stress": "Twelve line items: tests that no table rows are dropped or merged."
+  },
+  {
+    "id": "inv_06_degraded_scan",
+    "document": "documents/inv_06_degraded_scan.png",
+    "ground_truth": "ground_truth/inv_06_degraded_scan.json",
+    "schema": "src/fastdocparse/schemas/invoice.json",
+    "format": "png",
+    "category": "weak_spot",
+    "stress": "Photocopy-style scan: 1.3 degree skew, speckle noise and blur; JPY amounts with no decimals."
+  },
+  {
+    "id": "inv_07_multicolumn_tables",
+    "document": "documents/inv_07_multicolumn_tables.pdf",
+    "ground_truth": "ground_truth/inv_07_multicolumn_tables.json",
+    "schema": "src/fastdocparse/schemas/invoice.json",
+    "format": "pdf",
+    "category": "weak_spot",
+    "stress": "Two-column header, separate ship-to, and three tables; the total is surrounded by subtotal, freight, VAT and instalment amounts."
+  },
+  {
+    "id": "inv_08_missing_field",
+    "document": "documents/inv_08_missing_field.pdf",
+    "ground_truth": "ground_truth/inv_08_missing_field.json",
+    "schema": "src/fastdocparse/schemas/invoice.json",
+    "format": "pdf",
+    "category": "sweet_spot",
+    "stress": "Buyer address is absent: the correct answer is null, so any value returned is a hallucination."
+  },
+  {
+    "id": "form_01_clean",
+    "document": "documents/form_01_clean.pdf",
+    "ground_truth": "ground_truth/form_01_clean.json",
+    "schema": "benchmarks/eval_set/schemas/membership_form.json",
+    "format": "pdf",
+    "category": "sweet_spot",
+    "stress": "Clean digital form with label: value rows and a checkbox group."
+  },
+  {
+    "id": "form_02_clean_image",
+    "document": "documents/form_02_clean_image.png",
+    "ground_truth": "ground_truth/form_02_clean_image.json",
+    "schema": "benchmarks/eval_set/schemas/membership_form.json",
+    "format": "png",
+    "category": "sweet_spot",
+    "stress": "Clean raster form through OCR; emergency contact left blank (correct answer null)."
+  },
+  {
+    "id": "form_03_handwritten",
+    "document": "documents/form_03_handwritten.png",
+    "ground_truth": "ground_truth/form_03_handwritten.json",
+    "schema": "benchmarks/eval_set/schemas/membership_form.json",
+    "format": "png",
+    "category": "weak_spot",
+    "stress": "Printed form filled in simulated handwriting (jittered, rotated glyphs); the membership type is only indicated by a hand-drawn X."
+  },
+  {
+    "id": "form_04_multicolumn",
+    "document": "documents/form_04_multicolumn.pdf",
+    "ground_truth": "ground_truth/form_04_multicolumn.json",
+    "schema": "benchmarks/eval_set/schemas/membership_form.json",
+    "format": "pdf",
+    "category": "weak_spot",
+    "stress": "Two-column form read across columns, with a fee/contact sidebar containing a second phone, email and address as distractors."
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "invoice_number": "RE-2025-0472",
+  "invoice_date": "2025-06-12",
+  "exporter_name": "Kaffeewerk Brandt GmbH",
+  "exporter_address": "Hafenstrasse 17, 20457 Hamburg, Germany",
+  "importer_name": "Cafe Moreno S.L.",
+  "importer_address": "Calle de Toledo 52, 28005 Madrid, Spain",
+  "currency": "EUR",
+  "total_price": 1239.0,
+  "line_items": [
+    {
+      "product_name": "Espresso Grinder",
+      "product_description": "Conical burr, 54 mm",
+      "hs_code": "8509.40",
+      "unit_price": 189.0,
+      "quantity": 4
+    },
+    {
+      "product_name": "Milk Pitcher",
+      "product_description": "Stainless, 600 ml",
+      "hs_code": "7323.93",
+      "unit_price": 11.9,
+      "quantity": 20
+    },
+    {
+      "product_name": "Tamper",
+      "product_description": "58 mm aluminium base",
+      "hs_code": "8210.00",
+      "unit_price": 24.5,
+      "quantity": 10
+    }
+  ]
+}
