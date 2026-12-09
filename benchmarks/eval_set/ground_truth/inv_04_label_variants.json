@@ -1,0 +1,26 @@
+{
+  "invoice_number": "BN/24-25/0917",
+  "invoice_date": "2025-01-15",
+  "exporter_name": "Saffron Loom Textiles Pvt. Ltd.",
+  "exporter_address": "Plot 22, MIDC Andheri East, Mumbai 400093, India",
+  "importer_name": "Meridian Imports LLC",
+  "importer_address": "1200 Harbor Blvd, Long Beach, CA 90802, USA",
+  "currency": "INR",
+  "total_price": 47000.0,
+  "line_items": [
+    {
+      "product_name": "Cotton Kurta",
+      "product_description": null,
+      "hs_code": "6206.30",
+      "unit_price": 420.0,
+      "quantity": 50
+    },
+    {
+      "product_name": "Silk Scarf",
+      "product_description": null,
+      "hs_code": "6214.10",
+      "unit_price": 650.0,
+      "quantity": 40
+    }
+  ]
+}

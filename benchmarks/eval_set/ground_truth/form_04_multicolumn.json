@@ -1,0 +1,12 @@
+{
+  "full_name": "Daniel Kowalczyk",
+  "date_of_birth": "1986-03-30",
+  "email": "dan.kowalczyk@example.com",
+  "phone": "(312) 555-0163",
+  "street_address": "1540 N Milwaukee Ave",
+  "city": "Chicago",
+  "postal_code": "60622",
+  "membership_type": "individual",
+  "start_date": "2026-01-05",
+  "emergency_contact_name": "Agnieszka Kowalczyk"
+}

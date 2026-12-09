@@ -1,0 +1,19 @@
+{
+  "name": "MembershipForm",
+  "fields": [
+    { "name": "full_name", "description": "Applicant's full name.", "required": true },
+    { "name": "date_of_birth", "description": "Applicant's date of birth, YYYY-MM-DD.", "type": "date" },
+    { "name": "email", "description": "Applicant's email address." },
+    { "name": "phone", "description": "Applicant's phone number, as written." },
+    { "name": "street_address", "description": "Street address line, including any apartment or unit number." },
+    { "name": "city", "description": "City of the applicant's address." },
+    { "name": "postal_code", "description": "Postal or ZIP code of the applicant's address." },
+    {
+      "name": "membership_type",
+      "description": "The membership type whose checkbox is ticked.",
+      "enum": ["individual", "family", "student", "senior"]
+    },
+    { "name": "start_date", "description": "Requested membership start date, YYYY-MM-DD.", "type": "date" },
+    { "name": "emergency_contact_name", "description": "Name of the emergency contact person, if given." }
+  ]
+}

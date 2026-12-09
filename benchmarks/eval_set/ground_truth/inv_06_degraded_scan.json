@@ -1,0 +1,33 @@
+{
+  "invoice_number": "KY-0388",
+  "invoice_date": "2025-04-21",
+  "exporter_name": "Kiyomizu Tea Trading",
+  "exporter_address": "4-12 Gojo-dori, Higashiyama-ku, Kyoto 605-0846, Japan",
+  "importer_name": "Greenleaf Tea House",
+  "importer_address": "2210 Fillmore St, San Francisco, CA 94115, USA",
+  "currency": "JPY",
+  "total_price": 199200.0,
+  "line_items": [
+    {
+      "product_name": "Matcha Tin 100g",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 1800.0,
+      "quantity": 40
+    },
+    {
+      "product_name": "Bamboo Whisk",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 2400.0,
+      "quantity": 25
+    },
+    {
+      "product_name": "Tea Bowl",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 5600.0,
+      "quantity": 12
+    }
+  ]
+}
