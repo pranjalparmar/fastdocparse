@@ -1,0 +1,104 @@
+{
+  "_meta": {
+    "truncated": false,
+    "truncation_reason": null
+  },
+  "full_name": {
+    "value": "ALEX EXAMPLEPERSON",
+    "confidence": "high",
+    "flags": [
+      "grounded"
+    ]
+  },
+  "email": {
+    "value": null,
+    "confidence": "low",
+    "flags": [
+      "missing_required"
+    ]
+  },
+  "phone": {
+    "value": "(734) 555-0101",
+    "confidence": "high",
+    "flags": [
+      "grounded"
+    ]
+  },
+  "location": {
+    "value": "Ann Arbor, MI",
+    "confidence": "high",
+    "flags": [
+      "grounded"
+    ]
+  },
+  "linkedin_url": {
+    "value": "linkedin.com/in/alex-exampleperson-example",
+    "confidence": "high",
+    "flags": [
+      "grounded"
+    ]
+  },
+  "work_experience": {
+    "value": [
+      {
+        "company": "ExampleTech Placeholder Inc. (fictional)",
+        "job_title": "Software Engineer II",
+        "start_date": "Jan 2024",
+        "end_date": "Dec 2026",
+        "location": "Remote"
+      },
+      {
+        "company": "Fictional Software Company LLC (fictional)",
+        "job_title": "Software Engineer I",
+        "start_date": "2022\u201323",
+        "end_date": null,
+        "location": "Remote"
+      }
+    ],
+    "confidence": "high",
+    "flags": [
+      "grounded"
+    ]
+  },
+  "education": {
+    "value": [
+      {
+        "institution": "Example University (fictional)",
+        "degree": "Bachelor of Science",
+        "field_of_study": "Computer Science",
+        "graduation_date": "2021"
+      }
+    ],
+    "confidence": "high",
+    "flags": [
+      "grounded"
+    ]
+  },
+  "skills": {
+    "value": [
+      "Python",
+      "Java",
+      "TypeScript",
+      "JavaScript",
+      "SQL",
+      "FastAPI",
+      "Spring Boot",
+      "React",
+      "Node.js",
+      "AWS",
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "GitHub Actions",
+      "PostgreSQL",
+      "Redis",
+      "pytest",
+      "JUnit",
+      "integration testing"
+    ],
+    "confidence": "high",
+    "flags": [
+      "grounded"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "Resume",
+  "fields": [
+    {
+      "name": "full_name",
+      "description": "The candidate's full name, usually the largest text at the top of the page.",
+      "required": true
+    },
+    {
+      "name": "email",
+      "description": "The candidate's email address.",
+      "required": true,
+      "pattern": "[^@\\s]+@[^@\\s]+\\.[A-Za-z]{2,}"
+    },
+    {
+      "name": "phone",
+      "description": "The candidate's phone number, copied exactly as printed."
+    },
+    {
+      "name": "location",
+      "description": "The candidate's city and state/country, as printed in the header."
+    },
+    {
+      "name": "linkedin_url",
+      "description": "The candidate's LinkedIn profile URL, if one is listed."
+    },
+    {
+      "name": "work_experience",
+      "description": "Every job or position held, most recent first.",
+      "type": "list",
+      "sub_fields": [
+        { "name": "company", "description": "Employer name" },
+        { "name": "job_title", "description": "Job title or role" },
+        { "name": "start_date", "description": "Start date, copied exactly as written on the resume (do not reformat)" },
+        { "name": "end_date", "description": "End date, copied exactly as written on the resume (e.g. 'Present'; do not reformat)" },
+        { "name": "location", "description": "City/state or 'Remote' for this job, if listed" }
+      ]
+    },
+    {
+      "name": "education",
+      "description": "Every degree, diploma, or certificate program listed under education.",
+      "type": "list",
+      "sub_fields": [
+        { "name": "institution", "description": "School or university name" },
+        { "name": "degree", "description": "Degree name, e.g. 'B.S.' or 'Master of Science'" },
+        { "name": "field_of_study", "description": "Major or field of study" },
+        { "name": "graduation_date", "description": "Graduation date or year, copied exactly as written" }
+      ]
+    },
+    {
+      "name": "skills",
+      "description": "Every individual skill, tool, or technology listed in the skills section, one entry per skill.",
+      "type": "list"
+    }
+  ]
+}
