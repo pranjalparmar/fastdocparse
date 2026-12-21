@@ -1,0 +1,26 @@
+{
+  "invoice_number": "LW-3318",
+  "invoice_date": "2025-09-02",
+  "exporter_name": "Lowther & Wren Ltd",
+  "exporter_address": "12 Quarry Road, Leeds LS6 2AB, United Kingdom",
+  "importer_name": "Harbourside Gifts",
+  "importer_address": "3 Pier Walk, Brighton BN2 1TW, United Kingdom",
+  "currency": "GBP",
+  "total_price": 450.0,
+  "line_items": [
+    {
+      "product_name": "Oak Picture Frame",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 18.0,
+      "quantity": 15
+    },
+    {
+      "product_name": "Linen Table Runner",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 22.5,
+      "quantity": 8
+    }
+  ]
+}

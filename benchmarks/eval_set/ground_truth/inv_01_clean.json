@@ -1,0 +1,33 @@
+{
+  "invoice_number": "INV-1001",
+  "invoice_date": "2025-03-14",
+  "exporter_name": "Larkspur Supply Co.",
+  "exporter_address": "88 Fenwick Lane, Portland, OR 97205, USA",
+  "importer_name": "Juniper Cafe Group",
+  "importer_address": "410 Alder Street, Boise, ID 83702, USA",
+  "currency": "USD",
+  "total_price": 451.5,
+  "line_items": [
+    {
+      "product_name": "Ceramic Mug",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 6.5,
+      "quantity": 24
+    },
+    {
+      "product_name": "Steel Water Bottle",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 14.0,
+      "quantity": 12
+    },
+    {
+      "product_name": "Canvas Tote",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 4.25,
+      "quantity": 30
+    }
+  ]
+}
