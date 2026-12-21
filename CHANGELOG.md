@@ -11,6 +11,7 @@ Dates are the PyPI upload dates, which are what a user upgrading actually sees.
 
 ### Added
 
+- Add `--from-file` to `schema-from-text` for reading descriptions from UTF-8 files.
 - `fastdocparse extract --max-pages` to cap how much of a document is read ([#46]).
 
 ### Fixed
