@@ -24,6 +24,12 @@ Dates are the PyPI upload dates, which are what a user upgrading actually sees.
   unrelated credentials error. It now patches `os.access`, which exercises the same
   code path on every platform ([#63]).
 
+### Documentation
+
+- A resume parsing cookbook page, `docs/cookbook/resume-parsing.md`: a resume
+  schema, a synthetic sample resume, and the real output of one extraction run,
+  including what grounding flagged and what it can't check ([#83]).
+
 ## [0.3.0] — 2026-09-02
 
 ### Added
@@ -106,5 +112,6 @@ Dates are the PyPI upload dates, which are what a user upgrading actually sees.
 [#53]: https://github.com/pranjalparmar/fastdocparse/pull/53
 [#82]: https://github.com/pranjalparmar/fastdocparse/issues/82
 [#63]: https://github.com/pranjalparmar/fastdocparse/issues/63
+[#83]: https://github.com/pranjalparmar/fastdocparse/issues/83
 [Unreleased]: https://github.com/pranjalparmar/fastdocparse/compare/v0.3.0...HEAD
 [0.3.0]: https://github.com/pranjalparmar/fastdocparse/releases/tag/v0.3.0
