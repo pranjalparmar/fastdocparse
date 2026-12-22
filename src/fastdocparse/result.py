@@ -38,9 +38,13 @@ class ExtractionMeta(BaseModel):
         truncated: True if the document exceeded max_pages and was truncated.
         truncation_reason: Human-readable explanation of truncation, or None
             if the document was processed in full.
+        ingest: Summary of the ingestion route, including whether a structured
+            parse was available. None for results produced before this field
+            existed.
     """
     truncated: bool
     truncation_reason: str | None = None
+    ingest: dict[str, Any] | None = None
 
 
 class ExtractionResult(BaseModel):
