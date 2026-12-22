@@ -23,8 +23,8 @@ from .grounding import (
 from .json_repair import parse_json_from_llm as _parse_json_from_llm
 from .llm_client import LLMClient
 from .ocr_engine import extract_text_from_image_ocr
-from .pdf_utils import chunk_document_text, extract_text_from_pdf, pdf_to_page_images
 from .parsing import parse_pdf_document, parsed_document_to_markdown
+from .pdf_utils import chunk_document_text, extract_text_from_pdf, pdf_to_page_images
 from .prompt_compiler import compile_prompt
 from .schema import Schema
 
