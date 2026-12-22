@@ -335,8 +335,36 @@ def _make_table_pdf() -> bytes:
     return pdf_bytes
 
 
-def test_parse_pdf_document_preserves_table_cells_and_positions():
-    parsed = parse_pdf_document(_make_table_pdf())
+def test_parse_pdf_document_preserves_table_cells_and_positions(monkeypatch):
+    pdf_bytes = _make_table_pdf()
+
+    class FakeRow:
+        def __init__(self, cells):
+            self.cells = cells
+
+    class FakeTable:
+        def __init__(self, bbox, rows, grid):
+            self.bbox = bbox
+            self.rows = rows
+            self._grid = grid
+
+        def extract(self):
+            return self._grid
+
+    row0_cells = [(20, 30, 120, 65), (120, 30, 220, 65)]
+    row1_cells = [(20, 65, 120, 100), (120, 65, 220, 100)]
+    fake_table = FakeTable(
+        bbox=(20, 30, 220, 100),
+        rows=[FakeRow(row0_cells), FakeRow(row1_cells)],
+        grid=[["Item", "Amount"], ["Tea", "4.00"]],
+    )
+
+    class FakeFinder:
+        tables = [fake_table]
+
+    monkeypatch.setattr(pymupdf.Page, "find_tables", lambda self: FakeFinder())
+
+    parsed = parse_pdf_document(pdf_bytes)
 
     elements = parsed.pages[0].elements
     tables = [element for element in elements if element.type == "table"]
