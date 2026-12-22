@@ -360,7 +360,8 @@ def test_parse_pdf_document_preserves_table_cells_and_positions(monkeypatch):
     )
 
     class FakeFinder:
-        tables = [fake_table]
+        def __init__(self):
+            self.tables = [fake_table]
 
     monkeypatch.setattr(pymupdf.Page, "find_tables", lambda self: FakeFinder())
 
