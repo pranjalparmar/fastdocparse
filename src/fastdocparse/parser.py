@@ -26,6 +26,7 @@ from .json_repair import parse_json_from_llm as _parse_json_from_llm
 from .llm_client import LLMClient
 from .ocr_engine import extract_text_from_image_ocr
 from .parsing import ParsedDocument, parse_pdf_document, parsed_document_to_markdown
+from .parsing.markdown import chunk_parsed_document
 from .pdf_utils import chunk_document_text, extract_text_from_pdf, pdf_to_page_images
 from .prompt_compiler import compile_prompt
 from .schema import Schema
@@ -304,9 +305,25 @@ class DocumentParser:
         if not doc_text.strip():
             raise EmptyDocumentError("Could not extract any text from the document.")
 
-        chunks = chunk_document_text(doc_text, max_tokens=self.config.chunk_max_tokens)
+        parsed_document = (
+            ingested.parsed
+            if ingested is not None and ingested.has_structured_parse
+            else None
+        )
+        if parsed_document is not None:
+            chunks = chunk_parsed_document(
+                parsed_document,
+                max_tokens=self.config.chunk_max_tokens,
+                structured_mode=structured_mode,
+            )
+        else:
+            chunks = chunk_document_text(doc_text, max_tokens=self.config.chunk_max_tokens)
         logger.info("Document split into %d chunk(s) for extraction.", len(chunks))
-        merged_data = self._run_extraction(chunks, schema)
+        merged_data = self._run_extraction(
+            chunks,
+            schema,
+            structured=parsed_document is not None,
+        )
 
         result = self._build_result(
             schema,
@@ -360,8 +377,14 @@ class DocumentParser:
         except (pymupdf.EmptyFileError, pymupdf.FileDataError, RuntimeError):
             return False, None
 
-    def _run_extraction(self, chunks: list[str], schema: Schema) -> dict[str, Any]:
-        prompt_template = compile_prompt(schema)
+    def _run_extraction(
+        self,
+        chunks: list[str],
+        schema: Schema,
+        *,
+        structured: bool = False,
+    ) -> dict[str, Any]:
+        prompt_template = compile_prompt(schema, structured=structured)
         max_workers = self.config.max_concurrent_chunks
 
         if max_workers <= 1 or len(chunks) <= 1:

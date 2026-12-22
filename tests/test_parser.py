@@ -389,6 +389,80 @@ def test_extract_evidence_is_empty_without_structured_parse():
     assert result["total"]["evidence"] == []
 
 
+def test_structured_extraction_uses_evidence_aware_chunking_and_prompt():
+    from fastdocparse.parsing import ParsedDocument, ParsedElement, ParsedPage
+    from fastdocparse.parsing.markdown import _INFERRED_TABLE_NOTE
+
+    schema = Schema(name="Test", fields=[Field(name="invoice_number", description="invoice")])
+    mock_client = MagicMock()
+    mock_client.extract.return_value = '{"invoice_number": "INV-42"}'
+    rows = [
+        ParsedElement(
+            type="table_row",
+            source="pdf_layout_inference",
+            children=[
+                ParsedElement(type="table_cell", text=f"Item {index}", source="pdf_text"),
+                ParsedElement(type="table_cell", text=f"${index}.00", source="pdf_text"),
+            ],
+        )
+        for index in range(8)
+    ]
+    parsed_document = ParsedDocument(
+        source_format="pdf",
+        pages=[
+            ParsedPage(
+                number=1,
+                width=300,
+                height=200,
+                units="pt",
+                elements=[
+                    ParsedElement(
+                        type="table",
+                        source="pdf_layout_inference",
+                        attributes={"column_headers": ["Description", "Price"]},
+                        children=rows,
+                    )
+                ],
+            )
+        ],
+    )
+    parser = DocumentParser(
+        client=mock_client,
+        config=ExtractionConfig(structured_pdf=True, chunk_max_tokens=45),
+    )
+
+    with (
+        patch("fastdocparse.parser.parse_pdf_document", return_value=parsed_document),
+        patch(
+            "fastdocparse.parser.parsed_document_to_markdown",
+            return_value="Invoice INV-42 with enough text to avoid fallback.",
+        ),
+    ):
+        result = parser.extract(b"pdf-bytes", schema)
+
+    assert result["invoice_number"]["value"] == "INV-42"
+    calls = mock_client.extract.call_args_list
+    assert len(calls) > 1
+    prompt = calls[0].args[0]
+    assert "structured Markdown rendering" in prompt
+    assert "Inferred table" in prompt
+    assert all(call.args[1].startswith("--- PAGE 1 ---") for call in calls)
+    assert all(_INFERRED_TABLE_NOTE in call.args[1] for call in calls)
+
+
+def test_structured_prompt_guidance_is_only_added_when_enabled():
+    from fastdocparse.prompt_compiler import compile_prompt
+
+    schema = Schema(name="Test", fields=[Field(name="invoice_number", description="invoice")])
+    legacy = compile_prompt(schema)
+    structured = compile_prompt(schema, structured=True)
+
+    assert "structured Markdown rendering" not in legacy
+    assert "Inferred table" not in legacy
+    assert "structured Markdown rendering" in structured
+    assert "Inferred table" in structured
+
+
 def test_custom_handler_returning_ingested_document_preserves_parsed_data():
     from fastdocparse.ingest import IngestedDocument
 
