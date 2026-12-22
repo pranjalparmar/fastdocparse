@@ -9,10 +9,14 @@ flowchart LR
     A["Document bytes\n(PDF / PNG / JPG)"] --> B{"Ingestion router\n(DocumentParser._resolve_handler)"}
     B -->|kind=pdf| C["pdf_utils.py\ndigital text + layout extraction"]
     B -->|kind=image| D["ocr_engine.py\nlocal OCR (RapidOCR)"]
+    B -->|structured_pdf=True| S["parsing/pdf.py\npositioned parse + tables"]
+    S --> C2["parsing/markdown.py\nparsed document → Markdown"]
+    C2 --> E
     C -->|text layer too short| D
     C --> E["chunk_document_text\n(pdf_utils.py)"]
     D --> E
-    E --> F["prompt_compiler.py\nSchema → chain-of-thought prompt"]
+    E --> ING["ingest.py\nIngestedDocument\ntext + optional ParsedDocument"]
+    ING --> F["prompt_compiler.py\nSchema → chain-of-thought prompt"]
     F --> G["llm_client.py\nOpenAI-compatible call, retry on transient errors"]
     G --> H["json_repair.py\nrecover JSON even if truncated/fenced/prose-wrapped"]
     H --> I["parser.py\nmerge across chunks, preferring\nvalues grounded in their own chunk"]
@@ -21,6 +25,8 @@ flowchart LR
 ```
 
 Each box is one module with one job. A schema with a `list`-type field routes through `structured_mode`, which tags OCR/PDF-extracted lines with column position (`[X:nnn]`) so the LLM can tell columns apart. Those tags are stripped again before grounding checks run, since they're layout hints for the LLM, not document content.
+
+When `ExtractionConfig.structured_pdf` is enabled, the PDF route builds a geometry-preserving `ParsedDocument`, renders it to Markdown for the existing LLM pipeline, and carries the parse in an `IngestedDocument`. `DocumentParser.ingest()` exposes that result without running extraction. The parsed document is additive: the default ingestion routes still return text only, and extraction keeps the same text-based contract.
 
 ## 2. Module dependency graph
 

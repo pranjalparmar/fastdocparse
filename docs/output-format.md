@@ -8,7 +8,13 @@
 {
   "_meta": {
     "truncated": false,
-    "truncation_reason": null
+    "truncation_reason": null,
+    "ingest": {
+      "source": "pdf_structured",
+      "pages": 2,
+      "elements": 42,
+      "tables": 1
+    }
   },
   "invoice_number": {
     "value": "INV-9011",
@@ -31,6 +37,7 @@ Every field declared in the schema appears in the output, even if nothing was fo
 |---|---|
 | `truncated` | `true` if the source document had more pages than the configured limit (`ExtractionConfig.max_pages`, default 15) and was cut off. |
 | `truncation_reason` | Human-readable explanation, e.g. `"Document is 20 pages long, truncated to 15 pages."` |
+| `ingest` | Present when a structured parse was used. Summarizes the route (`source`), page/element/table counts, and any parse diagnostics. Text-only routes keep the original `_meta` shape. |
 
 ### Per-field result
 
