@@ -1,10 +1,10 @@
 from pathlib import Path
 
-from benchmarks.cord.benchmark_receipts import _annotation_lines, _grouping_coverage
 from benchmarks.cord.benchmark_grouping_sweep import group_detections
+from benchmarks.cord.benchmark_receipts import _annotation_lines, _grouping_coverage
 from benchmarks.ctdar.benchmark_tables import (
-    adjacency_relations,
     _counts_to_metrics,
+    adjacency_relations,
     official_detection_counts,
     official_structure_counts,
     parse_ctdar_annotation,
