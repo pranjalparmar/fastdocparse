@@ -278,6 +278,117 @@ def test_extract_meta_reports_ingest_summary():
     assert typed.meta.ingest == result["_meta"]["ingest"]
 
 
+def _structured_evidence_fixture():
+    from fastdocparse.parsing import BBox, ParsedDocument, ParsedElement, ParsedPage
+
+    schema = Schema(
+        name="Test",
+        fields=[
+            Field(name="invoice_number", description="invoice"),
+            Field(name="total", description="total", type="number"),
+            Field(name="missing", description="missing"),
+        ],
+    )
+    mock_client = MagicMock()
+    mock_client.extract.return_value = '{"invoice_number": "INV-42", "total": 42.0}'
+    parsed_document = ParsedDocument(
+        source_format="pdf",
+        pages=[
+            ParsedPage(
+                number=1,
+                width=300,
+                height=200,
+                units="pt",
+                elements=[
+                    ParsedElement(
+                        type="text_block",
+                        text="Invoice INV-42",
+                        bbox=BBox(0.1, 0.1, 0.5, 0.15),
+                        source="pdf_text",
+                        id="p1-e1",
+                    ),
+                    ParsedElement(
+                        type="text_block",
+                        text="Total $42.00",
+                        bbox=BBox(0.1, 0.2, 0.5, 0.25),
+                        source="pdf_text",
+                        id="p1-e2",
+                    ),
+                ],
+            )
+        ],
+    )
+    return schema, mock_client, parsed_document
+
+
+def test_extract_includes_per_field_evidence_when_enabled():
+    schema, mock_client, parsed_document = _structured_evidence_fixture()
+    parser = DocumentParser(
+        client=mock_client,
+        config=ExtractionConfig(structured_pdf=True, include_evidence=True),
+    )
+
+    with (
+        patch("fastdocparse.parser.parse_pdf_document", return_value=parsed_document),
+        patch(
+            "fastdocparse.parser.parsed_document_to_markdown",
+            return_value="Invoice INV-42 Total $42.00 with enough text to avoid fallback.",
+        ),
+    ):
+        result = parser.extract(b"pdf-bytes", schema)
+
+    assert result["invoice_number"]["evidence"] == [
+        {
+            "page": 1,
+            "type": "text_block",
+            "source": "pdf_text",
+            "text": "Invoice INV-42",
+            "element_id": "p1-e1",
+            "bbox": {"x0": 0.1, "y0": 0.1, "x1": 0.5, "y1": 0.15},
+        }
+    ]
+    assert result["total"]["evidence"][0]["element_id"] == "p1-e2"
+    assert result["missing"]["evidence"] == []
+
+
+def test_extract_omits_evidence_key_by_default():
+    schema, mock_client, parsed_document = _structured_evidence_fixture()
+    parser = DocumentParser(
+        client=mock_client,
+        config=ExtractionConfig(structured_pdf=True),
+    )
+
+    with (
+        patch("fastdocparse.parser.parse_pdf_document", return_value=parsed_document),
+        patch(
+            "fastdocparse.parser.parsed_document_to_markdown",
+            return_value="Invoice INV-42 Total $42.00 with enough text to avoid fallback.",
+        ),
+    ):
+        result = parser.extract(b"pdf-bytes", schema)
+
+    assert "evidence" not in result["invoice_number"]
+    assert "evidence" not in result["total"]
+    assert "evidence" not in result["missing"]
+
+
+def test_extract_evidence_is_empty_without_structured_parse():
+    schema, mock_client, _ = _structured_evidence_fixture()
+    parser = DocumentParser(
+        client=mock_client,
+        config=ExtractionConfig(include_evidence=True),
+    )
+
+    with patch(
+        "fastdocparse.parser.extract_text_from_pdf",
+        return_value="Invoice INV-42 Total $42.00 with enough text to avoid fallback.",
+    ):
+        result = parser.extract(b"pdf-bytes", schema)
+
+    assert result["invoice_number"]["evidence"] == []
+    assert result["total"]["evidence"] == []
+
+
 def test_custom_handler_returning_ingested_document_preserves_parsed_data():
     from fastdocparse.ingest import IngestedDocument
 

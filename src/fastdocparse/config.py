@@ -25,6 +25,9 @@ class ExtractionConfig:
     # Opt-in: route digital PDFs through the geometry-preserving structured parse
     # (fastdocparse.parsing) instead of the established text/OCR path.
     structured_pdf: bool = False
+    # Opt-in: include positioned source elements for each extracted field when a
+    # structured parse is available.
+    include_evidence: bool = False
 
     def __post_init__(self):
         if self.max_pages <= 0:
