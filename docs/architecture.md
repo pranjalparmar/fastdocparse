@@ -30,6 +30,8 @@ When `ExtractionConfig.structured_pdf` is enabled, the PDF route builds a geomet
 
 Parsed elements receive deterministic page-scoped IDs (`p{page}-e{n}`). With `ExtractionConfig.include_evidence`, `evidence.py` maps each extracted field back to the positioned elements that ground it, using the same tolerant matching rules as grounding.
 
+When a structured parse is available, extraction chunks it with `chunk_parsed_document` instead of splitting the rendered text at arbitrary character offsets. Chunks break at element boundaries, repeat the page header, and repeat a table's header row and inferred-table caveat when a table must span chunks. The prompt also receives structured-document guidance about page markers, Markdown tables, and the inferred-table caveat; legacy text routes keep the original prompt and chunker.
+
 ## 2. Module dependency graph
 
 ```mermaid

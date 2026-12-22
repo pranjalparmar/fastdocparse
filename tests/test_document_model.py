@@ -11,6 +11,10 @@ from fastdocparse.parsing import (
     parse_pdf_document,
     parsed_document_to_markdown,
 )
+from fastdocparse.parsing.markdown import (
+    _INFERRED_TABLE_NOTE,
+    chunk_parsed_document,
+)
 from fastdocparse.parsing.pdf import _infer_aligned_tables
 
 
@@ -155,6 +159,99 @@ def test_parsed_document_markdown_can_include_layout_tags_for_list_extraction():
     assert parsed_document_to_markdown(document, structured_mode=True) == (
         "--- PAGE 1 ---\n[X:20] Item A  $42.00"
     )
+
+
+def test_chunk_parsed_document_splits_between_elements_and_repeats_page_header():
+    blocks = [
+        ParsedElement(type="text_block", text=f"Block {index} " + "x" * 40, source="pdf_text")
+        for index in range(4)
+    ]
+    document = ParsedDocument(
+        source_format="pdf",
+        pages=[
+            ParsedPage(number=1, width=100, height=200, units="pt", elements=blocks),
+            ParsedPage(number=2, width=100, height=200, units="pt", elements=blocks[:1]),
+        ],
+    )
+    max_tokens = 20
+    chunks = chunk_parsed_document(document, max_tokens=max_tokens)
+
+    assert len(chunks) >= 5
+    assert all(len(chunk) <= max_tokens * 4 for chunk in chunks)
+    page_one_chunks = [chunk for chunk in chunks if chunk.startswith("--- PAGE 1 ---")]
+    page_two_chunks = [chunk for chunk in chunks if chunk.startswith("--- PAGE 2 ---")]
+    assert len(page_one_chunks) >= 4
+    assert len(page_two_chunks) == 1
+    for block in blocks:
+        assert any(block.text in chunk for chunk in page_one_chunks)
+    assert all(chunk.startswith("--- PAGE ") for chunk in chunks)
+    assert not any(chunk.lstrip().startswith("x") for chunk in chunks)
+
+
+def test_chunk_parsed_document_repeats_table_header_and_caveat_when_split():
+    rows = [
+        ParsedElement(
+            type="table_row",
+            source="pdf_layout_inference",
+            children=[
+                ParsedElement(type="table_cell", text=f"Item {index}", source="pdf_text"),
+                ParsedElement(type="table_cell", text=f"${index}.00", source="pdf_text"),
+            ],
+        )
+        for index in range(8)
+    ]
+    table = ParsedElement(
+        type="table",
+        source="pdf_layout_inference",
+        attributes={"column_headers": ["Description", "Price"]},
+        children=rows,
+    )
+    document = ParsedDocument(
+        source_format="pdf",
+        pages=[ParsedPage(number=1, width=100, height=200, units="pt", elements=[table])],
+    )
+    max_tokens = 45
+    chunks = chunk_parsed_document(document, max_tokens=max_tokens)
+
+    assert len(chunks) > 1
+    assert all(len(chunk) <= max_tokens * 4 for chunk in chunks)
+    for chunk in chunks:
+        assert chunk.startswith("--- PAGE 1 ---")
+        assert _INFERRED_TABLE_NOTE in chunk
+        assert "| Description | Price |" in chunk
+        assert "| --- | --- |" in chunk
+    for row in rows:
+        cell_text = row.children[0].text
+        matches = [chunk for chunk in chunks if cell_text in chunk]
+        assert len(matches) == 1
+        assert any(line.startswith(f"| {cell_text} |") for line in matches[0].splitlines())
+
+
+def test_chunk_parsed_document_keeps_small_table_together():
+    table = ParsedElement(
+        type="table",
+        source="pdf_layout_inference",
+        attributes={"column_headers": ["Description", "Price"]},
+        children=[
+            ParsedElement(
+                type="table_row",
+                source="pdf_layout_inference",
+                children=[
+                    ParsedElement(type="table_cell", text="Widget", source="pdf_text"),
+                    ParsedElement(type="table_cell", text="$42.00", source="pdf_text"),
+                ],
+            )
+        ],
+    )
+    document = ParsedDocument(
+        source_format="pdf",
+        pages=[ParsedPage(number=1, width=100, height=200, units="pt", elements=[table])],
+    )
+
+    chunks = chunk_parsed_document(document, max_tokens=100)
+
+    assert len(chunks) == 1
+    assert chunks[0] == parsed_document_to_markdown(document)
 
 
 def test_page_requires_one_based_page_number_and_dimensions():

@@ -16,8 +16,13 @@ def _generate_json_structure(fields: list[Field]) -> dict[str, Any]:
             structure[f.name] = f"<{f.type}> or null"
     return structure
 
-def compile_prompt(schema: Schema) -> str:
-    """Compile a deterministic CoT prompt from a Pydantic schema."""
+def compile_prompt(schema: Schema, *, structured: bool = False) -> str:
+    """Compile a deterministic CoT prompt from a Pydantic schema.
+
+    ``structured=True`` adds guidance for the Markdown rendering produced by the
+    geometry-preserving parser: page markers, Markdown tables, and the caveat on
+    inferred tables. The default prompt is unchanged for legacy text routes.
+    """
     
     # Generate reasoning steps
     reasoning_steps = []
@@ -51,9 +56,25 @@ def compile_prompt(schema: Schema) -> str:
         json_step_num = 4
 
 
+    source_intro = (
+        "Below is a structured Markdown rendering of a document produced by the parser.\n"
+        "It preserves page breaks and represents detected or inferred tables as Markdown."
+        if structured
+        else "Below is text extracted directly from a document (via layout-aware text parsing or OCR)."
+    )
+    structured_rules = (
+        "- The document uses `--- PAGE n ---` markers and Markdown tables for tabular content.\n"
+        "- A table preceded by \"Inferred table; row grouping and headers may be approximate.\" "
+        "was inferred from layout. Verify values from the cells themselves; do not treat "
+        "inferred column names as literal document labels.\n"
+        "- Use only content shown in the document. Do not guess values that are not visible.\n"
+        if structured
+        else ""
+    )
+
     prompt = f"""You are an expert document analyst.
 
-Below is text extracted directly from a document (via layout-aware text parsing or OCR).
+{source_intro}
 Analyze the document step by step and extract the requested fields for schema: {schema.name}.
 
 ═══════════════════════════════════════════════
@@ -79,7 +100,7 @@ RULES:
 - For addresses or multiline text: NEVER leave null if text is visible in the document. Combine all lines into a single string.
 - Numbers only for numeric fields. No symbols/commas.
 - If a field is missing, set to null.
-
+{structured_rules}
 ══════════════════════
 DOCUMENT TEXT:
 ══════════════════════
