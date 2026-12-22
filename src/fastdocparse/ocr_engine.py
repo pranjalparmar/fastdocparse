@@ -87,10 +87,7 @@ def extract_text_from_image_ocr(image_bytes: bytes, structured_mode: bool = Fals
 
         for y0, x0, text in lines:
             group = round(y0 / 15)
-            if structured_mode:
-                text_formatted = f"[X:{int(x0)}] {text}"
-            else:
-                text_formatted = text
+            text_formatted = f"[X:{int(x0)}] {text}" if structured_mode else text
                 
             if group != current_y_group:
                 if current_line_parts:

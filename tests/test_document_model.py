@@ -1,7 +1,7 @@
 from pathlib import Path
 
-import pytest
 import pymupdf
+import pytest
 
 from fastdocparse.parsing import (
     BBox,
@@ -266,9 +266,8 @@ def test_parse_pdf_document_marks_full_page_image_as_scan_not_figure():
 
 
 def test_parse_pdf_document_adds_positioned_ocr_elements_for_scan():
-    from unittest.mock import patch
-
     from io import BytesIO
+    from unittest.mock import patch
 
     from PIL import Image
 

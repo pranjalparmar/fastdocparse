@@ -312,7 +312,7 @@ class DocumentParser:
         }
         grounding_text = _strip_layout_tags(doc_text)
         for f in schema.fields:
-            value = merged_data.get(f.name, None)
+            value = merged_data.get(f.name)
             flags = []
             confidence = "low"
 

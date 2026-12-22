@@ -272,10 +272,13 @@ def _ocr_page_elements(page: Any, min_confidence: float = 0.3) -> list[ParsedEle
             center_delta = abs(
                 (word.bbox.y0 + word.bbox.y1 - group_bbox.y0 - group_bbox.y1) / 2
             )
-            if overlap_ratio >= 0.55 and center_delta <= max(word_height, group_height) * 0.3:
-                if overlap_ratio > best_overlap:
-                    matching_group = group
-                    best_overlap = overlap_ratio
+            if (
+                overlap_ratio >= 0.55
+                and center_delta <= max(word_height, group_height) * 0.3
+                and overlap_ratio > best_overlap
+            ):
+                matching_group = group
+                best_overlap = overlap_ratio
         if matching_group is None:
             line_groups.append([word])
         else:

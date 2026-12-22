@@ -84,14 +84,11 @@ def _table_to_markdown(table: ParsedElement) -> str:
             [indexed.get(row_index, {}).get(column_index, "") for column_index in range(width)]
             for row_index in range(max(indexed) + 1)
         ]
-        if len(rows) > 1:
-            # Detected PDF grids have no separate header annotation; use the first
-            # extracted row as a header only when there are further data rows.
-            header = rows.pop(0)
-        else:
-            # One-row layouts (for example seller/buyer contact panels) have no
-            # evidence that their only row contains column names.
-            header = []
+        # Detected PDF grids have no separate header annotation; use the first
+        # extracted row as a header only when there are further data rows.
+        # One-row layouts (for example seller/buyer contact panels) have no
+        # evidence that their only row contains column names.
+        header = rows.pop(0) if len(rows) > 1 else []
 
     width = max([len(header), *(len(row) for row in rows)], default=0)
     if width == 0:
