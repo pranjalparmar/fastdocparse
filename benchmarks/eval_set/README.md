@@ -1,12 +1,13 @@
 # Synthetic evaluation set
 
-A small, reproducible set of 12 documents with ground-truth JSON, for the accuracy benchmark in [#19](https://github.com/pranjalparmar/fastdocparse/issues/19) (this folder is part 1, [#99](https://github.com/pranjalparmar/fastdocparse/issues/99)). It contains no extraction results; scoring and baselines are parts 2 to 4.
+A small, reproducible set of 12 documents with ground-truth JSON, for the accuracy benchmark in [#19](https://github.com/pranjalparmar/fastdocparse/issues/19) (this folder is part 1, [#99](https://github.com/pranjalparmar/fastdocparse/issues/99)). It ships with a paired extraction harness and a reproducible A/B report; see [Scoring and A/B comparison](#scoring-and-ab-comparison).
 
 ## Contents
 
 ```
 eval_set/
   generate.py                 # renders every document and writes its ground truth
+  benchmark_extraction.py     # paired extraction A/B harness and scoring
   manifest.json               # one entry per document: files, schema, category, what it stresses
   schemas/membership_form.json
   documents/                  # 8 PDF (digital text layer) + 4 PNG (OCR path)
@@ -29,6 +30,70 @@ eval_set/
 | `form_04_multicolumn` | PDF | membership form | weak spot | Two-column reading order; sidebar with a second phone, email and address as distractors |
 
 Invoices use the bundled [`src/fastdocparse/schemas/invoice.json`](../../src/fastdocparse/schemas/invoice.json). Forms use [`schemas/membership_form.json`](schemas/membership_form.json), added here because no bundled schema covers forms.
+
+## Scoring and A/B comparison
+
+`benchmark_extraction.py` runs the same documents and model under three extraction configs:
+
+| variant | `structured_pdf` | `include_evidence` |
+|---|---|---|
+| `legacy` | off | off |
+| `structured` | on | off |
+| `structured+evidence` | on | on |
+
+All variants use the same `DocumentParser` and `LLMClient`; only the config changes. PNG documents take the same OCR path in every variant, so the aggregate report also includes a `by_format` breakdown to isolate the PDF comparison.
+
+```bash
+export LLM_API_KEY=...
+python benchmarks/eval_set/benchmark_extraction.py \
+  --model gwdg.qwen3.5-397b-a17b-no-think \
+  --base-url https://ai-gateway.uni-paderborn.de/v1 \
+  --api-key "$LLM_API_KEY" \
+  --request-timeout 120 \
+  --output reports/eval-set-extraction-ab-qwen3.5-397b-a17b-no-think.json
+```
+
+Local Ollama accepts the client's built-in placeholder key, so `--api-key` can
+be omitted there; remote endpoints need `--api-key` (the example above passes a
+key from `LLM_API_KEY`). Use `--variants legacy,structured` to skip evidence
+collection or `--ids inv_01_clean,form_01_clean` for a smoke run.
+`--request-timeout` defaults to 60 seconds (the library default) and can be
+raised for slow local models or gateway latency; the committed UPB report uses
+120 seconds. Any OpenAI-compatible endpoint works by changing `--base-url` and
+`--model` (and the key if needed).
+
+Per-document outcomes per schema field:
+
+- `match`: expected value equals extracted value (numeric/currency tolerance, case-insensitive enums, whitespace-normalized text).
+- `correct_null`: both expected and extracted are absent, where ground truth says the field is absent from the document.
+- `missing`: ground truth has a value but extraction returned null/blank.
+- `hallucination`: ground truth is null but extraction returned a value.
+- `mismatch`: both present but different.
+
+The aggregate report also records list-cell recall (expected `line_items` sub-fields matched), grounded/ungrounded flags, evidence coverage, and elapsed wall-clock time per document. Evidence coverage is expected to be zero for the legacy variant and for PNG documents, which do not carry a structured parse.
+
+### Committed result
+
+The paired run through the University of Paderborn AI Gateway with
+`gwdg.qwen3.5-397b-a17b-no-think` (120s request timeout) is in
+[reports/eval-set-extraction-ab-qwen3.5-397b-a17b-no-think.json](../../reports/eval-set-extraction-ab-qwen3.5-397b-a17b-no-think.json),
+with findings in [reports/eval-set-extraction-ab-qwen3.5-397b-a17b-no-think.md](../../reports/eval-set-extraction-ab-qwen3.5-397b-a17b-no-think.md).
+No document errored.
+
+| variant | all 12 docs | 8 digital PDFs | 4 PNGs | line-item cells | PDF evidence coverage |
+|---|---|---|---|---|---|
+| `legacy` | 95/112 (84.8%) | 69/74 (93.2%) | 26/38 (68.4%) | 122/150 (81.3%) | 0/73 |
+| `structured` | 95/112 (84.8%) | 69/74 (93.2%) | 26/38 (68.4%) | 122/150 (81.3%) | 0/73 |
+| `structured+evidence` | 93/112 (83.0%) | 69/74 (93.2%) | 24/38 (63.2%) | 122/150 (81.3%) | 71/73 (97.3%) |
+
+The structured variants match legacy on digital PDFs and line-item cells;
+evidence covers 71 of 73 non-null digital-PDF fields without changing PDF
+values or flags. The two-field drop for `structured+evidence` is on PNG
+`form_02_clean_image`, which takes the same OCR path in every variant and
+carries no structured evidence, so it is model-call variance. Both options stay
+opt-in: the stronger model already handled the date formatting that produced
+the earlier structured gain, PNG/OCR results are unchanged, and the remaining
+errors are documented in the report.
 
 ## Ground-truth conventions
 

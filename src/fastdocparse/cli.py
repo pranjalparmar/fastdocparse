@@ -124,6 +124,8 @@ def extract(
     max_image_dim: int = typer.Option(1536, "--max-image-dim", help="Maximum image dimension before OCR downscaling (default: 1536)."),
     ocr_min_confidence: float = typer.Option(0.3, "--ocr-min-confidence", help="Discard OCR text below this confidence, from 0 to 1 (default: 0.3)."),
     max_concurrent_chunks: int = typer.Option(1, "--max-concurrent-chunks", help="Maximum LLM chunks processed concurrently (default: 1)."),
+    structured_pdf: bool = typer.Option(False, "--structured-pdf", help="Use geometry-preserving structured PDF parsing and structured chunking/prompting for digital PDFs (default: off)."),
+    include_evidence: bool = typer.Option(False, "--include-evidence", help="Include positioned source evidence per field when a structured parse is available (default: off)."),
 ):
     """Extract the fields defined in SCHEMA from FILE and print the result as JSON."""
     if schema is None:
@@ -158,6 +160,8 @@ def extract(
             max_image_dim=max_image_dim,
             ocr_min_confidence=ocr_min_confidence,
             max_concurrent_chunks=max_concurrent_chunks,
+            structured_pdf=structured_pdf,
+            include_evidence=include_evidence,
         )
     except ValueError as e:
         typer.echo(f"Extraction failed: {e}", err=True)

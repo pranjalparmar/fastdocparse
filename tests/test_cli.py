@@ -356,6 +356,35 @@ def test_extract_command_passes_all_extraction_tuning_flags():
     )
 
 
+def test_extract_command_passes_structured_pdf_and_evidence_flags():
+    fake_result = {
+        "_meta": {"truncated": False, "truncation_reason": None},
+        "invoice_number": {"value": "INV-1", "confidence": "high", "flags": ["grounded"], "evidence": []},
+    }
+
+    with patch("fastdocparse.cli.DocumentParser") as parser_cls, patch("fastdocparse.cli.LLMClient"):
+        parser_cls.return_value.extract.return_value = fake_result
+
+        result = runner.invoke(
+            app,
+            [
+                "extract",
+                str(SAMPLE_IMAGE),
+                str(INVOICE_SCHEMA_PATH),
+                "--structured-pdf",
+                "--include-evidence",
+                "--api-key",
+                "test-key",
+            ],
+        )
+
+    assert result.exit_code == 0
+    _, kwargs = parser_cls.call_args
+    config = kwargs["config"]
+    assert config.structured_pdf is True
+    assert config.include_evidence is True
+
+
 def test_extract_command_reports_invalid_ocr_confidence_cleanly():
     result = runner.invoke(
         app,
