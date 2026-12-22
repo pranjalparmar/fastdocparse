@@ -23,6 +23,7 @@ from .grounding import (
 from .json_repair import parse_json_from_llm as _parse_json_from_llm
 from .llm_client import LLMClient
 from .ocr_engine import extract_text_from_image_ocr
+from .parsing import parse_pdf_document, parsed_document_to_markdown
 from .pdf_utils import chunk_document_text, extract_text_from_pdf, pdf_to_page_images
 from .prompt_compiler import compile_prompt
 from .schema import Schema
@@ -103,7 +104,29 @@ def _merge_extracted_data(results: list[dict[str, Any]], chunks: list[str], sche
 # (e.g. DOCX), add a handler here and register it — no changes needed to
 # DocumentParser itself.
 def _ingest_pdf(document_bytes: bytes, structured_mode: bool, config: ExtractionConfig) -> str:
-    doc_text = extract_text_from_pdf(document_bytes, max_pages=config.max_pages, structured_mode=structured_mode)
+    if config.structured_pdf:
+        # Opt-in: prefer the geometry-preserving parse rendered as Markdown.
+        parsed_document = parse_pdf_document(
+            document_bytes,
+            max_pages=config.max_pages,
+            ocr_min_confidence=config.ocr_min_confidence,
+            ocr_scans=False,
+        )
+        doc_text = parsed_document_to_markdown(parsed_document, structured_mode=structured_mode)
+        if len(doc_text.strip()) < 30:
+            # Preserve the established text/OCR path for PDFs the structured
+            # adapter cannot parse, or whose parse contains too little usable text.
+            doc_text = extract_text_from_pdf(
+                document_bytes,
+                max_pages=config.max_pages,
+                structured_mode=structured_mode,
+            )
+    else:
+        doc_text = extract_text_from_pdf(
+            document_bytes,
+            max_pages=config.max_pages,
+            structured_mode=structured_mode,
+        )
     if len(doc_text.strip()) < 30:
         # Scanned PDF: render and OCR the same configured page range as digital PDFs.
         logger.info(

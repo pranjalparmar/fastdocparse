@@ -22,6 +22,9 @@ class ExtractionConfig:
     # Raise this to fan LLM calls for independent chunks out over threads; chunks are
     # I/O-bound network calls, so a plain ThreadPoolExecutor is enough (no asyncio needed).
     max_concurrent_chunks: int = 1
+    # Opt-in: route digital PDFs through the geometry-preserving structured parse
+    # (fastdocparse.parsing) instead of the established text/OCR path.
+    structured_pdf: bool = False
 
     def __post_init__(self):
         if self.max_pages <= 0:
