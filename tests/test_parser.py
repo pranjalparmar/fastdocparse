@@ -98,6 +98,71 @@ def test_scanned_pdf_ocr_fallback_processes_all_configured_pages():
     assert text == "first page text\n\nsecond page text"
 
 
+def test_pdf_ingestion_uses_structured_parse_when_configured():
+    config = ExtractionConfig(structured_pdf=True)
+    parsed_document = MagicMock()
+
+    with (
+        patch("fastdocparse.parser.parse_pdf_document", return_value=parsed_document) as parse_pdf,
+        patch(
+            "fastdocparse.parser.parsed_document_to_markdown",
+            return_value="Invoice INV-42 with enough text to avoid fallback.",
+        ) as render_markdown,
+        patch("fastdocparse.parser.extract_text_from_pdf") as legacy_text,
+    ):
+        text = _ingest_pdf(b"pdf-bytes", structured_mode=False, config=config)
+
+    parse_pdf.assert_called_once_with(
+        b"pdf-bytes",
+        max_pages=config.max_pages,
+        ocr_min_confidence=config.ocr_min_confidence,
+        ocr_scans=False,
+    )
+    render_markdown.assert_called_once_with(parsed_document, structured_mode=False)
+    legacy_text.assert_not_called()
+    assert text == "Invoice INV-42 with enough text to avoid fallback."
+
+
+def test_pdf_ingestion_falls_back_to_legacy_path_when_structured_render_is_short():
+    config = ExtractionConfig(structured_pdf=True)
+    parsed_document = MagicMock()
+
+    with (
+        patch("fastdocparse.parser.parse_pdf_document", return_value=parsed_document) as parse_pdf,
+        patch(
+            "fastdocparse.parser.parsed_document_to_markdown",
+            return_value="",
+        ) as render_markdown,
+        patch(
+            "fastdocparse.parser.extract_text_from_pdf",
+            return_value="Invoice INV-42 with enough text to avoid fallback.",
+        ) as legacy_text,
+    ):
+        text = _ingest_pdf(b"pdf-bytes", structured_mode=False, config=config)
+
+    parse_pdf.assert_called_once()
+    render_markdown.assert_called_once_with(parsed_document, structured_mode=False)
+    legacy_text.assert_called_once()
+    assert text == "Invoice INV-42 with enough text to avoid fallback."
+
+
+def test_pdf_ingestion_ignores_structured_parse_when_not_configured():
+    config = ExtractionConfig()
+    with (
+        patch("fastdocparse.parser.parse_pdf_document") as parse_pdf,
+        patch("fastdocparse.parser.parsed_document_to_markdown") as render_markdown,
+        patch(
+            "fastdocparse.parser.extract_text_from_pdf",
+            return_value="Legacy text with enough length.",
+        ),
+    ):
+        text = _ingest_pdf(b"pdf-bytes", structured_mode=False, config=config)
+
+    parse_pdf.assert_not_called()
+    render_markdown.assert_not_called()
+    assert text == "Legacy text with enough length."
+
+
 def test_tc1_4_different_endpoints():
     """TC1.4 - Point model= at two different endpoints."""
     # This just tests our client wrapper takes different base URLs
