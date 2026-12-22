@@ -26,7 +26,7 @@ flowchart LR
 
 Each box is one module with one job. A schema with a `list`-type field routes through `structured_mode`, which tags OCR/PDF-extracted lines with column position (`[X:nnn]`) so the LLM can tell columns apart. Those tags are stripped again before grounding checks run, since they're layout hints for the LLM, not document content.
 
-When `ExtractionConfig.structured_pdf` is enabled, the PDF route builds a geometry-preserving `ParsedDocument`, renders it to Markdown for the existing LLM pipeline, and carries the parse in an `IngestedDocument`. `DocumentParser.ingest()` exposes that result without running extraction. The parsed document is additive: the default ingestion routes still return text only, and extraction keeps the same text-based contract.
+When `ExtractionConfig.structured_pdf` is enabled, the PDF route builds a geometry-preserving `ParsedDocument`, renders it to Markdown for the existing LLM pipeline, and carries the parse in an `IngestedDocument`. `DocumentParser.ingest()` exposes that result without running extraction. The parsed document is additive: the default ingestion routes still return text only, and extraction keeps the same text-based contract. This structured route applies to digital PDFs with a text layer; image-only scanned PDFs still fall back to OCR text and do not get table detection or structured element evidence.
 
 Parsed elements receive deterministic page-scoped IDs (`p{page}-e{n}`). With `ExtractionConfig.include_evidence`, `evidence.py` maps each extracted field back to the positioned elements that ground it, using the same tolerant matching rules as grounding.
 

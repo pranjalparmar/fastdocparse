@@ -91,6 +91,8 @@ Options:
 | `--max-image-dim` | Maximum image dimension before OCR downscaling | `1536` |
 | `--ocr-min-confidence` | OCR confidence threshold from 0 to 1 | `0.3` |
 | `--max-concurrent-chunks` | Maximum LLM chunks processed concurrently | `1` |
+| `--structured-pdf` | Use the geometry-preserving structured PDF parser and structured chunking/prompting for digital PDFs | off |
+| `--include-evidence` | Add positioned source `evidence` per field when a structured parse is available | off |
 
 PDF vs. image is detected automatically from the file extension.
 

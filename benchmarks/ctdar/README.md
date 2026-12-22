@@ -7,6 +7,16 @@ not emit table regions or cells for image-only scanned pages, so a zero score is
 the honest current baseline. The benchmark does not train, download, or invoke
 an alternate model.
 
+## Scope and limitations
+
+Structured PDF table extraction (including native and inferred tables) applies
+only to digital PDFs with a text layer. Image-only scanned pages, such as this
+cTDaR sample, go through OCR and yield positioned text lines, not table regions
+or cells. The project has no scanned-table recognition model in its current
+dependencies, so this zero result is a scoped capability gap rather than a
+parser regression or an evaluator bug. Fixing it requires adding a visual table
+detection/recognition model and wiring it into OCR ingestion.
+
 The reproducible default sample selects 30 documents from the public Track B1
 annotation repository using seed 2019. It is a **sample of training/development
 data**, not a held-out evaluation split. Images and XML are downloaded to an
