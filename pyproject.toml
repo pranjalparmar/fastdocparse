@@ -61,6 +61,7 @@ fastdocparse = ["schemas/*.json", "py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff.lint.per-file-ignores]
 "src/fastdocparse/cli.py" = ["B008"]
