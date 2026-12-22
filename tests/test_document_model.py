@@ -202,6 +202,29 @@ def test_parse_pdf_document_preserves_page_text_and_word_boxes():
     assert actual_bbox == pytest.approx(expected_bbox, abs=0.01)
 
 
+def test_parse_pdf_document_assigns_unique_deterministic_element_ids():
+    pdf_bytes, _ = _make_positioned_pdf()
+
+    first = parse_pdf_document(pdf_bytes)
+    second = parse_pdf_document(pdf_bytes)
+
+    def collect_ids(elements):
+        ids = []
+        for element in elements:
+            ids.append(element.id)
+            ids.extend(collect_ids(element.children))
+        return ids
+
+    first_ids = collect_ids(first.pages[0].elements)
+    second_ids = collect_ids(second.pages[0].elements)
+
+    assert first_ids == second_ids
+    assert all(first_ids)
+    assert len(first_ids) == len(set(first_ids))
+    assert first_ids[0].startswith("p1-e")
+    assert first.to_dict()["pages"][0]["elements"][0]["id"] == first_ids[0]
+
+
 def _make_figure_pdf() -> bytes:
     from io import BytesIO
 

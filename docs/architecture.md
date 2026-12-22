@@ -28,6 +28,8 @@ Each box is one module with one job. A schema with a `list`-type field routes th
 
 When `ExtractionConfig.structured_pdf` is enabled, the PDF route builds a geometry-preserving `ParsedDocument`, renders it to Markdown for the existing LLM pipeline, and carries the parse in an `IngestedDocument`. `DocumentParser.ingest()` exposes that result without running extraction. The parsed document is additive: the default ingestion routes still return text only, and extraction keeps the same text-based contract.
 
+Parsed elements receive deterministic page-scoped IDs (`p{page}-e{n}`). With `ExtractionConfig.include_evidence`, `evidence.py` maps each extracted field back to the positioned elements that ground it, using the same tolerant matching rules as grounding.
+
 ## 2. Module dependency graph
 
 ```mermaid

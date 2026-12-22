@@ -50,6 +50,7 @@ class ParsedElement:
     confidence: float | None = None
     children: list[ParsedElement] = field(default_factory=list)
     attributes: dict[str, Any] = field(default_factory=dict)
+    id: str = ""
 
     def __post_init__(self) -> None:
         if not self.type.strip():
@@ -67,6 +68,8 @@ class ParsedElement:
             "text": self.text,
             "source": self.source,
         }
+        if self.id:
+            result["id"] = self.id
         if self.bbox is not None:
             result["bbox"] = self.bbox.to_dict()
         if self.confidence is not None:

@@ -46,6 +46,7 @@ Every field declared in the schema appears in the output, even if nothing was fo
 | `value` | The extracted value, or `null` if not found. |
 | `confidence` | `"high"` if grounded in the source text, `"low"` otherwise. |
 | `flags` | Zero or more of the flags below. |
+| `evidence` | Present only when `ExtractionConfig.include_evidence` is enabled. A list of positioned elements from the structured parse whose text grounds the value (page, element type/source, text, optional `element_id`, `bbox`, and confidence). Empty when no structured parse is available or nothing matches. |
 
 ## Flags: what each one means and what to do about it
 

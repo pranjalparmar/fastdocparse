@@ -826,6 +826,20 @@ def _union_bboxes(boxes: list[BBox | None]) -> BBox | None:
     )
 
 
+def _assign_element_ids(page: ParsedPage) -> None:
+    """Give every element a deterministic, page-scoped ID for evidence mapping."""
+    counter = 0
+
+    def assign(elements: list[ParsedElement]) -> None:
+        nonlocal counter
+        for element in elements:
+            counter += 1
+            element.id = f"p{page.number}-e{counter}"
+            assign(element.children)
+
+    assign(page.elements)
+
+
 def parse_pdf_document(
     pdf_bytes: bytes,
     max_pages: int = 15,
@@ -863,16 +877,16 @@ def parse_pdf_document(
                 ocr_min_confidence=ocr_min_confidence,
                 ocr_scans=ocr_scans,
             )
-            parsed.pages.append(
-                ParsedPage(
-                    number=page_index + 1,
-                    width=float(rect.width),
-                    height=float(rect.height),
-                    units="pt",
-                    elements=elements,
-                    relations=_image_caption_relations(elements),
-                )
+            parsed_page = ParsedPage(
+                number=page_index + 1,
+                width=float(rect.width),
+                height=float(rect.height),
+                units="pt",
+                elements=elements,
+                relations=_image_caption_relations(elements),
             )
+            _assign_element_ids(parsed_page)
+            parsed.pages.append(parsed_page)
     finally:
         document.close()
 

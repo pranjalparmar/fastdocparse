@@ -12,6 +12,7 @@ import pymupdf
 
 from .cache import Cache, make_cache_key
 from .config import ExtractionConfig
+from .evidence import find_field_evidence
 from .grounding import (
     CrossCheckRule,
     Issue,
@@ -407,6 +408,11 @@ class DocumentParser:
         if ingested is not None and ingested.has_structured_parse:
             final_result["_meta"]["ingest"] = ingested.to_metadata()
         grounding_text = _strip_layout_tags(doc_text)
+        parsed_document = (
+            ingested.parsed
+            if ingested is not None and ingested.has_structured_parse
+            else None
+        )
         for f in schema.fields:
             value = merged_data.get(f.name, None)
             flags = []
@@ -424,10 +430,17 @@ class DocumentParser:
                 if flag not in flags:
                     flags.append(flag)
 
-            final_result[f.name] = {
+            field_result: dict[str, Any] = {
                 "value": value,
                 "confidence": confidence,
                 "flags": flags,
             }
+            if self.config.include_evidence:
+                field_result["evidence"] = find_field_evidence(
+                    value,
+                    f,
+                    parsed_document,
+                )
+            final_result[f.name] = field_result
 
         return final_result

@@ -25,10 +25,13 @@ class FieldResult(BaseModel):
             source text, 'low' otherwise.
         flags: List of status flags, e.g. 'grounded', 'ungrounded',
             'missing_required', 'invalid_format', 'failed_check'.
+        evidence: Optional positioned source elements grounding the value,
+            present when ExtractionConfig.include_evidence is enabled.
     """
     value: Any
     confidence: str
     flags: list[str]
+    evidence: list[dict[str, Any]] | None = None
 
 
 class ExtractionMeta(BaseModel):
