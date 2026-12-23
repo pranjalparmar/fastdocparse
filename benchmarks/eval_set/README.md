@@ -82,18 +82,19 @@ No document errored.
 
 | variant | all 12 docs | 8 digital PDFs | 4 PNGs | line-item cells | PDF evidence coverage |
 |---|---|---|---|---|---|
-| `legacy` | 95/112 (84.8%) | 69/74 (93.2%) | 26/38 (68.4%) | 122/150 (81.3%) | 0/73 |
-| `structured` | 95/112 (84.8%) | 69/74 (93.2%) | 26/38 (68.4%) | 122/150 (81.3%) | 0/73 |
-| `structured+evidence` | 93/112 (83.0%) | 69/74 (93.2%) | 24/38 (63.2%) | 122/150 (81.3%) | 71/73 (97.3%) |
+| `legacy` | 97/112 (86.6%) | 73/74 (98.6%) | 24/38 (63.2%) | 146/150 (97.3%) | 0/73 |
+| `structured` | 97/112 (86.6%) | 73/74 (98.6%) | 24/38 (63.2%) | 146/150 (97.3%) | 0/73 |
+| `structured+evidence` | 99/112 (88.4%) | 73/74 (98.6%) | 26/38 (68.4%) | 146/150 (97.3%) | 73/73 (100%) |
 
-The structured variants match legacy on digital PDFs and line-item cells;
-evidence covers 71 of 73 non-null digital-PDF fields without changing PDF
-values or flags. The two-field drop for `structured+evidence` is on PNG
-`form_02_clean_image`, which takes the same OCR path in every variant and
-carries no structured evidence, so it is model-call variance. Both options stay
-opt-in: the stronger model already handled the date formatting that produced
-the earlier structured gain, PNG/OCR results are unchanged, and the remaining
-errors are documented in the report.
+This run includes the invoice schema-example and date-grounding fixes. The
+structured variants still match legacy on digital PDFs and line-item cells;
+evidence now covers all 73 non-null digital-PDF fields without changing PDF
+values or flags. PNG `form_02_clean_image` spacing errors vary between calls,
+so the two-field PNG difference between variants is model-call variance, not
+an effect of structured parsing or evidence. Both options stay opt-in: the
+stronger model already handled the form date formatting that produced the
+earlier structured gain, the shared PNG/OCR errors remain, and the remaining
+field errors are documented in the report.
 
 ## Ground-truth conventions
 
