@@ -121,13 +121,27 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Fail if any generated dashboard file is missing or stale.",
     )
-    parser.add_argument(
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument(
         "--validate-submission",
         metavar="MANIFEST",
         help="Validate a submission manifest JSON file and exit.",
     )
+    action.add_argument(
+        "--hash-artifact",
+        metavar="REPORT",
+        help="Print the portable SHA-256 hash for a report artifact and exit.",
+    )
     args = parser.parse_args(argv)
     root = args.root.resolve()
+    if args.hash_artifact:
+        artifact_path = Path(args.hash_artifact).resolve()
+        try:
+            print(validation.artifact_sha256(artifact_path))
+        except OSError as exc:
+            print(f"Could not hash artifact: {exc}", file=sys.stderr)
+            return 1
+        return 0
     if args.validate_submission:
         manifest_path = Path(args.validate_submission).resolve()
         errors = validation.validate_manifest_file(root, manifest_path)

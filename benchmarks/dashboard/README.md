@@ -12,6 +12,7 @@ From the repository root:
 python benchmarks/dashboard/build.py
 python benchmarks/dashboard/build.py --check
 python benchmarks/dashboard/build.py --validate-submission benchmarks/dashboard/submission.example.json
+python benchmarks/dashboard/build.py --hash-artifact reports/eval-set-extraction-ab-qwen3.5-397b-a17b-no-think.json
 ```
 
 `--check` compares every generated Markdown and SVG file with what is committed
@@ -44,7 +45,8 @@ item, schema, or generator.
   state. Update [`status.json`](status.json) when project status changes.
 - The generator validates the manifest example against the schema, including
   that a `verified_in_repo` manifest points at an existing artifact whose
-  SHA-256 matches.
+  SHA-256 matches. Artifact hashing normalizes CRLF/CR line endings to LF so
+  hashes are identical across platforms; use `--hash-artifact` to compute one.
 
 ## Generated files
 

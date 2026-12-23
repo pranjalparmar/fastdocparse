@@ -10,6 +10,17 @@ from pathlib import Path
 from typing import Any
 
 
+def artifact_sha256(path: Path) -> str:
+    """Hash report bytes with line endings normalized to LF for portability.
+
+    Git checkouts and Python file writes on Windows can produce CRLF while the
+    same report uses LF on Unix. Normalizing line endings keeps a manifest's
+    artifact hash identical across platforms.
+    """
+    data = path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(data).hexdigest()
+
+
 def validate_manifest_data(
     manifest: Any,
     schema: dict[str, Any],
@@ -35,7 +46,7 @@ def validate_manifest_data(
     artifact_path = root / relative
     if not artifact_path.is_file():
         return [f"$.artifact.path: file does not exist: {relative}"]
-    digest = hashlib.sha256(artifact_path.read_bytes()).hexdigest()
+    digest = artifact_sha256(artifact_path)
     expected = artifact.get("sha256")
     if digest != expected:
         return [

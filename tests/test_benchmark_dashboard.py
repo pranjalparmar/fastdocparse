@@ -1,4 +1,5 @@
 import copy
+import hashlib
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -126,6 +127,7 @@ def test_dashboard_pages_state_scope_and_caveats():
     assert "pending" in submissions
     assert "verified_external" in submissions
     assert "Never include API keys or credentials." in submissions
+    assert "--hash-artifact path/to/report.json" in submissions
 
 
 def test_generated_markdown_relative_links_resolve():
@@ -225,6 +227,27 @@ def test_submission_validator_checks_verified_in_repo_artifact():
     assert any("file does not exist" in error for error in errors)
 
 
+def test_artifact_hash_normalizes_line_endings_across_platforms(tmp_path):
+    lf = tmp_path / "lf.json"
+    crlf = tmp_path / "crlf.json"
+    lf.write_bytes(b'{"a": 1}\n')
+    crlf.write_bytes(b'{"a": 1}\r\n')
+
+    expected = hashlib.sha256(b'{"a": 1}\n').hexdigest()
+    assert validation.artifact_sha256(lf) == validation.artifact_sha256(crlf)
+    assert validation.artifact_sha256(lf) == expected
+
+    root = tmp_path / "root"
+    reports = root / "reports"
+    reports.mkdir(parents=True)
+    (reports / "report.json").write_bytes(b'{"a": 1}\r\n')
+    manifest = copy.deepcopy(_load_example())
+    manifest["artifact"]["path"] = "reports/report.json"
+    manifest["artifact"]["sha256"] = validation.artifact_sha256(lf)
+
+    assert validation.validate_manifest_data(manifest, _load_schema(), root=root) == []
+
+
 def test_submissions_page_example_block_is_valid_pending_manifest():
     page = (DOCS / "submissions.md").read_text(encoding="utf-8")
     match = re.search(
@@ -291,6 +314,23 @@ def test_dashboard_cli_check_and_submission_validation(tmp_path, capsys):
         == 0
     )
     assert "Submission manifest is valid" in capsys.readouterr().out
+
+    assert (
+        build.main(
+            [
+                "--hash-artifact",
+                str(
+                    ROOT
+                    / "reports"
+                    / "eval-set-extraction-ab-qwen3.5-397b-a17b-no-think.json"
+                ),
+            ]
+        )
+        == 0
+    )
+    assert capsys.readouterr().out.strip() == (
+        "a20f62331e155f3342e7c2a63c3849aebb5913504d5e26202a3eae0545a57394"
+    )
 
     invalid = copy.deepcopy(_load_example())
     invalid["benchmark"] = "unknown_benchmark"

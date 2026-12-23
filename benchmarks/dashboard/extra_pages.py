@@ -562,7 +562,7 @@ def render_submissions_page(root: Path) -> str:
         [
             "`artifact`",
             "`object`",
-            "Required `path`, `format` (`fastdocparse-report-json`), and lowercase 64-hex `sha256`.",
+            "Required `path`, `format` (`fastdocparse-report-json`), and lowercase 64-hex `sha256` of report bytes with CRLF/CR line endings normalized to LF.",
         ],
         [
             "`verification`",
@@ -655,8 +655,10 @@ def render_submissions_page(root: Path) -> str:
         "### Submission checklist",
         "",
         "1. Run the matching benchmark harness and save the raw JSON report.",
-        "2. Compute its hash with `shasum -a 256 path/to/report.json` (or",
-        "   `sha256sum` on Linux).",
+        "2. Compute its portable hash with",
+        "   `python benchmarks/dashboard/build.py --hash-artifact path/to/report.json`.",
+        "   Line endings are normalized to LF so the hash matches on Linux, macOS,",
+        "   and Windows.",
         "3. Copy the structure of the example manifest, set `verification.status` to",
         "   `pending`, and fill in `scope`, `reproduction`, and `artifact`.",
         "4. Validate locally:",

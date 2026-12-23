@@ -24,7 +24,7 @@ JSON manifest format is defined now.
 | `model` | `object` | Required `name`, `provider`; optional free-form `settings`. |
 | `scope` | `object` | Required `dataset`, `split`, `documents` (>= 1); optional `variants` list. |
 | `reproduction` | `object` | Required `command`, `code_revision`; optional free-form `environment`. |
-| `artifact` | `object` | Required `path`, `format` (`fastdocparse-report-json`), and lowercase 64-hex `sha256`. |
+| `artifact` | `object` | Required `path`, `format` (`fastdocparse-report-json`), and lowercase 64-hex `sha256` of report bytes with CRLF/CR line endings normalized to LF. |
 | `verification` | `object` | Required `status`; optional `reviewer`, `reviewed_at`, `notes`. Submitters start at `pending`. |
 | `notes` | `string` | Optional free-form context. |
 
@@ -59,8 +59,10 @@ generator.
 ### Submission checklist
 
 1. Run the matching benchmark harness and save the raw JSON report.
-2. Compute its hash with `shasum -a 256 path/to/report.json` (or
-   `sha256sum` on Linux).
+2. Compute its portable hash with
+   `python benchmarks/dashboard/build.py --hash-artifact path/to/report.json`.
+   Line endings are normalized to LF so the hash matches on Linux, macOS,
+   and Windows.
 3. Copy the structure of the example manifest, set `verification.status` to
    `pending`, and fill in `scope`, `reproduction`, and `artifact`.
 4. Validate locally:
