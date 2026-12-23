@@ -29,6 +29,11 @@ Dates are the PyPI upload dates, which are what a user upgrading actually sees.
 - A resume parsing cookbook page, `docs/cookbook/resume-parsing.md`: a resume
   schema, a synthetic sample resume, and the real output of one extraction run,
   including what grounding flagged and what it can't check ([#83]).
+- A generated Markdown + SVG benchmark dashboard in `docs/benchmarks/`, covering
+  the eval-set extraction A/B run, FUNSD OCR, CORD v2 receipts, and cTDaR Track B1
+  tables with leaderboards, charts, per-document drilldowns, caveats, a curated
+  status panel, and a JSON submission manifest format. Regenerate or verify drift
+  with `python benchmarks/dashboard/build.py` / `--check`.
 
 ## [0.3.0] — 2026-09-02
 

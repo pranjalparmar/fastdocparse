@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "benchmark": "eval_set_extraction_ab",
+  "run_id": "qwen3.5-397b-upb-eval-set-ab",
+  "submitter": {
+    "name": "fastdocparse maintainers",
+    "contact": "https://github.com/pranjalparmar/fastdocparse/issues",
+    "organization": "fastdocparse"
+  },
+  "submitted_at": "2026-12-23",
+  "model": {
+    "name": "gwdg.qwen3.5-397b-a17b-no-think",
+    "provider": "University of Paderborn AI Gateway",
+    "settings": {
+      "base_url": "https://ai-gateway.uni-paderborn.de/v1",
+      "request_timeout_seconds": 120,
+      "variants": ["legacy", "structured", "structured+evidence"]
+    }
+  },
+  "scope": {
+    "dataset": "benchmarks/eval_set",
+    "split": "synthetic 12-document eval set",
+    "documents": 12,
+    "variants": ["legacy", "structured", "structured+evidence"]
+  },
+  "reproduction": {
+    "command": "python benchmarks/eval_set/benchmark_extraction.py --model gwdg.qwen3.5-397b-a17b-no-think --base-url https://ai-gateway.uni-paderborn.de/v1 --request-timeout 120 --output reports/eval-set-extraction-ab-qwen3.5-397b-a17b-no-think.json",
+    "code_revision": "70f315cc240300c7ec8f728c6a13c9b79b5aede5"
+  },
+  "artifact": {
+    "path": "reports/eval-set-extraction-ab-qwen3.5-397b-a17b-no-think.json",
+    "format": "fastdocparse-report-json",
+    "sha256": "a20f62331e155f3342e7c2a63c3849aebb5913504d5e26202a3eae0545a57394"
+  },
+  "verification": {
+    "status": "verified_in_repo",
+    "reviewer": "fastdocparse maintainers",
+    "reviewed_at": "2026-12-23",
+    "notes": "Committed report exists in this repository and is rendered directly by the dashboard generator."
+  },
+  "notes": "Example manifest for a verified in-repo run. External submissions start with verification.status set to pending and do not appear on leaderboards until reviewed."
+}

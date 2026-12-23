@@ -1,0 +1,61 @@
+# Benchmark dashboard generator
+
+The public dashboard lives in [`docs/benchmarks/`](../../docs/benchmarks/README.md).
+It is plain Markdown and static SVG, generated from the committed JSON reports
+under `reports/` so the numbers cannot drift from the raw artifacts.
+
+## Regenerate and check
+
+From the repository root:
+
+```bash
+python benchmarks/dashboard/build.py
+python benchmarks/dashboard/build.py --check
+python benchmarks/dashboard/build.py --validate-submission benchmarks/dashboard/submission.example.json
+```
+
+`--check` compares every generated Markdown and SVG file with what is committed
+and exits non-zero if any file is stale. Run it after changing a report, status
+item, schema, or generator.
+
+## Sources
+
+| Source | Used for |
+|---|---|
+| [`reports/eval-set-extraction-ab-qwen3.5-397b-a17b-no-think.json`](../../reports/eval-set-extraction-ab-qwen3.5-397b-a17b-no-think.json) | Eval-set leaderboard, charts, and per-document drilldown |
+| [`reports/funsd-ocr-baseline.json`](../../reports/funsd-ocr-baseline.json) | FUNSD baseline, charts, and per-page drilldown |
+| [`reports/cord-v2-test-baseline.json`](../../reports/cord-v2-test-baseline.json) | CORD v2 test baseline and drilldown |
+| [`reports/cord-v2-validation-baseline.json`](../../reports/cord-v2-validation-baseline.json) | CORD v2 validation baseline and drilldown |
+| [`reports/cord-v2-validation-grouping-sweep.json`](../../reports/cord-v2-validation-grouping-sweep.json) | Validation-only grouping sweep chart and table |
+| [`reports/cord-v2-failure-diagnostics.json`](../../reports/cord-v2-failure-diagnostics.json) | CORD failure-category sample counts |
+| [`reports/ctdar-trackb1-baseline.json`](../../reports/ctdar-trackb1-baseline.json) | cTDaR baseline, chart, and per-page drilldown |
+| [`benchmarks/dashboard/status.json`](status.json) | Curated status and next-steps panel |
+| [`benchmarks/dashboard/submission.schema.json`](submission.schema.json) | Submission-ready JSON manifest format |
+
+## Leaderboard policy
+
+- V1 leaderboards include only verified in-repo runs rendered directly from
+  committed report JSON. Single-baseline benchmarks say so explicitly.
+- External model or variant runs use
+  [`submission.schema.json`](submission.schema.json) and start as `pending`.
+  They are not added to a leaderboard until reviewed and marked
+  `verified_external`.
+- Status items link to the tracking issues instead of duplicating live issue
+  state. Update [`status.json`](status.json) when project status changes.
+- The generator validates the manifest example against the schema, including
+  that a `verified_in_repo` manifest points at an existing artifact whose
+  SHA-256 matches.
+
+## Generated files
+
+The generator owns:
+
+- `docs/benchmarks/README.md`
+- `docs/benchmarks/eval-set.md`
+- `docs/benchmarks/funsd.md`
+- `docs/benchmarks/cord-v2.md`
+- `docs/benchmarks/ctdar.md`
+- `docs/benchmarks/submissions.md`
+- `docs/benchmarks/assets/*.svg`
+
+Do not edit those files by hand; edit the generator or source data and rerun it.
