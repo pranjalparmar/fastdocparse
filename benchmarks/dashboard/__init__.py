@@ -1,0 +1,1 @@
+"""Benchmark dashboard generator package."""

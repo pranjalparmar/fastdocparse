@@ -1,0 +1,77 @@
+{
+  "as_of": "2026-12-23",
+  "items": [
+    {
+      "area": "Evaluation harness and committed baselines",
+      "status": "done",
+      "summary": "The eval-set extraction A/B harness and FUNSD, CORD v2, and cTDaR baseline runners have saved reports in reports/. This dashboard renders those reports directly.",
+      "links": [
+        { "label": "Eval set", "url": "eval-set.md" },
+        { "label": "FUNSD", "url": "funsd.md" },
+        { "label": "CORD v2", "url": "cord-v2.md" },
+        { "label": "cTDaR", "url": "ctdar.md" }
+      ]
+    },
+    {
+      "area": "Vision-LLM baseline (#19, #101)",
+      "status": "in_progress",
+      "summary": "The synthetic eval set and paired extraction harness exist, but a vision-LLM run on the same documents is still open. No external model is ranked here yet.",
+      "links": [
+        { "label": "#19", "url": "https://github.com/pranjalparmar/fastdocparse/issues/19" },
+        { "label": "#101", "url": "https://github.com/pranjalparmar/fastdocparse/issues/101" },
+        { "label": "Eval-set page", "url": "eval-set.md" }
+      ]
+    },
+    {
+      "area": "Latency and cost per document (#102)",
+      "status": "next",
+      "summary": "Not measured as a benchmark result. Summed elapsed time in the latest eval report includes gateway stalls and must not be read as a speed comparison.",
+      "links": [
+        { "label": "#102", "url": "https://github.com/pranjalparmar/fastdocparse/issues/102" }
+      ]
+    },
+    {
+      "area": "Field-level bbox-localization experiment (#103)",
+      "status": "next",
+      "summary": "An open experiment: measure how often bbox search alone locates an ungrounded field before any VLM call is needed.",
+      "links": [
+        { "label": "#103", "url": "https://github.com/pranjalparmar/fastdocparse/issues/103" }
+      ]
+    },
+    {
+      "area": "Scanned-table recognition (cTDaR)",
+      "status": "known_gap",
+      "summary": "The parser emits no table regions or cells for image-only scans (0/35 tables, 0/8,975 cells in the sample). Closing this needs a separate scanned-table backend, not a prompt change.",
+      "links": [
+        { "label": "cTDaR page", "url": "ctdar.md" },
+        { "label": "Benchmark notes", "url": "../../benchmarks/ctdar/README.md" }
+      ]
+    },
+    {
+      "area": "CORD line grouping and receipt metrics",
+      "status": "not_adopted",
+      "summary": "The validation-only grouping sweep did not beat the validation baseline and is not adopted. CORD scores here measure OCR plus agreement with valid_line box segmentation, not official CORD leaderboard scores or semantic grouping.",
+      "links": [
+        { "label": "CORD v2 page", "url": "cord-v2.md" },
+        { "label": "Manual audit", "url": "../../reports/cord-v2-manual-failure-audit.md" }
+      ]
+    },
+    {
+      "area": "Eval-set extraction options",
+      "status": "opt_in",
+      "summary": "structured_pdf and include_evidence remain off by default. On the current 12-document, one-model run structured_pdf adds no PDF accuracy over legacy; include_evidence adds 100% PDF evidence coverage without changing PDF values or flags.",
+      "links": [
+        { "label": "Eval-set page", "url": "eval-set.md" },
+        { "label": "Report", "url": "../../reports/eval-set-extraction-ab-qwen3.5-397b-a17b-no-think.md" }
+      ]
+    },
+    {
+      "area": "Known eval-set edge cases",
+      "status": "known_gap",
+      "summary": "Remaining misses are OCR spacing/corruption on PNGs, enum casing flagged as invalid_format, call-to-call variance on form_02_clean_image, and importer/ship-to address mixing on inv_07_multicolumn_tables.",
+      "links": [
+        { "label": "Eval-set page", "url": "eval-set.md" }
+      ]
+    }
+  ]
+}
