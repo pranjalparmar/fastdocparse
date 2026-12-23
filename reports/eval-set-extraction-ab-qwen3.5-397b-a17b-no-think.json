@@ -19,13 +19,13 @@
       "aggregate": {
         "top_level": {
           "total": 112,
-          "match": 93,
+          "match": 95,
           "correct_null": 2,
           "missing": 0,
           "hallucination": 0,
-          "mismatch": 17,
-          "grounded": 106,
-          "ungrounded": 4,
+          "mismatch": 15,
+          "grounded": 108,
+          "ungrounded": 2,
           "missing_required": 0,
           "invalid_format": 4,
           "failed_check": 0,
@@ -33,22 +33,22 @@
           "fields_with_evidence": 0,
           "non_null_fields": 110,
           "non_null_fields_with_evidence": 0,
-          "correct": 95,
-          "accuracy": 0.8482142857142857,
-          "present_value_accuracy": 0.8454545454545455
+          "correct": 97,
+          "accuracy": 0.8660714285714286,
+          "present_value_accuracy": 0.8636363636363636
         },
         "grounding": {
-          "grounded": 106,
-          "ungrounded": 4,
+          "grounded": 108,
+          "ungrounded": 2,
           "missing_required": 0,
           "invalid_format": 4,
           "failed_check": 0
         },
         "list_cells": {
           "reference_cells": 150,
-          "matched_cells": 122,
+          "matched_cells": 146,
           "extra_rows": 0,
-          "recall": 0.8133333333333334
+          "recall": 0.9733333333333334
         },
         "evidence": {
           "fields_with_evidence_key": 0,
@@ -132,21 +132,21 @@
           },
           "line_items": {
             "total": 8,
+            "match": 6,
+            "correct_null": 0,
+            "missing": 0,
+            "hallucination": 0,
+            "mismatch": 2,
+            "accuracy": 0.75
+          },
+          "full_name": {
+            "total": 4,
             "match": 2,
             "correct_null": 0,
             "missing": 0,
             "hallucination": 0,
-            "mismatch": 6,
-            "accuracy": 0.25
-          },
-          "full_name": {
-            "total": 4,
-            "match": 3,
-            "correct_null": 0,
-            "missing": 0,
-            "hallucination": 0,
-            "mismatch": 1,
-            "accuracy": 0.75
+            "mismatch": 2,
+            "accuracy": 0.5
           },
           "date_of_birth": {
             "total": 4,
@@ -177,12 +177,12 @@
           },
           "street_address": {
             "total": 4,
-            "match": 3,
+            "match": 2,
             "correct_null": 0,
             "missing": 0,
             "hallucination": 0,
-            "mismatch": 1,
-            "accuracy": 0.75
+            "mismatch": 2,
+            "accuracy": 0.5
           },
           "city": {
             "total": 4,
@@ -235,13 +235,13 @@
             "documents": 8,
             "top_level": {
               "total": 74,
-              "match": 68,
+              "match": 72,
               "correct_null": 1,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 5,
-              "grounded": 71,
-              "ungrounded": 2,
+              "mismatch": 1,
+              "grounded": 73,
+              "ungrounded": 0,
               "missing_required": 0,
               "invalid_format": 2,
               "failed_check": 0,
@@ -249,22 +249,22 @@
               "fields_with_evidence": 0,
               "non_null_fields": 73,
               "non_null_fields_with_evidence": 0,
-              "correct": 69,
-              "accuracy": 0.9324324324324325,
-              "present_value_accuracy": 0.9315068493150684
+              "correct": 73,
+              "accuracy": 0.9864864864864865,
+              "present_value_accuracy": 0.9863013698630136
             },
             "grounding": {
-              "grounded": 71,
-              "ungrounded": 2,
+              "grounded": 73,
+              "ungrounded": 0,
               "missing_required": 0,
               "invalid_format": 2,
               "failed_check": 0
             },
             "list_cells": {
               "reference_cells": 125,
-              "matched_cells": 106,
+              "matched_cells": 125,
               "extra_rows": 0,
-              "recall": 0.848
+              "recall": 1.0
             },
             "evidence": {
               "fields_with_evidence_key": 0,
@@ -348,12 +348,12 @@
               },
               "line_items": {
                 "total": 6,
-                "match": 2,
+                "match": 6,
                 "correct_null": 0,
                 "missing": 0,
                 "hallucination": 0,
-                "mismatch": 4,
-                "accuracy": 0.3333333333333333
+                "mismatch": 0,
+                "accuracy": 1.0
               },
               "full_name": {
                 "total": 2,
@@ -451,11 +451,11 @@
             "documents": 4,
             "top_level": {
               "total": 38,
-              "match": 25,
+              "match": 23,
               "correct_null": 1,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 12,
+              "mismatch": 14,
               "grounded": 35,
               "ungrounded": 2,
               "missing_required": 0,
@@ -465,9 +465,9 @@
               "fields_with_evidence": 0,
               "non_null_fields": 37,
               "non_null_fields_with_evidence": 0,
-              "correct": 26,
-              "accuracy": 0.6842105263157895,
-              "present_value_accuracy": 0.6756756756756757
+              "correct": 24,
+              "accuracy": 0.631578947368421,
+              "present_value_accuracy": 0.6216216216216216
             },
             "grounding": {
               "grounded": 35,
@@ -478,9 +478,9 @@
             },
             "list_cells": {
               "reference_cells": 25,
-              "matched_cells": 16,
+              "matched_cells": 21,
               "extra_rows": 0,
-              "recall": 0.64
+              "recall": 0.84
             },
             "evidence": {
               "fields_with_evidence_key": 0,
@@ -573,12 +573,12 @@
               },
               "full_name": {
                 "total": 2,
-                "match": 1,
+                "match": 0,
                 "correct_null": 0,
                 "missing": 0,
                 "hallucination": 0,
-                "mismatch": 1,
-                "accuracy": 0.5
+                "mismatch": 2,
+                "accuracy": 0.0
               },
               "date_of_birth": {
                 "total": 2,
@@ -609,12 +609,12 @@
               },
               "street_address": {
                 "total": 2,
-                "match": 1,
+                "match": 0,
                 "correct_null": 0,
                 "missing": 0,
                 "hallucination": 0,
-                "mismatch": 1,
-                "accuracy": 0.5
+                "mismatch": 2,
+                "accuracy": 0.0
               },
               "city": {
                 "total": 2,
@@ -670,16 +670,16 @@
           "format": "pdf",
           "category": "sweet_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 0.484,
+          "elapsed_seconds": 4.149,
           "error": null,
           "score": {
             "counts": {
               "total": 9,
-              "match": 8,
+              "match": 9,
               "correct_null": 0,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 1,
+              "mismatch": 0,
               "grounded": 9,
               "ungrounded": 0,
               "missing_required": 0,
@@ -692,7 +692,7 @@
             },
             "list_cells": {
               "reference_cells": 15,
-              "matched_cells": 12,
+              "matched_cells": 15,
               "extra_rows": 0
             },
             "fields": {
@@ -795,27 +795,27 @@
                 "actual": [
                   {
                     "product_name": "Ceramic Mug",
-                    "product_description": "Ceramic Mug",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 6.5,
                     "quantity": 24
                   },
                   {
                     "product_name": "Steel Water Bottle",
-                    "product_description": "Steel Water Bottle",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 14.0,
                     "quantity": 12
                   },
                   {
                     "product_name": "Canvas Tote",
-                    "product_description": "Canvas Tote",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 4.25,
                     "quantity": 30
                   }
                 ],
-                "outcome": "mismatch",
+                "outcome": "match",
                 "flags": [
                   "grounded"
                 ],
@@ -888,21 +888,21 @@
               "value": [
                 {
                   "product_name": "Ceramic Mug",
-                  "product_description": "Ceramic Mug",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 6.5,
                   "quantity": 24
                 },
                 {
                   "product_name": "Steel Water Bottle",
-                  "product_description": "Steel Water Bottle",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 14.0,
                   "quantity": 12
                 },
                 {
                   "product_name": "Canvas Tote",
-                  "product_description": "Canvas Tote",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 4.25,
                   "quantity": 30
@@ -919,7 +919,7 @@
           "format": "pdf",
           "category": "sweet_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 9.9,
+          "elapsed_seconds": 3.368,
           "error": null,
           "score": {
             "counts": {
@@ -929,8 +929,8 @@
               "missing": 0,
               "hallucination": 0,
               "mismatch": 0,
-              "grounded": 8,
-              "ungrounded": 1,
+              "grounded": 9,
+              "ungrounded": 0,
               "missing_required": 0,
               "invalid_format": 0,
               "failed_check": 0,
@@ -959,7 +959,7 @@
                 "actual": "2025-06-12",
                 "outcome": "match",
                 "flags": [
-                  "ungrounded"
+                  "grounded"
                 ],
                 "evidence_count": null
               },
@@ -1086,9 +1086,9 @@
             },
             "invoice_date": {
               "value": "2025-06-12",
-              "confidence": "low",
+              "confidence": "high",
               "flags": [
-                "ungrounded"
+                "grounded"
               ]
             },
             "exporter_name": {
@@ -1168,7 +1168,7 @@
           "format": "png",
           "category": "sweet_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 11.873,
+          "elapsed_seconds": 5.993,
           "error": null,
           "score": {
             "counts": {
@@ -1190,7 +1190,7 @@
             },
             "list_cells": {
               "reference_cells": 10,
-              "matched_cells": 6,
+              "matched_cells": 8,
               "extra_rows": 0
             },
             "fields": {
@@ -1286,14 +1286,14 @@
                 "actual": [
                   {
                     "product_name": "OakPictureFrame",
-                    "product_description": "OakPictureFrame",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 18.0,
                     "quantity": 15
                   },
                   {
                     "product_name": "LinenTableRunner",
-                    "product_description": "LinenTableRunner",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 22.5,
                     "quantity": 8
@@ -1372,14 +1372,14 @@
               "value": [
                 {
                   "product_name": "OakPictureFrame",
-                  "product_description": "OakPictureFrame",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 18.0,
                   "quantity": 15
                 },
                 {
                   "product_name": "LinenTableRunner",
-                  "product_description": "LinenTableRunner",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 22.5,
                   "quantity": 8
@@ -1396,18 +1396,18 @@
           "format": "pdf",
           "category": "sweet_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 7.262,
+          "elapsed_seconds": 3.078,
           "error": null,
           "score": {
             "counts": {
               "total": 9,
-              "match": 8,
+              "match": 9,
               "correct_null": 0,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 1,
-              "grounded": 8,
-              "ungrounded": 1,
+              "mismatch": 0,
+              "grounded": 9,
+              "ungrounded": 0,
               "missing_required": 0,
               "invalid_format": 0,
               "failed_check": 0,
@@ -1418,7 +1418,7 @@
             },
             "list_cells": {
               "reference_cells": 10,
-              "matched_cells": 8,
+              "matched_cells": 10,
               "extra_rows": 0
             },
             "fields": {
@@ -1436,7 +1436,7 @@
                 "actual": "2025-01-15",
                 "outcome": "match",
                 "flags": [
-                  "ungrounded"
+                  "grounded"
                 ],
                 "evidence_count": null
               },
@@ -1514,20 +1514,20 @@
                 "actual": [
                   {
                     "product_name": "Cotton Kurta",
-                    "product_description": "Cotton Kurta",
+                    "product_description": null,
                     "hs_code": "6206.30",
                     "unit_price": 420.0,
                     "quantity": 50
                   },
                   {
                     "product_name": "Silk Scarf",
-                    "product_description": "Silk Scarf",
+                    "product_description": null,
                     "hs_code": "6214.10",
                     "unit_price": 650.0,
                     "quantity": 40
                   }
                 ],
-                "outcome": "mismatch",
+                "outcome": "match",
                 "flags": [
                   "grounded"
                 ],
@@ -1549,9 +1549,9 @@
             },
             "invoice_date": {
               "value": "2025-01-15",
-              "confidence": "low",
+              "confidence": "high",
               "flags": [
-                "ungrounded"
+                "grounded"
               ]
             },
             "exporter_name": {
@@ -1600,14 +1600,14 @@
               "value": [
                 {
                   "product_name": "Cotton Kurta",
-                  "product_description": "Cotton Kurta",
+                  "product_description": null,
                   "hs_code": "6206.30",
                   "unit_price": 420.0,
                   "quantity": 50
                 },
                 {
                   "product_name": "Silk Scarf",
-                  "product_description": "Silk Scarf",
+                  "product_description": null,
                   "hs_code": "6214.10",
                   "unit_price": 650.0,
                   "quantity": 40
@@ -1624,16 +1624,16 @@
           "format": "pdf",
           "category": "sweet_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 21.173,
+          "elapsed_seconds": 6.832,
           "error": null,
           "score": {
             "counts": {
               "total": 9,
-              "match": 8,
+              "match": 9,
               "correct_null": 0,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 1,
+              "mismatch": 0,
               "grounded": 9,
               "ungrounded": 0,
               "missing_required": 0,
@@ -1646,7 +1646,7 @@
             },
             "list_cells": {
               "reference_cells": 60,
-              "matched_cells": 48,
+              "matched_cells": 60,
               "extra_rows": 0
             },
             "fields": {
@@ -1812,90 +1812,90 @@
                 "actual": [
                   {
                     "product_name": "Hex Bolt M8",
-                    "product_description": "Hex Bolt M8",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.18,
                     "quantity": 500
                   },
                   {
                     "product_name": "Hex Nut M8",
-                    "product_description": "Hex Nut M8",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.06,
                     "quantity": 500
                   },
                   {
                     "product_name": "Washer M8",
-                    "product_description": "Washer M8",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.03,
                     "quantity": 1000
                   },
                   {
                     "product_name": "Hex Bolt M10",
-                    "product_description": "Hex Bolt M10",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.27,
                     "quantity": 300
                   },
                   {
                     "product_name": "Hex Nut M10",
-                    "product_description": "Hex Nut M10",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.09,
                     "quantity": 300
                   },
                   {
                     "product_name": "Washer M10",
-                    "product_description": "Washer M10",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.04,
                     "quantity": 600
                   },
                   {
                     "product_name": "Wood Screw 4x40",
-                    "product_description": "Wood Screw 4x40",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.05,
                     "quantity": 2000
                   },
                   {
                     "product_name": "Wood Screw 5x60",
-                    "product_description": "Wood Screw 5x60",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.08,
                     "quantity": 1500
                   },
                   {
                     "product_name": "Wall Plug 6 mm",
-                    "product_description": "Wall Plug 6 mm",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.04,
                     "quantity": 800
                   },
                   {
                     "product_name": "Wall Plug 8 mm",
-                    "product_description": "Wall Plug 8 mm",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.05,
                     "quantity": 800
                   },
                   {
                     "product_name": "Cable Tie 200 mm",
-                    "product_description": "Cable Tie 200 mm",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.02,
                     "quantity": 5000
                   },
                   {
                     "product_name": "Cable Tie 300 mm",
-                    "product_description": "Cable Tie 300 mm",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.03,
                     "quantity": 2500
                   }
                 ],
-                "outcome": "mismatch",
+                "outcome": "match",
                 "flags": [
                   "grounded"
                 ],
@@ -1968,84 +1968,84 @@
               "value": [
                 {
                   "product_name": "Hex Bolt M8",
-                  "product_description": "Hex Bolt M8",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.18,
                   "quantity": 500
                 },
                 {
                   "product_name": "Hex Nut M8",
-                  "product_description": "Hex Nut M8",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.06,
                   "quantity": 500
                 },
                 {
                   "product_name": "Washer M8",
-                  "product_description": "Washer M8",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.03,
                   "quantity": 1000
                 },
                 {
                   "product_name": "Hex Bolt M10",
-                  "product_description": "Hex Bolt M10",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.27,
                   "quantity": 300
                 },
                 {
                   "product_name": "Hex Nut M10",
-                  "product_description": "Hex Nut M10",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.09,
                   "quantity": 300
                 },
                 {
                   "product_name": "Washer M10",
-                  "product_description": "Washer M10",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.04,
                   "quantity": 600
                 },
                 {
                   "product_name": "Wood Screw 4x40",
-                  "product_description": "Wood Screw 4x40",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.05,
                   "quantity": 2000
                 },
                 {
                   "product_name": "Wood Screw 5x60",
-                  "product_description": "Wood Screw 5x60",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.08,
                   "quantity": 1500
                 },
                 {
                   "product_name": "Wall Plug 6 mm",
-                  "product_description": "Wall Plug 6 mm",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.04,
                   "quantity": 800
                 },
                 {
                   "product_name": "Wall Plug 8 mm",
-                  "product_description": "Wall Plug 8 mm",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.05,
                   "quantity": 800
                 },
                 {
                   "product_name": "Cable Tie 200 mm",
-                  "product_description": "Cable Tie 200 mm",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.02,
                   "quantity": 5000
                 },
                 {
                   "product_name": "Cable Tie 300 mm",
-                  "product_description": "Cable Tie 300 mm",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.03,
                   "quantity": 2500
@@ -2062,7 +2062,7 @@
           "format": "png",
           "category": "weak_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 9.85,
+          "elapsed_seconds": 4.437,
           "error": null,
           "score": {
             "counts": {
@@ -2084,7 +2084,7 @@
             },
             "list_cells": {
               "reference_cells": 15,
-              "matched_cells": 10,
+              "matched_cells": 13,
               "extra_rows": 0
             },
             "fields": {
@@ -2187,21 +2187,21 @@
                 "actual": [
                   {
                     "product_name": "Matcha Tin 100g",
-                    "product_description": "Matcha Tin 100g",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 1800,
                     "quantity": 40
                   },
                   {
                     "product_name": "BambooWhisk",
-                    "product_description": "BambooWhisk",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 2400,
                     "quantity": 25
                   },
                   {
                     "product_name": "TeaBowl",
-                    "product_description": "TeaBowl",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 5600,
                     "quantity": 12
@@ -2280,21 +2280,21 @@
               "value": [
                 {
                   "product_name": "Matcha Tin 100g",
-                  "product_description": "Matcha Tin 100g",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 1800,
                   "quantity": 40
                 },
                 {
                   "product_name": "BambooWhisk",
-                  "product_description": "BambooWhisk",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 2400,
                   "quantity": 25
                 },
                 {
                   "product_name": "TeaBowl",
-                  "product_description": "TeaBowl",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 5600,
                   "quantity": 12
@@ -2311,7 +2311,7 @@
           "format": "pdf",
           "category": "weak_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 9.814,
+          "elapsed_seconds": 8.386,
           "error": null,
           "score": {
             "counts": {
@@ -2560,16 +2560,16 @@
           "format": "pdf",
           "category": "sweet_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 6.819,
+          "elapsed_seconds": 2.763,
           "error": null,
           "score": {
             "counts": {
               "total": 9,
-              "match": 7,
+              "match": 8,
               "correct_null": 1,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 1,
+              "mismatch": 0,
               "grounded": 8,
               "ungrounded": 0,
               "missing_required": 0,
@@ -2582,7 +2582,7 @@
             },
             "list_cells": {
               "reference_cells": 10,
-              "matched_cells": 8,
+              "matched_cells": 10,
               "extra_rows": 0
             },
             "fields": {
@@ -2676,20 +2676,20 @@
                 "actual": [
                   {
                     "product_name": "Consulting Hours",
-                    "product_description": "Consulting Hours",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 95.0,
                     "quantity": 18
                   },
                   {
                     "product_name": "Travel Expenses",
-                    "product_description": "Travel Expenses",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 412.6,
                     "quantity": 1
                   }
                 ],
-                "outcome": "mismatch",
+                "outcome": "match",
                 "flags": [
                   "grounded"
                 ],
@@ -2760,14 +2760,14 @@
               "value": [
                 {
                   "product_name": "Consulting Hours",
-                  "product_description": "Consulting Hours",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 95.0,
                   "quantity": 18
                 },
                 {
                   "product_name": "Travel Expenses",
-                  "product_description": "Travel Expenses",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 412.6,
                   "quantity": 1
@@ -2784,7 +2784,7 @@
           "format": "pdf",
           "category": "sweet_spot",
           "schema": "benchmarks/eval_set/schemas/membership_form.json",
-          "elapsed_seconds": 5.224,
+          "elapsed_seconds": 1.739,
           "error": null,
           "score": {
             "counts": {
@@ -2985,16 +2985,16 @@
           "format": "png",
           "category": "sweet_spot",
           "schema": "benchmarks/eval_set/schemas/membership_form.json",
-          "elapsed_seconds": 7.929,
+          "elapsed_seconds": 2.712,
           "error": null,
           "score": {
             "counts": {
               "total": 10,
-              "match": 9,
+              "match": 7,
               "correct_null": 1,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 0,
+              "mismatch": 2,
               "grounded": 7,
               "ungrounded": 2,
               "missing_required": 0,
@@ -3013,8 +3013,8 @@
             "fields": {
               "full_name": {
                 "expected": "Marcus Delgado",
-                "actual": "Marcus Delgado",
-                "outcome": "match",
+                "actual": "MarcusDelgado",
+                "outcome": "mismatch",
                 "flags": [
                   "grounded"
                 ],
@@ -3049,8 +3049,8 @@
               },
               "street_address": {
                 "expected": "19 Hemenway St, Apt 4",
-                "actual": "19 Hemenway St, Apt 4",
-                "outcome": "match",
+                "actual": "19Hemenway St,Apt4",
+                "outcome": "mismatch",
                 "flags": [
                   "grounded"
                 ],
@@ -3108,7 +3108,7 @@
               "truncation_reason": null
             },
             "full_name": {
-              "value": "Marcus Delgado",
+              "value": "MarcusDelgado",
               "confidence": "high",
               "flags": [
                 "grounded"
@@ -3136,7 +3136,7 @@
               ]
             },
             "street_address": {
-              "value": "19 Hemenway St, Apt 4",
+              "value": "19Hemenway St,Apt4",
               "confidence": "high",
               "flags": [
                 "grounded"
@@ -3182,7 +3182,7 @@
           "format": "png",
           "category": "weak_spot",
           "schema": "benchmarks/eval_set/schemas/membership_form.json",
-          "elapsed_seconds": 5.977,
+          "elapsed_seconds": 62.851,
           "error": null,
           "score": {
             "counts": {
@@ -3383,7 +3383,7 @@
           "format": "pdf",
           "category": "weak_spot",
           "schema": "benchmarks/eval_set/schemas/membership_form.json",
-          "elapsed_seconds": 4.155,
+          "elapsed_seconds": 1.7,
           "error": null,
           "score": {
             "counts": {
@@ -3590,13 +3590,13 @@
       "aggregate": {
         "top_level": {
           "total": 112,
-          "match": 93,
+          "match": 95,
           "correct_null": 2,
           "missing": 0,
           "hallucination": 0,
-          "mismatch": 17,
-          "grounded": 106,
-          "ungrounded": 4,
+          "mismatch": 15,
+          "grounded": 108,
+          "ungrounded": 2,
           "missing_required": 0,
           "invalid_format": 4,
           "failed_check": 0,
@@ -3604,22 +3604,22 @@
           "fields_with_evidence": 0,
           "non_null_fields": 110,
           "non_null_fields_with_evidence": 0,
-          "correct": 95,
-          "accuracy": 0.8482142857142857,
-          "present_value_accuracy": 0.8454545454545455
+          "correct": 97,
+          "accuracy": 0.8660714285714286,
+          "present_value_accuracy": 0.8636363636363636
         },
         "grounding": {
-          "grounded": 106,
-          "ungrounded": 4,
+          "grounded": 108,
+          "ungrounded": 2,
           "missing_required": 0,
           "invalid_format": 4,
           "failed_check": 0
         },
         "list_cells": {
           "reference_cells": 150,
-          "matched_cells": 122,
+          "matched_cells": 146,
           "extra_rows": 0,
-          "recall": 0.8133333333333334
+          "recall": 0.9733333333333334
         },
         "evidence": {
           "fields_with_evidence_key": 0,
@@ -3703,21 +3703,21 @@
           },
           "line_items": {
             "total": 8,
+            "match": 6,
+            "correct_null": 0,
+            "missing": 0,
+            "hallucination": 0,
+            "mismatch": 2,
+            "accuracy": 0.75
+          },
+          "full_name": {
+            "total": 4,
             "match": 2,
             "correct_null": 0,
             "missing": 0,
             "hallucination": 0,
-            "mismatch": 6,
-            "accuracy": 0.25
-          },
-          "full_name": {
-            "total": 4,
-            "match": 3,
-            "correct_null": 0,
-            "missing": 0,
-            "hallucination": 0,
-            "mismatch": 1,
-            "accuracy": 0.75
+            "mismatch": 2,
+            "accuracy": 0.5
           },
           "date_of_birth": {
             "total": 4,
@@ -3748,12 +3748,12 @@
           },
           "street_address": {
             "total": 4,
-            "match": 3,
+            "match": 2,
             "correct_null": 0,
             "missing": 0,
             "hallucination": 0,
-            "mismatch": 1,
-            "accuracy": 0.75
+            "mismatch": 2,
+            "accuracy": 0.5
           },
           "city": {
             "total": 4,
@@ -3806,13 +3806,13 @@
             "documents": 8,
             "top_level": {
               "total": 74,
-              "match": 68,
+              "match": 72,
               "correct_null": 1,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 5,
-              "grounded": 71,
-              "ungrounded": 2,
+              "mismatch": 1,
+              "grounded": 73,
+              "ungrounded": 0,
               "missing_required": 0,
               "invalid_format": 2,
               "failed_check": 0,
@@ -3820,22 +3820,22 @@
               "fields_with_evidence": 0,
               "non_null_fields": 73,
               "non_null_fields_with_evidence": 0,
-              "correct": 69,
-              "accuracy": 0.9324324324324325,
-              "present_value_accuracy": 0.9315068493150684
+              "correct": 73,
+              "accuracy": 0.9864864864864865,
+              "present_value_accuracy": 0.9863013698630136
             },
             "grounding": {
-              "grounded": 71,
-              "ungrounded": 2,
+              "grounded": 73,
+              "ungrounded": 0,
               "missing_required": 0,
               "invalid_format": 2,
               "failed_check": 0
             },
             "list_cells": {
               "reference_cells": 125,
-              "matched_cells": 106,
+              "matched_cells": 125,
               "extra_rows": 0,
-              "recall": 0.848
+              "recall": 1.0
             },
             "evidence": {
               "fields_with_evidence_key": 0,
@@ -3919,12 +3919,12 @@
               },
               "line_items": {
                 "total": 6,
-                "match": 2,
+                "match": 6,
                 "correct_null": 0,
                 "missing": 0,
                 "hallucination": 0,
-                "mismatch": 4,
-                "accuracy": 0.3333333333333333
+                "mismatch": 0,
+                "accuracy": 1.0
               },
               "full_name": {
                 "total": 2,
@@ -4022,11 +4022,11 @@
             "documents": 4,
             "top_level": {
               "total": 38,
-              "match": 25,
+              "match": 23,
               "correct_null": 1,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 12,
+              "mismatch": 14,
               "grounded": 35,
               "ungrounded": 2,
               "missing_required": 0,
@@ -4036,9 +4036,9 @@
               "fields_with_evidence": 0,
               "non_null_fields": 37,
               "non_null_fields_with_evidence": 0,
-              "correct": 26,
-              "accuracy": 0.6842105263157895,
-              "present_value_accuracy": 0.6756756756756757
+              "correct": 24,
+              "accuracy": 0.631578947368421,
+              "present_value_accuracy": 0.6216216216216216
             },
             "grounding": {
               "grounded": 35,
@@ -4049,9 +4049,9 @@
             },
             "list_cells": {
               "reference_cells": 25,
-              "matched_cells": 16,
+              "matched_cells": 21,
               "extra_rows": 0,
-              "recall": 0.64
+              "recall": 0.84
             },
             "evidence": {
               "fields_with_evidence_key": 0,
@@ -4144,12 +4144,12 @@
               },
               "full_name": {
                 "total": 2,
-                "match": 1,
+                "match": 0,
                 "correct_null": 0,
                 "missing": 0,
                 "hallucination": 0,
-                "mismatch": 1,
-                "accuracy": 0.5
+                "mismatch": 2,
+                "accuracy": 0.0
               },
               "date_of_birth": {
                 "total": 2,
@@ -4180,12 +4180,12 @@
               },
               "street_address": {
                 "total": 2,
-                "match": 1,
+                "match": 0,
                 "correct_null": 0,
                 "missing": 0,
                 "hallucination": 0,
-                "mismatch": 1,
-                "accuracy": 0.5
+                "mismatch": 2,
+                "accuracy": 0.0
               },
               "city": {
                 "total": 2,
@@ -4241,16 +4241,16 @@
           "format": "pdf",
           "category": "sweet_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 8.29,
+          "elapsed_seconds": 3.174,
           "error": null,
           "score": {
             "counts": {
               "total": 9,
-              "match": 8,
+              "match": 9,
               "correct_null": 0,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 1,
+              "mismatch": 0,
               "grounded": 9,
               "ungrounded": 0,
               "missing_required": 0,
@@ -4263,7 +4263,7 @@
             },
             "list_cells": {
               "reference_cells": 15,
-              "matched_cells": 12,
+              "matched_cells": 15,
               "extra_rows": 0
             },
             "fields": {
@@ -4366,27 +4366,27 @@
                 "actual": [
                   {
                     "product_name": "Ceramic Mug",
-                    "product_description": "Ceramic Mug",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 6.5,
                     "quantity": 24
                   },
                   {
                     "product_name": "Steel Water Bottle",
-                    "product_description": "Steel Water Bottle",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 14.0,
                     "quantity": 12
                   },
                   {
                     "product_name": "Canvas Tote",
-                    "product_description": "Canvas Tote",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 4.25,
                     "quantity": 30
                   }
                 ],
-                "outcome": "mismatch",
+                "outcome": "match",
                 "flags": [
                   "grounded"
                 ],
@@ -4466,21 +4466,21 @@
               "value": [
                 {
                   "product_name": "Ceramic Mug",
-                  "product_description": "Ceramic Mug",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 6.5,
                   "quantity": 24
                 },
                 {
                   "product_name": "Steel Water Bottle",
-                  "product_description": "Steel Water Bottle",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 14.0,
                   "quantity": 12
                 },
                 {
                   "product_name": "Canvas Tote",
-                  "product_description": "Canvas Tote",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 4.25,
                   "quantity": 30
@@ -4497,7 +4497,7 @@
           "format": "pdf",
           "category": "sweet_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 10.444,
+          "elapsed_seconds": 3.481,
           "error": null,
           "score": {
             "counts": {
@@ -4507,8 +4507,8 @@
               "missing": 0,
               "hallucination": 0,
               "mismatch": 0,
-              "grounded": 8,
-              "ungrounded": 1,
+              "grounded": 9,
+              "ungrounded": 0,
               "missing_required": 0,
               "invalid_format": 0,
               "failed_check": 0,
@@ -4537,7 +4537,7 @@
                 "actual": "2025-06-12",
                 "outcome": "match",
                 "flags": [
-                  "ungrounded"
+                  "grounded"
                 ],
                 "evidence_count": null
               },
@@ -4671,9 +4671,9 @@
             },
             "invoice_date": {
               "value": "2025-06-12",
-              "confidence": "low",
+              "confidence": "high",
               "flags": [
-                "ungrounded"
+                "grounded"
               ]
             },
             "exporter_name": {
@@ -4753,7 +4753,7 @@
           "format": "png",
           "category": "sweet_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 1.736,
+          "elapsed_seconds": 11.155,
           "error": null,
           "score": {
             "counts": {
@@ -4775,7 +4775,7 @@
             },
             "list_cells": {
               "reference_cells": 10,
-              "matched_cells": 6,
+              "matched_cells": 8,
               "extra_rows": 0
             },
             "fields": {
@@ -4871,14 +4871,14 @@
                 "actual": [
                   {
                     "product_name": "OakPictureFrame",
-                    "product_description": "OakPictureFrame",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 18.0,
                     "quantity": 15
                   },
                   {
                     "product_name": "LinenTableRunner",
-                    "product_description": "LinenTableRunner",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 22.5,
                     "quantity": 8
@@ -4957,14 +4957,14 @@
               "value": [
                 {
                   "product_name": "OakPictureFrame",
-                  "product_description": "OakPictureFrame",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 18.0,
                   "quantity": 15
                 },
                 {
                   "product_name": "LinenTableRunner",
-                  "product_description": "LinenTableRunner",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 22.5,
                   "quantity": 8
@@ -4981,18 +4981,18 @@
           "format": "pdf",
           "category": "sweet_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 5.525,
+          "elapsed_seconds": 3.278,
           "error": null,
           "score": {
             "counts": {
               "total": 9,
-              "match": 8,
+              "match": 9,
               "correct_null": 0,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 1,
-              "grounded": 8,
-              "ungrounded": 1,
+              "mismatch": 0,
+              "grounded": 9,
+              "ungrounded": 0,
               "missing_required": 0,
               "invalid_format": 0,
               "failed_check": 0,
@@ -5003,7 +5003,7 @@
             },
             "list_cells": {
               "reference_cells": 10,
-              "matched_cells": 8,
+              "matched_cells": 10,
               "extra_rows": 0
             },
             "fields": {
@@ -5021,7 +5021,7 @@
                 "actual": "2025-01-15",
                 "outcome": "match",
                 "flags": [
-                  "ungrounded"
+                  "grounded"
                 ],
                 "evidence_count": null
               },
@@ -5099,20 +5099,20 @@
                 "actual": [
                   {
                     "product_name": "Cotton Kurta",
-                    "product_description": "Cotton Kurta",
+                    "product_description": null,
                     "hs_code": "6206.30",
                     "unit_price": 420.0,
                     "quantity": 50
                   },
                   {
                     "product_name": "Silk Scarf",
-                    "product_description": "Silk Scarf",
+                    "product_description": null,
                     "hs_code": "6214.10",
                     "unit_price": 650.0,
                     "quantity": 40
                   }
                 ],
-                "outcome": "mismatch",
+                "outcome": "match",
                 "flags": [
                   "grounded"
                 ],
@@ -5141,9 +5141,9 @@
             },
             "invoice_date": {
               "value": "2025-01-15",
-              "confidence": "low",
+              "confidence": "high",
               "flags": [
-                "ungrounded"
+                "grounded"
               ]
             },
             "exporter_name": {
@@ -5192,14 +5192,14 @@
               "value": [
                 {
                   "product_name": "Cotton Kurta",
-                  "product_description": "Cotton Kurta",
+                  "product_description": null,
                   "hs_code": "6206.30",
                   "unit_price": 420.0,
                   "quantity": 50
                 },
                 {
                   "product_name": "Silk Scarf",
-                  "product_description": "Silk Scarf",
+                  "product_description": null,
                   "hs_code": "6214.10",
                   "unit_price": 650.0,
                   "quantity": 40
@@ -5216,16 +5216,16 @@
           "format": "pdf",
           "category": "sweet_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 21.093,
+          "elapsed_seconds": 7.576,
           "error": null,
           "score": {
             "counts": {
               "total": 9,
-              "match": 8,
+              "match": 9,
               "correct_null": 0,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 1,
+              "mismatch": 0,
               "grounded": 9,
               "ungrounded": 0,
               "missing_required": 0,
@@ -5238,7 +5238,7 @@
             },
             "list_cells": {
               "reference_cells": 60,
-              "matched_cells": 48,
+              "matched_cells": 60,
               "extra_rows": 0
             },
             "fields": {
@@ -5404,90 +5404,90 @@
                 "actual": [
                   {
                     "product_name": "Hex Bolt M8",
-                    "product_description": "Hex Bolt M8",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.18,
                     "quantity": 500
                   },
                   {
                     "product_name": "Hex Nut M8",
-                    "product_description": "Hex Nut M8",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.06,
                     "quantity": 500
                   },
                   {
                     "product_name": "Washer M8",
-                    "product_description": "Washer M8",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.03,
                     "quantity": 1000
                   },
                   {
                     "product_name": "Hex Bolt M10",
-                    "product_description": "Hex Bolt M10",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.27,
                     "quantity": 300
                   },
                   {
                     "product_name": "Hex Nut M10",
-                    "product_description": "Hex Nut M10",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.09,
                     "quantity": 300
                   },
                   {
                     "product_name": "Washer M10",
-                    "product_description": "Washer M10",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.04,
                     "quantity": 600
                   },
                   {
                     "product_name": "Wood Screw 4x40",
-                    "product_description": "Wood Screw 4x40",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.05,
                     "quantity": 2000
                   },
                   {
                     "product_name": "Wood Screw 5x60",
-                    "product_description": "Wood Screw 5x60",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.08,
                     "quantity": 1500
                   },
                   {
                     "product_name": "Wall Plug 6 mm",
-                    "product_description": "Wall Plug 6 mm",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.04,
                     "quantity": 800
                   },
                   {
                     "product_name": "Wall Plug 8 mm",
-                    "product_description": "Wall Plug 8 mm",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.05,
                     "quantity": 800
                   },
                   {
                     "product_name": "Cable Tie 200 mm",
-                    "product_description": "Cable Tie 200 mm",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.02,
                     "quantity": 5000
                   },
                   {
                     "product_name": "Cable Tie 300 mm",
-                    "product_description": "Cable Tie 300 mm",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.03,
                     "quantity": 2500
                   }
                 ],
-                "outcome": "mismatch",
+                "outcome": "match",
                 "flags": [
                   "grounded"
                 ],
@@ -5567,84 +5567,84 @@
               "value": [
                 {
                   "product_name": "Hex Bolt M8",
-                  "product_description": "Hex Bolt M8",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.18,
                   "quantity": 500
                 },
                 {
                   "product_name": "Hex Nut M8",
-                  "product_description": "Hex Nut M8",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.06,
                   "quantity": 500
                 },
                 {
                   "product_name": "Washer M8",
-                  "product_description": "Washer M8",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.03,
                   "quantity": 1000
                 },
                 {
                   "product_name": "Hex Bolt M10",
-                  "product_description": "Hex Bolt M10",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.27,
                   "quantity": 300
                 },
                 {
                   "product_name": "Hex Nut M10",
-                  "product_description": "Hex Nut M10",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.09,
                   "quantity": 300
                 },
                 {
                   "product_name": "Washer M10",
-                  "product_description": "Washer M10",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.04,
                   "quantity": 600
                 },
                 {
                   "product_name": "Wood Screw 4x40",
-                  "product_description": "Wood Screw 4x40",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.05,
                   "quantity": 2000
                 },
                 {
                   "product_name": "Wood Screw 5x60",
-                  "product_description": "Wood Screw 5x60",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.08,
                   "quantity": 1500
                 },
                 {
                   "product_name": "Wall Plug 6 mm",
-                  "product_description": "Wall Plug 6 mm",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.04,
                   "quantity": 800
                 },
                 {
                   "product_name": "Wall Plug 8 mm",
-                  "product_description": "Wall Plug 8 mm",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.05,
                   "quantity": 800
                 },
                 {
                   "product_name": "Cable Tie 200 mm",
-                  "product_description": "Cable Tie 200 mm",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.02,
                   "quantity": 5000
                 },
                 {
                   "product_name": "Cable Tie 300 mm",
-                  "product_description": "Cable Tie 300 mm",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.03,
                   "quantity": 2500
@@ -5661,7 +5661,7 @@
           "format": "png",
           "category": "weak_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 1.963,
+          "elapsed_seconds": 1.112,
           "error": null,
           "score": {
             "counts": {
@@ -5683,7 +5683,7 @@
             },
             "list_cells": {
               "reference_cells": 15,
-              "matched_cells": 10,
+              "matched_cells": 13,
               "extra_rows": 0
             },
             "fields": {
@@ -5786,21 +5786,21 @@
                 "actual": [
                   {
                     "product_name": "Matcha Tin 100g",
-                    "product_description": "Matcha Tin 100g",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 1800,
                     "quantity": 40
                   },
                   {
                     "product_name": "BambooWhisk",
-                    "product_description": "BambooWhisk",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 2400,
                     "quantity": 25
                   },
                   {
                     "product_name": "TeaBowl",
-                    "product_description": "TeaBowl",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 5600,
                     "quantity": 12
@@ -5879,21 +5879,21 @@
               "value": [
                 {
                   "product_name": "Matcha Tin 100g",
-                  "product_description": "Matcha Tin 100g",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 1800,
                   "quantity": 40
                 },
                 {
                   "product_name": "BambooWhisk",
-                  "product_description": "BambooWhisk",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 2400,
                   "quantity": 25
                 },
                 {
                   "product_name": "TeaBowl",
-                  "product_description": "TeaBowl",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 5600,
                   "quantity": 12
@@ -5910,7 +5910,7 @@
           "format": "pdf",
           "category": "weak_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 12.985,
+          "elapsed_seconds": 4.207,
           "error": null,
           "score": {
             "counts": {
@@ -6166,16 +6166,16 @@
           "format": "pdf",
           "category": "sweet_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 16.379,
+          "elapsed_seconds": 5.07,
           "error": null,
           "score": {
             "counts": {
               "total": 9,
-              "match": 7,
+              "match": 8,
               "correct_null": 1,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 1,
+              "mismatch": 0,
               "grounded": 8,
               "ungrounded": 0,
               "missing_required": 0,
@@ -6188,7 +6188,7 @@
             },
             "list_cells": {
               "reference_cells": 10,
-              "matched_cells": 8,
+              "matched_cells": 10,
               "extra_rows": 0
             },
             "fields": {
@@ -6282,20 +6282,20 @@
                 "actual": [
                   {
                     "product_name": "Consulting Hours",
-                    "product_description": "Consulting Hours",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 95.0,
                     "quantity": 18
                   },
                   {
                     "product_name": "Travel Expenses",
-                    "product_description": "Travel Expenses",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 412.6,
                     "quantity": 1
                   }
                 ],
-                "outcome": "mismatch",
+                "outcome": "match",
                 "flags": [
                   "grounded"
                 ],
@@ -6373,14 +6373,14 @@
               "value": [
                 {
                   "product_name": "Consulting Hours",
-                  "product_description": "Consulting Hours",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 95.0,
                   "quantity": 18
                 },
                 {
                   "product_name": "Travel Expenses",
-                  "product_description": "Travel Expenses",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 412.6,
                   "quantity": 1
@@ -6397,7 +6397,7 @@
           "format": "pdf",
           "category": "sweet_spot",
           "schema": "benchmarks/eval_set/schemas/membership_form.json",
-          "elapsed_seconds": 3.274,
+          "elapsed_seconds": 62.306,
           "error": null,
           "score": {
             "counts": {
@@ -6605,16 +6605,16 @@
           "format": "png",
           "category": "sweet_spot",
           "schema": "benchmarks/eval_set/schemas/membership_form.json",
-          "elapsed_seconds": 1.678,
+          "elapsed_seconds": 2.042,
           "error": null,
           "score": {
             "counts": {
               "total": 10,
-              "match": 9,
+              "match": 7,
               "correct_null": 1,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 0,
+              "mismatch": 2,
               "grounded": 7,
               "ungrounded": 2,
               "missing_required": 0,
@@ -6633,8 +6633,8 @@
             "fields": {
               "full_name": {
                 "expected": "Marcus Delgado",
-                "actual": "Marcus Delgado",
-                "outcome": "match",
+                "actual": "MarcusDelgado",
+                "outcome": "mismatch",
                 "flags": [
                   "grounded"
                 ],
@@ -6669,8 +6669,8 @@
               },
               "street_address": {
                 "expected": "19 Hemenway St, Apt 4",
-                "actual": "19 Hemenway St, Apt 4",
-                "outcome": "match",
+                "actual": "19Hemenway St,Apt4",
+                "outcome": "mismatch",
                 "flags": [
                   "grounded"
                 ],
@@ -6728,7 +6728,7 @@
               "truncation_reason": null
             },
             "full_name": {
-              "value": "Marcus Delgado",
+              "value": "MarcusDelgado",
               "confidence": "high",
               "flags": [
                 "grounded"
@@ -6756,7 +6756,7 @@
               ]
             },
             "street_address": {
-              "value": "19 Hemenway St, Apt 4",
+              "value": "19Hemenway St,Apt4",
               "confidence": "high",
               "flags": [
                 "grounded"
@@ -6802,7 +6802,7 @@
           "format": "png",
           "category": "weak_spot",
           "schema": "benchmarks/eval_set/schemas/membership_form.json",
-          "elapsed_seconds": 1.543,
+          "elapsed_seconds": 1.121,
           "error": null,
           "score": {
             "counts": {
@@ -7003,7 +7003,7 @@
           "format": "pdf",
           "category": "weak_spot",
           "schema": "benchmarks/eval_set/schemas/membership_form.json",
-          "elapsed_seconds": 9.879,
+          "elapsed_seconds": 1.946,
           "error": null,
           "score": {
             "counts": {
@@ -7217,43 +7217,43 @@
       "aggregate": {
         "top_level": {
           "total": 112,
-          "match": 91,
+          "match": 97,
           "correct_null": 2,
           "missing": 0,
           "hallucination": 0,
-          "mismatch": 19,
-          "grounded": 106,
-          "ungrounded": 4,
+          "mismatch": 13,
+          "grounded": 108,
+          "ungrounded": 2,
           "missing_required": 0,
           "invalid_format": 4,
           "failed_check": 0,
           "fields_with_evidence_key": 112,
-          "fields_with_evidence": 71,
+          "fields_with_evidence": 73,
           "non_null_fields": 110,
-          "non_null_fields_with_evidence": 71,
-          "correct": 93,
-          "accuracy": 0.8303571428571429,
-          "present_value_accuracy": 0.8272727272727273
+          "non_null_fields_with_evidence": 73,
+          "correct": 99,
+          "accuracy": 0.8839285714285714,
+          "present_value_accuracy": 0.8818181818181818
         },
         "grounding": {
-          "grounded": 106,
-          "ungrounded": 4,
+          "grounded": 108,
+          "ungrounded": 2,
           "missing_required": 0,
           "invalid_format": 4,
           "failed_check": 0
         },
         "list_cells": {
           "reference_cells": 150,
-          "matched_cells": 122,
+          "matched_cells": 146,
           "extra_rows": 0,
-          "recall": 0.8133333333333334
+          "recall": 0.9733333333333334
         },
         "evidence": {
           "fields_with_evidence_key": 112,
-          "fields_with_evidence": 71,
+          "fields_with_evidence": 73,
           "non_null_fields": 110,
-          "non_null_fields_with_evidence": 71,
-          "non_null_evidence_rate": 0.6454545454545455
+          "non_null_fields_with_evidence": 73,
+          "non_null_evidence_rate": 0.6636363636363637
         },
         "by_field": {
           "invoice_number": {
@@ -7330,21 +7330,21 @@
           },
           "line_items": {
             "total": 8,
-            "match": 2,
-            "correct_null": 0,
-            "missing": 0,
-            "hallucination": 0,
-            "mismatch": 6,
-            "accuracy": 0.25
-          },
-          "full_name": {
-            "total": 4,
-            "match": 2,
+            "match": 6,
             "correct_null": 0,
             "missing": 0,
             "hallucination": 0,
             "mismatch": 2,
-            "accuracy": 0.5
+            "accuracy": 0.75
+          },
+          "full_name": {
+            "total": 4,
+            "match": 3,
+            "correct_null": 0,
+            "missing": 0,
+            "hallucination": 0,
+            "mismatch": 1,
+            "accuracy": 0.75
           },
           "date_of_birth": {
             "total": 4,
@@ -7375,12 +7375,12 @@
           },
           "street_address": {
             "total": 4,
-            "match": 2,
+            "match": 3,
             "correct_null": 0,
             "missing": 0,
             "hallucination": 0,
-            "mismatch": 2,
-            "accuracy": 0.5
+            "mismatch": 1,
+            "accuracy": 0.75
           },
           "city": {
             "total": 4,
@@ -7433,43 +7433,43 @@
             "documents": 8,
             "top_level": {
               "total": 74,
-              "match": 68,
+              "match": 72,
               "correct_null": 1,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 5,
-              "grounded": 71,
-              "ungrounded": 2,
+              "mismatch": 1,
+              "grounded": 73,
+              "ungrounded": 0,
               "missing_required": 0,
               "invalid_format": 2,
               "failed_check": 0,
               "fields_with_evidence_key": 74,
-              "fields_with_evidence": 71,
+              "fields_with_evidence": 73,
               "non_null_fields": 73,
-              "non_null_fields_with_evidence": 71,
-              "correct": 69,
-              "accuracy": 0.9324324324324325,
-              "present_value_accuracy": 0.9315068493150684
+              "non_null_fields_with_evidence": 73,
+              "correct": 73,
+              "accuracy": 0.9864864864864865,
+              "present_value_accuracy": 0.9863013698630136
             },
             "grounding": {
-              "grounded": 71,
-              "ungrounded": 2,
+              "grounded": 73,
+              "ungrounded": 0,
               "missing_required": 0,
               "invalid_format": 2,
               "failed_check": 0
             },
             "list_cells": {
               "reference_cells": 125,
-              "matched_cells": 106,
+              "matched_cells": 125,
               "extra_rows": 0,
-              "recall": 0.848
+              "recall": 1.0
             },
             "evidence": {
               "fields_with_evidence_key": 74,
-              "fields_with_evidence": 71,
+              "fields_with_evidence": 73,
               "non_null_fields": 73,
-              "non_null_fields_with_evidence": 71,
-              "non_null_evidence_rate": 0.9726027397260274
+              "non_null_fields_with_evidence": 73,
+              "non_null_evidence_rate": 1.0
             },
             "by_field": {
               "invoice_number": {
@@ -7546,12 +7546,12 @@
               },
               "line_items": {
                 "total": 6,
-                "match": 2,
+                "match": 6,
                 "correct_null": 0,
                 "missing": 0,
                 "hallucination": 0,
-                "mismatch": 4,
-                "accuracy": 0.3333333333333333
+                "mismatch": 0,
+                "accuracy": 1.0
               },
               "full_name": {
                 "total": 2,
@@ -7649,11 +7649,11 @@
             "documents": 4,
             "top_level": {
               "total": 38,
-              "match": 23,
+              "match": 25,
               "correct_null": 1,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 14,
+              "mismatch": 12,
               "grounded": 35,
               "ungrounded": 2,
               "missing_required": 0,
@@ -7663,9 +7663,9 @@
               "fields_with_evidence": 0,
               "non_null_fields": 37,
               "non_null_fields_with_evidence": 0,
-              "correct": 24,
-              "accuracy": 0.631578947368421,
-              "present_value_accuracy": 0.6216216216216216
+              "correct": 26,
+              "accuracy": 0.6842105263157895,
+              "present_value_accuracy": 0.6756756756756757
             },
             "grounding": {
               "grounded": 35,
@@ -7676,9 +7676,9 @@
             },
             "list_cells": {
               "reference_cells": 25,
-              "matched_cells": 16,
+              "matched_cells": 21,
               "extra_rows": 0,
-              "recall": 0.64
+              "recall": 0.84
             },
             "evidence": {
               "fields_with_evidence_key": 38,
@@ -7771,12 +7771,12 @@
               },
               "full_name": {
                 "total": 2,
-                "match": 0,
+                "match": 1,
                 "correct_null": 0,
                 "missing": 0,
                 "hallucination": 0,
-                "mismatch": 2,
-                "accuracy": 0.0
+                "mismatch": 1,
+                "accuracy": 0.5
               },
               "date_of_birth": {
                 "total": 2,
@@ -7807,12 +7807,12 @@
               },
               "street_address": {
                 "total": 2,
-                "match": 0,
+                "match": 1,
                 "correct_null": 0,
                 "missing": 0,
                 "hallucination": 0,
-                "mismatch": 2,
-                "accuracy": 0.0
+                "mismatch": 1,
+                "accuracy": 0.5
               },
               "city": {
                 "total": 2,
@@ -7868,16 +7868,16 @@
           "format": "pdf",
           "category": "sweet_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 3.613,
+          "elapsed_seconds": 0.743,
           "error": null,
           "score": {
             "counts": {
               "total": 9,
-              "match": 8,
+              "match": 9,
               "correct_null": 0,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 1,
+              "mismatch": 0,
               "grounded": 9,
               "ungrounded": 0,
               "missing_required": 0,
@@ -7890,7 +7890,7 @@
             },
             "list_cells": {
               "reference_cells": 15,
-              "matched_cells": 12,
+              "matched_cells": 15,
               "extra_rows": 0
             },
             "fields": {
@@ -7993,27 +7993,27 @@
                 "actual": [
                   {
                     "product_name": "Ceramic Mug",
-                    "product_description": "Ceramic Mug",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 6.5,
                     "quantity": 24
                   },
                   {
                     "product_name": "Steel Water Bottle",
-                    "product_description": "Steel Water Bottle",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 14.0,
                     "quantity": 12
                   },
                   {
                     "product_name": "Canvas Tote",
-                    "product_description": "Canvas Tote",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 4.25,
                     "quantity": 30
                   }
                 ],
-                "outcome": "mismatch",
+                "outcome": "match",
                 "flags": [
                   "grounded"
                 ],
@@ -8213,21 +8213,21 @@
               "value": [
                 {
                   "product_name": "Ceramic Mug",
-                  "product_description": "Ceramic Mug",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 6.5,
                   "quantity": 24
                 },
                 {
                   "product_name": "Steel Water Bottle",
-                  "product_description": "Steel Water Bottle",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 14.0,
                   "quantity": 12
                 },
                 {
                   "product_name": "Canvas Tote",
-                  "product_description": "Canvas Tote",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 4.25,
                   "quantity": 30
@@ -8285,7 +8285,7 @@
           "format": "pdf",
           "category": "sweet_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 0.198,
+          "elapsed_seconds": 0.41,
           "error": null,
           "score": {
             "counts": {
@@ -8295,14 +8295,14 @@
               "missing": 0,
               "hallucination": 0,
               "mismatch": 0,
-              "grounded": 8,
-              "ungrounded": 1,
+              "grounded": 9,
+              "ungrounded": 0,
               "missing_required": 0,
               "invalid_format": 0,
               "failed_check": 0,
               "fields_with_evidence_key": 9,
-              "fields_with_evidence": 8,
-              "non_null_fields_with_evidence": 8,
+              "fields_with_evidence": 9,
+              "non_null_fields_with_evidence": 9,
               "non_null_fields": 9
             },
             "list_cells": {
@@ -8325,9 +8325,9 @@
                 "actual": "2025-06-12",
                 "outcome": "match",
                 "flags": [
-                  "ungrounded"
+                  "grounded"
                 ],
-                "evidence_count": 0
+                "evidence_count": 1
               },
               "exporter_name": {
                 "expected": "Kaffeewerk Brandt GmbH",
@@ -8474,11 +8474,25 @@
             },
             "invoice_date": {
               "value": "2025-06-12",
-              "confidence": "low",
+              "confidence": "high",
               "flags": [
-                "ungrounded"
+                "grounded"
               ],
-              "evidence": []
+              "evidence": [
+                {
+                  "page": 1,
+                  "type": "text_block",
+                  "source": "pdf_text",
+                  "text": "INVOICE\nInvoice No: RE-2025-0472\nDate: 12.06.2025",
+                  "element_id": "p1-e13",
+                  "bbox": {
+                    "x0": 0.08169934640522876,
+                    "y0": 0.12755050081195254,
+                    "x1": 0.780767902050143,
+                    "y1": 0.1679166736024799
+                  }
+                }
+              ]
             },
             "exporter_name": {
               "value": "Kaffeewerk Brandt GmbH",
@@ -8714,7 +8728,7 @@
           "format": "png",
           "category": "sweet_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 1.713,
+          "elapsed_seconds": 1.431,
           "error": null,
           "score": {
             "counts": {
@@ -8736,7 +8750,7 @@
             },
             "list_cells": {
               "reference_cells": 10,
-              "matched_cells": 6,
+              "matched_cells": 8,
               "extra_rows": 0
             },
             "fields": {
@@ -8832,14 +8846,14 @@
                 "actual": [
                   {
                     "product_name": "OakPictureFrame",
-                    "product_description": "OakPictureFrame",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 18.0,
                     "quantity": 15
                   },
                   {
                     "product_name": "LinenTableRunner",
-                    "product_description": "LinenTableRunner",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 22.5,
                     "quantity": 8
@@ -8926,14 +8940,14 @@
               "value": [
                 {
                   "product_name": "OakPictureFrame",
-                  "product_description": "OakPictureFrame",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 18.0,
                   "quantity": 15
                 },
                 {
                   "product_name": "LinenTableRunner",
-                  "product_description": "LinenTableRunner",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 22.5,
                   "quantity": 8
@@ -8951,29 +8965,29 @@
           "format": "pdf",
           "category": "sweet_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 0.253,
+          "elapsed_seconds": 0.405,
           "error": null,
           "score": {
             "counts": {
               "total": 9,
-              "match": 8,
+              "match": 9,
               "correct_null": 0,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 1,
-              "grounded": 8,
-              "ungrounded": 1,
+              "mismatch": 0,
+              "grounded": 9,
+              "ungrounded": 0,
               "missing_required": 0,
               "invalid_format": 0,
               "failed_check": 0,
               "fields_with_evidence_key": 9,
-              "fields_with_evidence": 8,
-              "non_null_fields_with_evidence": 8,
+              "fields_with_evidence": 9,
+              "non_null_fields_with_evidence": 9,
               "non_null_fields": 9
             },
             "list_cells": {
               "reference_cells": 10,
-              "matched_cells": 8,
+              "matched_cells": 10,
               "extra_rows": 0
             },
             "fields": {
@@ -8991,9 +9005,9 @@
                 "actual": "2025-01-15",
                 "outcome": "match",
                 "flags": [
-                  "ungrounded"
+                  "grounded"
                 ],
-                "evidence_count": 0
+                "evidence_count": 1
               },
               "exporter_name": {
                 "expected": "Saffron Loom Textiles Pvt. Ltd.",
@@ -9069,20 +9083,20 @@
                 "actual": [
                   {
                     "product_name": "Cotton Kurta",
-                    "product_description": "Cotton Kurta",
+                    "product_description": null,
                     "hs_code": "6206.30",
                     "unit_price": 420.0,
                     "quantity": 50
                   },
                   {
                     "product_name": "Silk Scarf",
-                    "product_description": "Silk Scarf",
+                    "product_description": null,
                     "hs_code": "6214.10",
                     "unit_price": 650.0,
                     "quantity": 40
                   }
                 ],
-                "outcome": "mismatch",
+                "outcome": "match",
                 "flags": [
                   "grounded"
                 ],
@@ -9126,11 +9140,25 @@
             },
             "invoice_date": {
               "value": "2025-01-15",
-              "confidence": "low",
+              "confidence": "high",
               "flags": [
-                "ungrounded"
+                "grounded"
               ],
-              "evidence": []
+              "evidence": [
+                {
+                  "page": 1,
+                  "type": "text_block",
+                  "source": "pdf_text",
+                  "text": "TAX INVOICE\nBill No: BN/24-25/0917\nBill Date: 15-Jan-2025",
+                  "element_id": "p1-e18",
+                  "bbox": {
+                    "x0": 0.08169934640522876,
+                    "y0": 0.12755050081195254,
+                    "x1": 0.7544280906128727,
+                    "y1": 0.1679166736024799
+                  }
+                }
+              ]
             },
             "exporter_name": {
               "value": "Saffron Loom Textiles Pvt. Ltd.",
@@ -9268,14 +9296,14 @@
               "value": [
                 {
                   "product_name": "Cotton Kurta",
-                  "product_description": "Cotton Kurta",
+                  "product_description": null,
                   "hs_code": "6206.30",
                   "unit_price": 420.0,
                   "quantity": 50
                 },
                 {
                   "product_name": "Silk Scarf",
-                  "product_description": "Silk Scarf",
+                  "product_description": null,
                   "hs_code": "6214.10",
                   "unit_price": 650.0,
                   "quantity": 40
@@ -9333,16 +9361,16 @@
           "format": "pdf",
           "category": "sweet_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 3.506,
+          "elapsed_seconds": 0.443,
           "error": null,
           "score": {
             "counts": {
               "total": 9,
-              "match": 8,
+              "match": 9,
               "correct_null": 0,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 1,
+              "mismatch": 0,
               "grounded": 9,
               "ungrounded": 0,
               "missing_required": 0,
@@ -9355,7 +9383,7 @@
             },
             "list_cells": {
               "reference_cells": 60,
-              "matched_cells": 48,
+              "matched_cells": 60,
               "extra_rows": 0
             },
             "fields": {
@@ -9521,90 +9549,90 @@
                 "actual": [
                   {
                     "product_name": "Hex Bolt M8",
-                    "product_description": "Hex Bolt M8",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.18,
                     "quantity": 500
                   },
                   {
                     "product_name": "Hex Nut M8",
-                    "product_description": "Hex Nut M8",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.06,
                     "quantity": 500
                   },
                   {
                     "product_name": "Washer M8",
-                    "product_description": "Washer M8",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.03,
                     "quantity": 1000
                   },
                   {
                     "product_name": "Hex Bolt M10",
-                    "product_description": "Hex Bolt M10",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.27,
                     "quantity": 300
                   },
                   {
                     "product_name": "Hex Nut M10",
-                    "product_description": "Hex Nut M10",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.09,
                     "quantity": 300
                   },
                   {
                     "product_name": "Washer M10",
-                    "product_description": "Washer M10",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.04,
                     "quantity": 600
                   },
                   {
                     "product_name": "Wood Screw 4x40",
-                    "product_description": "Wood Screw 4x40",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.05,
                     "quantity": 2000
                   },
                   {
                     "product_name": "Wood Screw 5x60",
-                    "product_description": "Wood Screw 5x60",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.08,
                     "quantity": 1500
                   },
                   {
                     "product_name": "Wall Plug 6 mm",
-                    "product_description": "Wall Plug 6 mm",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.04,
                     "quantity": 800
                   },
                   {
                     "product_name": "Wall Plug 8 mm",
-                    "product_description": "Wall Plug 8 mm",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.05,
                     "quantity": 800
                   },
                   {
                     "product_name": "Cable Tie 200 mm",
-                    "product_description": "Cable Tie 200 mm",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.02,
                     "quantity": 5000
                   },
                   {
                     "product_name": "Cable Tie 300 mm",
-                    "product_description": "Cable Tie 300 mm",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 0.03,
                     "quantity": 2500
                   }
                 ],
-                "outcome": "mismatch",
+                "outcome": "match",
                 "flags": [
                   "grounded"
                 ],
@@ -9804,84 +9832,84 @@
               "value": [
                 {
                   "product_name": "Hex Bolt M8",
-                  "product_description": "Hex Bolt M8",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.18,
                   "quantity": 500
                 },
                 {
                   "product_name": "Hex Nut M8",
-                  "product_description": "Hex Nut M8",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.06,
                   "quantity": 500
                 },
                 {
                   "product_name": "Washer M8",
-                  "product_description": "Washer M8",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.03,
                   "quantity": 1000
                 },
                 {
                   "product_name": "Hex Bolt M10",
-                  "product_description": "Hex Bolt M10",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.27,
                   "quantity": 300
                 },
                 {
                   "product_name": "Hex Nut M10",
-                  "product_description": "Hex Nut M10",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.09,
                   "quantity": 300
                 },
                 {
                   "product_name": "Washer M10",
-                  "product_description": "Washer M10",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.04,
                   "quantity": 600
                 },
                 {
                   "product_name": "Wood Screw 4x40",
-                  "product_description": "Wood Screw 4x40",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.05,
                   "quantity": 2000
                 },
                 {
                   "product_name": "Wood Screw 5x60",
-                  "product_description": "Wood Screw 5x60",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.08,
                   "quantity": 1500
                 },
                 {
                   "product_name": "Wall Plug 6 mm",
-                  "product_description": "Wall Plug 6 mm",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.04,
                   "quantity": 800
                 },
                 {
                   "product_name": "Wall Plug 8 mm",
-                  "product_description": "Wall Plug 8 mm",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.05,
                   "quantity": 800
                 },
                 {
                   "product_name": "Cable Tie 200 mm",
-                  "product_description": "Cable Tie 200 mm",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.02,
                   "quantity": 5000
                 },
                 {
                   "product_name": "Cable Tie 300 mm",
-                  "product_description": "Cable Tie 300 mm",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 0.03,
                   "quantity": 2500
@@ -9965,7 +9993,7 @@
           "format": "png",
           "category": "weak_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 13.846,
+          "elapsed_seconds": 1.324,
           "error": null,
           "score": {
             "counts": {
@@ -9987,7 +10015,7 @@
             },
             "list_cells": {
               "reference_cells": 15,
-              "matched_cells": 10,
+              "matched_cells": 13,
               "extra_rows": 0
             },
             "fields": {
@@ -10090,21 +10118,21 @@
                 "actual": [
                   {
                     "product_name": "Matcha Tin 100g",
-                    "product_description": "Matcha Tin 100g",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 1800,
                     "quantity": 40
                   },
                   {
                     "product_name": "BambooWhisk",
-                    "product_description": "BambooWhisk",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 2400,
                     "quantity": 25
                   },
                   {
                     "product_name": "TeaBowl",
-                    "product_description": "TeaBowl",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 5600,
                     "quantity": 12
@@ -10191,21 +10219,21 @@
               "value": [
                 {
                   "product_name": "Matcha Tin 100g",
-                  "product_description": "Matcha Tin 100g",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 1800,
                   "quantity": 40
                 },
                 {
                   "product_name": "BambooWhisk",
-                  "product_description": "BambooWhisk",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 2400,
                   "quantity": 25
                 },
                 {
                   "product_name": "TeaBowl",
-                  "product_description": "TeaBowl",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 5600,
                   "quantity": 12
@@ -10223,7 +10251,7 @@
           "format": "pdf",
           "category": "weak_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 1.27,
+          "elapsed_seconds": 60.911,
           "error": null,
           "score": {
             "counts": {
@@ -10679,16 +10707,16 @@
           "format": "pdf",
           "category": "sweet_spot",
           "schema": "src/fastdocparse/schemas/invoice.json",
-          "elapsed_seconds": 71.574,
+          "elapsed_seconds": 0.294,
           "error": null,
           "score": {
             "counts": {
               "total": 9,
-              "match": 7,
+              "match": 8,
               "correct_null": 1,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 1,
+              "mismatch": 0,
               "grounded": 8,
               "ungrounded": 0,
               "missing_required": 0,
@@ -10701,7 +10729,7 @@
             },
             "list_cells": {
               "reference_cells": 10,
-              "matched_cells": 8,
+              "matched_cells": 10,
               "extra_rows": 0
             },
             "fields": {
@@ -10795,20 +10823,20 @@
                 "actual": [
                   {
                     "product_name": "Consulting Hours",
-                    "product_description": "Consulting Hours",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 95.0,
                     "quantity": 18
                   },
                   {
                     "product_name": "Travel Expenses",
-                    "product_description": "Travel Expenses",
+                    "product_description": null,
                     "hs_code": null,
                     "unit_price": 412.6,
                     "quantity": 1
                   }
                 ],
-                "outcome": "mismatch",
+                "outcome": "match",
                 "flags": [
                   "grounded"
                 ],
@@ -10992,14 +11020,14 @@
               "value": [
                 {
                   "product_name": "Consulting Hours",
-                  "product_description": "Consulting Hours",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 95.0,
                   "quantity": 18
                 },
                 {
                   "product_name": "Travel Expenses",
-                  "product_description": "Travel Expenses",
+                  "product_description": null,
                   "hs_code": null,
                   "unit_price": 412.6,
                   "quantity": 1
@@ -11083,7 +11111,7 @@
           "format": "pdf",
           "category": "sweet_spot",
           "schema": "benchmarks/eval_set/schemas/membership_form.json",
-          "elapsed_seconds": 3.931,
+          "elapsed_seconds": 0.302,
           "error": null,
           "score": {
             "counts": {
@@ -11454,16 +11482,16 @@
           "format": "png",
           "category": "sweet_spot",
           "schema": "benchmarks/eval_set/schemas/membership_form.json",
-          "elapsed_seconds": 4.116,
+          "elapsed_seconds": 2.413,
           "error": null,
           "score": {
             "counts": {
               "total": 10,
-              "match": 7,
+              "match": 9,
               "correct_null": 1,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 2,
+              "mismatch": 0,
               "grounded": 7,
               "ungrounded": 2,
               "missing_required": 0,
@@ -11482,8 +11510,8 @@
             "fields": {
               "full_name": {
                 "expected": "Marcus Delgado",
-                "actual": "MarcusDelgado",
-                "outcome": "mismatch",
+                "actual": "Marcus Delgado",
+                "outcome": "match",
                 "flags": [
                   "grounded"
                 ],
@@ -11518,8 +11546,8 @@
               },
               "street_address": {
                 "expected": "19 Hemenway St, Apt 4",
-                "actual": "19Hemenway St,Apt4",
-                "outcome": "mismatch",
+                "actual": "19 Hemenway St, Apt 4",
+                "outcome": "match",
                 "flags": [
                   "grounded"
                 ],
@@ -11577,7 +11605,7 @@
               "truncation_reason": null
             },
             "full_name": {
-              "value": "MarcusDelgado",
+              "value": "Marcus Delgado",
               "confidence": "high",
               "flags": [
                 "grounded"
@@ -11609,7 +11637,7 @@
               "evidence": []
             },
             "street_address": {
-              "value": "19Hemenway St,Apt4",
+              "value": "19 Hemenway St, Apt 4",
               "confidence": "high",
               "flags": [
                 "grounded"
@@ -11661,7 +11689,7 @@
           "format": "png",
           "category": "weak_spot",
           "schema": "benchmarks/eval_set/schemas/membership_form.json",
-          "elapsed_seconds": 5.627,
+          "elapsed_seconds": 1.001,
           "error": null,
           "score": {
             "counts": {
@@ -11872,7 +11900,7 @@
           "format": "pdf",
           "category": "weak_spot",
           "schema": "benchmarks/eval_set/schemas/membership_form.json",
-          "elapsed_seconds": 12.514,
+          "elapsed_seconds": 0.192,
           "error": null,
           "score": {
             "counts": {

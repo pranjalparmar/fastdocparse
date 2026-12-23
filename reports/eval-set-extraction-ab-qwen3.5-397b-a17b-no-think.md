@@ -7,6 +7,10 @@ same model, code path, and documents; only `ExtractionConfig` changes (which
 selects the structured prompt/chunker and evidence collection). No document
 errored.
 
+This run includes two eval-driven fixes: the bundled invoice example no longer
+sets `product_description` to `product_name`, and grounding recognizes printed
+`DD.MM.YYYY` and `DD-Mon-YYYY` dates.
+
 - Raw report: [eval-set-extraction-ab-qwen3.5-397b-a17b-no-think.json](eval-set-extraction-ab-qwen3.5-397b-a17b-no-think.json)
 - Harness: [`benchmarks/eval_set/benchmark_extraction.py`](../benchmarks/eval_set/benchmark_extraction.py)
 - Model variant: `-no-think`; the default thinking variant returned truncated
@@ -22,78 +26,81 @@ stay unchanged (`False`) until a broader evaluation justifies promoting them.
 
 | variant | `structured_pdf` | `include_evidence` | all docs (correct/total) | digital PDFs | PNGs (OCR) | line-item cells | PDF evidence coverage |
 |---|---|---|---|---|---|---|---|
-| `legacy` | off | off | 95/112 (84.8%) | 69/74 (93.2%) | 26/38 (68.4%) | 122/150 (81.3%) | 0/73 (0%) |
-| `structured` | on | off | 95/112 (84.8%) | 69/74 (93.2%) | 26/38 (68.4%) | 122/150 (81.3%) | 0/73 (0%) |
-| `structured+evidence` | on | on | 93/112 (83.0%) | 69/74 (93.2%) | 24/38 (63.2%) | 122/150 (81.3%) | 71/73 (97.3%) |
+| `legacy` | off | off | 97/112 (86.6%) | 73/74 (98.6%) | 24/38 (63.2%) | 146/150 (97.3%) | 0/73 (0%) |
+| `structured` | on | off | 97/112 (86.6%) | 73/74 (98.6%) | 24/38 (63.2%) | 146/150 (97.3%) | 0/73 (0%) |
+| `structured+evidence` | on | on | 99/112 (88.4%) | 73/74 (98.6%) | 26/38 (68.4%) | 146/150 (97.3%) | 73/73 (100%) |
 
 Outcome counts over 112 schema fields:
 
 | variant | match | correct null | missing | hallucination | mismatch |
 |---|---|---|---|---|---|
-| `legacy` | 93 | 2 | 0 | 0 | 17 |
-| `structured` | 93 | 2 | 0 | 0 | 17 |
-| `structured+evidence` | 91 | 2 | 0 | 0 | 19 |
+| `legacy` | 95 | 2 | 0 | 0 | 15 |
+| `structured` | 95 | 2 | 0 | 0 | 15 |
+| `structured+evidence` | 97 | 2 | 0 | 0 | 13 |
 
-Flag counts are identical across variants: 106 grounded, 4 ungrounded,
+Flag counts are identical across variants: 108 grounded, 2 ungrounded,
 4 `invalid_format`, 0 `missing_required`, 0 `failed_check`. On digital PDFs,
 `structured` and `structured+evidence` changed only one extraction value
 relative to legacy — `importer_address` on `inv_07_multicolumn_tables`, which
-remains wrong — and all other PDF values are identical. This model already
-normalizes the form date formats correctly in legacy, so PDF accuracy is flat
-at 69/74 (93.2%). `structured+evidence` adds positioned evidence for 71 of 73
-non-null PDF fields (97.3%); the two gaps are the unrecognized date formats
-below. Evidence coverage is 0/37 on PNGs because they do not have a structured
-parse.
+is wrong in every variant — and all other PDF values are identical. This model
+already normalized the form dates in legacy, so PDF accuracy is flat at 73/74
+(98.6%), with 125/125 PDF line-item cells matched. The overall cell score is
+146/150 (97.3%); all four missed cells are PNG product-name spacing errors.
+`structured+evidence` records positioned evidence for all 73 non-null PDF
+fields (100%), including the two newly recognized dates. Evidence coverage is
+0/37 on PNGs because they do not have a structured parse.
 
-The only value difference between `structured` and `structured+evidence` is on
-PNG `form_02_clean_image`, where two values lost their spaces (`MarcusDelgado`,
-`19Hemenway St,Apt4`) and dropped from 10/10 to 8/10. PNGs take the same OCR
-path in every variant and carry no structured evidence, so this is model-call
-variance rather than an effect of evidence collection.
+On PNGs, `legacy` and `structured` scored 24/38 while `structured+evidence`
+scored 26/38. The difference is only two spacing errors on
+`form_02_clean_image` (`MarcusDelgado`, `19Hemenway St,Apt4`) in legacy and
+structured. PNGs take the same OCR path in every variant and carry no
+structured evidence; the two fields also alternate between correct and
+corrupted across model calls, so this is call-to-call variance rather than an
+effect of structured parsing or evidence collection.
 
-Elapsed time summed across documents was 100.5s (`legacy`), 94.8s
-(`structured`), and 122.2s (`structured+evidence`) — about 8–10s per document
-on average, with gateway latency varying widely (one PDF took 71.6s). This run
+Elapsed time summed across documents was 108.0s (`legacy`), 106.5s
+(`structured`), and 69.9s (`structured+evidence`). Most documents finished in a
+few seconds, but one document per variant spent about 61–63s waiting on the
+gateway (a different document each time). This reflects gateway latency and
 does not establish a speed difference.
 
 ## Error triage
 
-- **Invoice schema example causes line-item description duplication.** The
-  bundled [`invoice.json`](../src/fastdocparse/schemas/invoice.json) example
-  sets `product_description` equal to `product_name` even though the example
-  document has no description column. The model copied names into
-  `product_description` on invoices with no description, while ground truth
-  expects `null`. On PDFs this accounts for all 19 missed line-item cells
-  (`inv_01` 3, `inv_04` 2, `inv_05` 12, `inv_08` 2); all other PDF line-item
-  cells match. It also contributes to PNG line-item misses, which are
-  compounded by OCR spacing. Scoring stays strict against ground truth;
-  changing the example schema is a separate follow-up.
-- **Two correct dates are not recognized as grounded/evidence.** `inv_02`
-  prints `12.06.2025` and `inv_04` prints `15-Jan-2025`; both variants
-  normalize them correctly to `2025-06-12` and `2025-01-15`, but the grounding
-  date matcher does not recognize those printed formats, so both fields get
-  `ungrounded` and no evidence. Supporting these formats would raise PDF
-  evidence coverage from 71/73 to 73/73.
+- **Invoice schema example duplication is fixed.** The bundled
+  [`invoice.json`](../src/fastdocparse/schemas/invoice.json) example had set
+  `product_description` equal to `product_name` even though the example
+  document has no description column, so the model copied names into
+  `product_description` where ground truth expects `null`. Setting the example
+  fields to `null` fixed all 19 previously missed PDF line-item cells
+  (`inv_01`, `inv_04`, `inv_05`, `inv_08`); all three variants now match
+  125/125 PDF line-item cells.
+- **Printed `DD.MM.YYYY` and `DD-Mon-YYYY` dates now ground and carry
+  evidence.** `inv_02` prints `12.06.2025` and `inv_04` prints `15-Jan-2025`;
+  both normalize correctly to `2025-06-12` and `2025-01-15`, and both fields
+  are now `grounded` with one evidence element in `structured+evidence`. PDF
+  evidence coverage is 73/73 (100%). The two remaining ungrounded flags are PNG
+  fields on `form_02_clean_image`, which do not have a structured parse.
 - **Multi-column invoice still mixes buyer/ship-to address.** On
   `inv_07_multicolumn_tables` all variants return the right `importer_name`,
   but include the ship-to name (`Atlantic Renewables Warehouse 2`) in
   `importer_address`; legacy also appends the second ship-to address. The
   structured path returns only the buyer address lines after that wrong prefix,
-  but still mismatches the expected address.
+  but still mismatches the expected address. This is the only remaining PDF
+  field mismatch.
 - **`inv_05_long_table` does not need table detection to extract rows.** The
   structured parse emits zero table elements for that PDF and renders its rows
-  as text blocks; the model still returned all 12 items with correct values
-  apart from the schema-example duplication. No rows or merged cells were
-  dropped.
+  as text blocks; the model still returned all 12 items with correct values and
+  all 60 line-item cells. No rows or merged cells were dropped.
 - **Inferred tables help the form case.** `form_04_multicolumn` renders an
   inferred two-column table and scores 10/10 in every variant;
   `inv_07_multicolumn_tables` also has an inferred top table, but its line
   items remain flat text and the address error above persists.
-- **PNG errors are OCR spacing and recognition, not the structured path.**
-  `legacy` and `structured` share all 12 PNG field mismatches and 9 missed PNG
-  line-item cells. Most are missing spaces from OCR (`HarboursideGifts`,
-  `OakPictureFrame`, `(802)555-0117`, `GreenleafTeaHouse`), plus corrupted
-  characters on the degraded scan (`2210FilmoreSt,anFrancisco,CA94115,A`).
+- **PNG errors are OCR spacing, case and recognition, not the structured
+  path.** All variants share 12 PNG field mismatches: missing spaces and
+  corruption from OCR on `inv_03_clean_image` and `inv_06_degraded_scan`, and
+  spacing/case errors on handwritten `form_03_handwritten`. Four PNG line-item
+  cells are missed because of product-name spacing; `product_description` is
+  now correctly `null` on those rows.
 - **Enum casing is flagged, not treated as a wrong value.** All four forms
   return title-cased membership types (`Family`, `Student`, `Senior`,
   `Individual`) that are semantically correct under the harness's
@@ -107,16 +114,13 @@ does not establish a speed difference.
 
 ## Conclusion
 
-With a stronger model, `structured_pdf` shows no extraction-accuracy gain on
-this set: digital-PDF accuracy is flat at 69/74 (93.2%) and line-item recall is
-unchanged. Legacy already handles the form dates that produced the earlier
-structured gain, and the remaining errors are schema-example duplication, OCR
-spacing/corruption, one multi-column address disambiguation, and two grounding
-date formats. `include_evidence` still adds positioned evidence for 71 of 73
-non-null PDF fields (97.3%) without changing PDF results or flags; the lower
-overall score comes from PNG model-call variance. Both options stay opt-in:
-the case for evidence is coverage rather than accuracy, and the sample remains
-12 documents with one model. Follow-ups worth tracking separately:
-date-format grounding/evidence support, the invoice schema example's
-`product_description`, multi-column buyer/ship-to disambiguation, and PNG/OCR
-spacing.
+After the schema-example and date-grounding fixes, digital-PDF accuracy is
+73/74 (98.6%), PDF line-item recall is 125/125, and every non-null PDF field
+has positioned evidence (73/73). `structured_pdf` still shows no extraction
+gain over legacy on this set: it matches legacy on PDF accuracy and changes
+only one wrong value's formatting. `include_evidence` adds full PDF evidence
+coverage without changing PDF values or flags, but defaults stay opt-in because
+the sample remains 12 documents with one model and PNG spacing errors vary
+between calls. Follow-ups worth tracking separately: multi-column
+buyer/ship-to disambiguation, PNG/OCR spacing and corruption, and completing
+the vision-LLM/latency benchmark.

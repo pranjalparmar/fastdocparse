@@ -513,6 +513,16 @@ def test_validate_schema_valid_bundled():
     assert "field(s)" not in result.output
 
 
+def test_bundled_invoice_example_does_not_invent_product_descriptions():
+    from fastdocparse.schema import Schema
+
+    schema = Schema.from_file(INVOICE_SCHEMA_PATH)
+    assert schema.examples
+    snippet, expected = schema.examples[0]
+    assert "Description" not in snippet
+    assert all(item["product_description"] is None for item in expected["line_items"])
+
+
 def test_validate_schema_singular_counts(tmp_path):
     schema_file = tmp_path / "one.json"
     schema_file.write_text(
