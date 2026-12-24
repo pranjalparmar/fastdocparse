@@ -215,48 +215,66 @@ def _grouped_bar_chart(
     return _document(width, height, title, desc, body)
 
 
-def render_overview_svg(report: dict[str, Any]) -> str:
-    docs = report["documents"]
-    variants = report["variants"]
+def _headline_cards(data: dict[str, Any]) -> list[tuple[str, str, str, str, str]]:
+    eval_report = data["eval"]
+    eval_variants = list(eval_report["variants"].values())
     corrects = [
-        item["aggregate"]["top_level"]["correct"] for item in variants.values()
+        item["aggregate"]["top_level"]["correct"] for item in eval_variants
     ]
-    total = next(iter(variants.values()))["aggregate"]["top_level"]["total"]
+    total = eval_variants[0]["aggregate"]["top_level"]["total"]
+    accuracies = [
+        item["aggregate"]["top_level"]["accuracy"] for item in eval_variants
+    ]
     correct_label = (
         f"{corrects[0]} / {total}"
         if min(corrects) == max(corrects)
         else f"{min(corrects)}–{max(corrects)} / {total}"
     )
-    cards = [
+    low = f"{min(accuracies) * 100:.1f}%"
+    high = f"{max(accuracies) * 100:.1f}%"
+    accuracy_label = low if low == high else f"{low}–{high}"
+
+    funsd = data["funsd"]
+    funsd_aggregate = funsd["aggregate"]
+    cord_test = data["cord_test"]
+    cord_validation = data["cord_validation"]
+    ctdar = data["ctdar"]
+    ctdar_tables = ctdar["aggregate"]["table_detection_iou_0.50"]
+
+    return [
         (
             "Eval-set extraction A/B",
             correct_label,
-            "fields correct across 3 configs",
-            f"{docs} synthetic docs · 1 model",
+            f"fields correct ({accuracy_label})",
+            f"{eval_report['documents']} synthetic docs · {len(eval_variants)} configs · 1 model",
             BLUE,
         ),
         (
             "FUNSD OCR",
-            "0.835",
+            f"{funsd_aggregate['line_iou_0.50']['f1']:.3f}",
             "line F1 @ IoU >= 0.50",
-            "50 test pages · single baseline",
+            f"{funsd['documents']} test pages · single baseline",
             GREEN,
         ),
         (
             "CORD v2 receipts",
-            "0.424",
+            f"{cord_test['aggregate']['line_iou_0.50']['f1']:.3f}",
             "test line F1 @ IoU >= 0.50",
-            "100 test + 100 val receipts · baseline",
+            f"{cord_test['documents']} test + {cord_validation['documents']} val receipts · baseline",
             AMBER,
         ),
         (
             "cTDaR tables",
-            "0 / 35",
+            f"{ctdar_tables['matched']} / {ctdar_tables['reference_tables']}",
             "table regions detected",
-            "30 scanned pages · capability gap",
+            f"{ctdar['documents']} scanned pages · capability gap",
             RED,
         ),
     ]
+
+
+def render_overview_svg(data: dict[str, Any]) -> str:
+    cards = _headline_cards(data)
     margin, gap, card_w, card_h, top = 20, 16, 260, 140, 20
     width = margin * 2 + card_w * 4 + gap * 3
     height = top + card_h + 20
@@ -280,6 +298,46 @@ def render_overview_svg(report: dict[str, Any]) -> str:
         height,
         "Benchmark headline metrics",
         "Four headline benchmark results: eval-set extraction A/B, FUNSD OCR line F1, CORD v2 test line F1, and cTDaR table detection.",
+        body,
+    )
+
+
+def render_readme_preview_svg(data: dict[str, Any]) -> str:
+    cards = _headline_cards(data)
+    width, height = 860, 262
+    margin, gap, top, card_h = 18, 12, 56, 88
+    card_w = (width - margin * 2 - gap) / 2
+    body = [
+        _text(margin, 25, "fastdocparse benchmarks", size=15, fill=INK, weight=650),
+        _text(
+            margin,
+            42,
+            "Verified in-repo baselines · click to open the full dashboard →",
+            size=10.5,
+            fill=MUTED,
+        ),
+    ]
+    for index, (label, value, caption, foot, accent) in enumerate(cards):
+        row, column = divmod(index, 2)
+        x = margin + column * (card_w + gap)
+        y = top + row * (card_h + gap)
+        body.append(
+            _rect(x, y, card_w, card_h, "#f8fafc", rx=10, stroke=GRID)
+        )
+        body.append(_rect(x + 14, y + 13, 3, 19, accent, rx=2))
+        body.append(
+            _text(x + 24, y + 27, label, size=11.5, fill=SUBTLE, weight=600)
+        )
+        body.append(
+            _text(x + 14, y + 54, value, size=21, fill=INK, weight=700)
+        )
+        body.append(_text(x + 14, y + 69, caption, size=10, fill=SUBTLE))
+        body.append(_text(x + 14, y + 82, foot, size=9.5, fill=MUTED))
+    return _document(
+        width,
+        height,
+        "Benchmark dashboard preview",
+        "Compact preview of verified in-repo baseline results: eval-set extraction A/B, FUNSD OCR, CORD v2 receipts, and cTDaR table detection. Click to open the full dashboard.",
         body,
     )
 

@@ -35,6 +35,14 @@ No extra LLM call for any of this: it's deterministic, string/rule-based validat
 
 **The honest edge:** *fast, cheap, local-model-friendly extraction for clean-to-moderate documents*, not "better than Sparrow at everything." Existing in-repo baselines and their scope are documented in the [benchmark dashboard](docs/benchmarks/README.md); the head-to-head comparison is still open ([tracking issue](https://github.com/pranjalparmar/fastdocparse/issues/19)). Treat it as a design goal, not a proven claim, until that lands.
 
+<!-- BEGIN GENERATED BENCHMARK PREVIEW (benchmarks/dashboard/build.py) -->
+## Benchmarks at a glance
+
+[![Benchmark dashboard preview: eval-set extraction, FUNSD OCR, CORD v2 receipts, and cTDaR table detection](https://raw.githubusercontent.com/pranjalparmar/fastdocparse/main/docs/benchmarks/assets/readme-preview.svg)](https://github.com/pranjalparmar/fastdocparse/blob/main/docs/benchmarks/README.md)
+
+Verified in-repo baseline numbers, with scope caveats and per-document drilldowns. **[Open the full benchmark dashboard →](https://github.com/pranjalparmar/fastdocparse/blob/main/docs/benchmarks/README.md)**
+<!-- END GENERATED BENCHMARK PREVIEW -->
+
 ## Two ways to use it
 
 | | Who it's for | How |

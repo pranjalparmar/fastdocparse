@@ -5,7 +5,9 @@ import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from benchmarks.dashboard import build, validation
+import pytest
+
+from benchmarks.dashboard import build, charts, report_pages, validation
 
 ROOT = Path(__file__).resolve().parents[1]
 DASHBOARD = ROOT / "benchmarks" / "dashboard"
@@ -38,13 +40,60 @@ def _normalized(path: Path) -> str:
 def test_generated_dashboard_files_match_build_outputs():
     outputs = build.build_outputs(ROOT)
 
-    assert len(outputs) == 15
+    assert len(outputs) == 17
     assert build.stale_outputs(ROOT, outputs) == []
     for relative, content in outputs.items():
         path = ROOT / relative
         assert path.is_file(), relative
-        assert content.startswith(GENERATED_MARKER)
+        if relative == "README.md":
+            assert content.count(report_pages.README_PREVIEW_START) == 1
+            assert content.count(report_pages.README_PREVIEW_END) == 1
+        else:
+            assert content.startswith(GENERATED_MARKER)
         assert path.read_text(encoding="utf-8") == content
+
+
+def test_readme_preview_links_to_full_dashboard_and_keeps_rest_of_readme():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert readme.count(report_pages.README_PREVIEW_START) == 1
+    assert readme.count(report_pages.README_PREVIEW_END) == 1
+    block = readme.split(report_pages.README_PREVIEW_START, 1)[1].split(
+        report_pages.README_PREVIEW_END, 1
+    )[0]
+    assert "## Benchmarks at a glance" in block
+    assert (
+        "[![Benchmark dashboard preview: eval-set extraction, FUNSD OCR, "
+        "CORD v2 receipts, and cTDaR table detection]"
+        f"({report_pages.README_PREVIEW_IMAGE})]"
+        f"({report_pages.README_PREVIEW_LINK})"
+        in block
+    )
+    assert "Open the full benchmark dashboard" in block
+    assert (ROOT / report_pages.README_PREVIEW_IMAGE_PATH).is_file()
+    assert (ROOT / report_pages.README_PREVIEW_LINK_PATH).is_file()
+
+    updated = report_pages.apply_readme_preview(readme)
+    assert updated == readme
+    assert updated.startswith("<h1 align=\"center\">")
+    assert "## Two ways to use it" in updated
+
+    with pytest.raises(ValueError, match="exactly one"):
+        report_pages.apply_readme_preview("# no markers here\n")
+
+
+def test_dashboard_headline_svgs_derive_values_from_reports():
+    data, _ = build.load_dashboard_data(ROOT)
+    data = copy.deepcopy(data)
+    data["funsd"]["aggregate"]["line_iou_0.50"]["f1"] = 0.12345
+    data["ctdar"]["aggregate"]["table_detection_iou_0.50"]["matched"] = 1
+
+    for svg in (
+        charts.render_overview_svg(data),
+        charts.render_readme_preview_svg(data),
+    ):
+        assert "0.123" in svg
+        assert "1 / 35" in svg
+        assert "0.424" in svg
 
 
 def test_stale_outputs_detects_changed_and_missing_files(tmp_path):
@@ -67,7 +116,7 @@ def test_stale_outputs_detects_changed_and_missing_files(tmp_path):
 def test_dashboard_svgs_are_valid_xml_with_titles():
     svgs = sorted((DOCS / "assets").glob("*.svg"))
 
-    assert len(svgs) == 9
+    assert len(svgs) == 10
     for svg in svgs:
         root = ET.parse(svg).getroot()
         assert root.tag.endswith("svg")

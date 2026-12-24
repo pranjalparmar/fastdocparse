@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Markdown + SVG benchmark dashboard under docs/benchmarks/."""
+"""Build the Markdown + SVG benchmark dashboard under docs/benchmarks/ and README preview."""
 
 from __future__ import annotations
 
@@ -51,14 +51,20 @@ def load_dashboard_data(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, An
 
 def build_outputs(root: Path = ROOT) -> dict[str, str]:
     data, status = load_dashboard_data(root)
+    readme_path = root / "README.md"
+    readme_text = readme_path.read_text(encoding="utf-8")
     return {
+        "README.md": report_pages.apply_readme_preview(readme_text),
         "docs/benchmarks/README.md": report_pages.render_overview_page(data, status),
         "docs/benchmarks/eval-set.md": report_pages.render_eval_page(data),
         "docs/benchmarks/funsd.md": report_pages.render_funsd_page(data),
         "docs/benchmarks/cord-v2.md": extra_pages.render_cord_page(data),
         "docs/benchmarks/ctdar.md": extra_pages.render_ctdar_page(data),
         "docs/benchmarks/submissions.md": extra_pages.render_submissions_page(root),
-        "docs/benchmarks/assets/overview.svg": charts.render_overview_svg(data["eval"]),
+        "docs/benchmarks/assets/readme-preview.svg": (
+            charts.render_readme_preview_svg(data)
+        ),
+        "docs/benchmarks/assets/overview.svg": charts.render_overview_svg(data),
         "docs/benchmarks/assets/eval-set-accuracy.svg": (
             charts.render_eval_accuracy_svg(data["eval"])
         ),
@@ -168,7 +174,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Dashboard is up to date ({len(outputs)} files).")
         return 0
     write_outputs(root, outputs)
-    print(f"Wrote {len(outputs)} dashboard files under docs/benchmarks/.")
+    print(f"Wrote {len(outputs)} generated dashboard files.")
     return 0
 
 
