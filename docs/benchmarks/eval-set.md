@@ -19,9 +19,9 @@ leaderboard. `structured_pdf` and `include_evidence` remain opt-in defaults.
 
 | Variant | `structured_pdf` | `include_evidence` | All fields | Digital PDFs | PNGs (OCR) | Line-item cells | PDF evidence coverage |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `legacy` | off | off | 97/112 (86.6%) | 73/74 (98.6%) | 24/38 (63.2%) | 146/150 (97.3%) | 0/73 (0.0%) |
-| `structured` | on | off | 97/112 (86.6%) | 73/74 (98.6%) | 24/38 (63.2%) | 146/150 (97.3%) | 0/73 (0.0%) |
-| `structured+evidence` | on | on | 99/112 (88.4%) | 73/74 (98.6%) | 26/38 (68.4%) | 146/150 (97.3%) | 73/73 (100.0%) |
+| `legacy` | off | off | 98/112 (87.5%) | 73/74 (98.6%) | 25/38 (65.8%) | 146/150 (97.3%) | 0/73 (0.0%) |
+| `structured` | on | off | 98/112 (87.5%) | 73/74 (98.6%) | 25/38 (65.8%) | 146/150 (97.3%) | 0/73 (0.0%) |
+| `structured+evidence` | on | on | 100/112 (89.3%) | 73/74 (98.6%) | 27/38 (71.1%) | 146/150 (97.3%) | 73/73 (100.0%) |
 
 All-field denominator: 112 schema fields. Accuracy counts `match`
 plus `correct_null`; list-cell recall counts matched sub-fields across
@@ -32,9 +32,9 @@ positioned evidence.
 
 | Variant | match | correct null | missing | hallucination | mismatch |
 | --- | --- | --- | --- | --- | --- |
-| `legacy` | 95 | 2 | 0 | 0 | 15 |
-| `structured` | 95 | 2 | 0 | 0 | 15 |
-| `structured+evidence` | 97 | 2 | 0 | 0 | 13 |
+| `legacy` | 96 | 2 | 0 | 0 | 14 |
+| `structured` | 96 | 2 | 0 | 0 | 14 |
+| `structured+evidence` | 98 | 2 | 0 | 0 | 12 |
 
 ### Grounding flags
 
@@ -54,8 +54,10 @@ Flag counts are identical across variants.
 
 ## Metric definitions
 
-- `match`: expected value equals extracted value under the harness's
-  numeric tolerance, case-insensitive enum comparison, and text normalization.
+- `match`: expected value equals extracted value under the shared
+  field-level scorer's rules: case-insensitive whitespace-normalized text,
+  numeric/currency tolerance, parsed calendar dates, case-insensitive enums,
+  and order-insensitive list matching.
 - `correct_null`: both expected and extracted are absent, matching ground truth.
 - `missing`, `hallucination`, `mismatch`: value absent when present,
   present when absent, or present but different.
@@ -69,9 +71,9 @@ Flag counts are identical across variants.
 
 ## Findings and caveats
 
-- **`structured_pdf` does not add accuracy on this run.** Compared with `legacy`, overall accuracy 86.6% -> 86.6%; digital-PDF accuracy 98.6% -> 98.6% on this model. The remaining PDF field mismatch is shown below.
+- **`structured_pdf` does not add accuracy on this run.** Compared with `legacy`, overall accuracy 87.5% -> 87.5%; digital-PDF accuracy 98.6% -> 98.6% on this model. The remaining PDF field mismatch is shown below.
 - **Evidence coverage.** `structured+evidence` records positioned evidence for 73/73 non-null PDF fields (100.0%). PNGs have 0/37 fields with evidence because they do not carry a structured parse. Evidence collection does not change PDF values or flags.
-- **PNG field errors are shared OCR issues.** On `form_03_handwritten`, `inv_03_clean_image`, `inv_06_degraded_scan`, the mismatched fields are identical across all three variants, reflecting OCR spacing, case, and recognition failures. All four missed line-item cells are PNG product-name spacing errors.
+- **PNG field errors are shared OCR issues.** On `form_03_handwritten`, `inv_03_clean_image`, `inv_06_degraded_scan`, the mismatched fields are identical across all three variants, reflecting OCR spacing and recognition failures. All four missed line-item cells are PNG product-name spacing errors.
 - **Call-to-call variance.** On `form_02_clean_image`, the score by variant is `legacy` 8/10, `structured` 8/10, `structured+evidence` 10/10. PNGs take the same OCR path in every variant and carry no structured evidence, so that difference is model-call variance, not a treatment effect.
 - **Enum casing is flagged, not accepted as a mismatch.** Title-cased membership types are semantically correct under the harness's case-insensitive comparison but fail the schema's lowercase enum check with `invalid_format`.
 - **Timing is not a speed result.** Summed elapsed time across documents was `legacy` 108.0s, `structured` 106.5s, `structured+evidence` 69.9s; gateway stalls in this run mean these totals must not be read as a performance comparison.
@@ -105,7 +107,7 @@ truth.
 | `line_items` | 6/8 (75.0%) | 6/8 (75.0%) | 6/8 (75.0%) |
 | `full_name` | 2/4 (50.0%) | 2/4 (50.0%) | 3/4 (75.0%) |
 | `date_of_birth` | 4/4 (100.0%) | 4/4 (100.0%) | 4/4 (100.0%) |
-| `email` | 3/4 (75.0%) | 3/4 (75.0%) | 3/4 (75.0%) |
+| `email` | 4/4 (100.0%) | 4/4 (100.0%) | 4/4 (100.0%) |
 | `phone` | 3/4 (75.0%) | 3/4 (75.0%) | 3/4 (75.0%) |
 | `street_address` | 2/4 (50.0%) | 2/4 (50.0%) | 3/4 (75.0%) |
 | `city` | 4/4 (100.0%) | 4/4 (100.0%) | 4/4 (100.0%) |
@@ -135,7 +137,7 @@ report JSON.
 | `inv_08_missing_field` | PDF | sweet spot | invoice.json | 9/9 (100.0%) | 10/10 | 0/8 | — | — |
 | `form_01_clean` | PDF | sweet spot | membership_form.json | 10/10 (100.0%) | 0/0 | 0/10 | — | — |
 | `form_02_clean_image` | PNG | sweet spot | membership_form.json | 8/10 (80.0%) | 0/0 | 0/9 | full_name, street_address | — |
-| `form_03_handwritten` | PNG | weak spot | membership_form.json | 5/10 (50.0%) | 0/0 | 0/10 | full_name, email, phone, street_address, emergency_contact_name | — |
+| `form_03_handwritten` | PNG | weak spot | membership_form.json | 6/10 (60.0%) | 0/0 | 0/10 | full_name, phone, street_address, emergency_contact_name | — |
 | `form_04_multicolumn` | PDF | weak spot | membership_form.json | 10/10 (100.0%) | 0/0 | 0/10 | — | — |
 
 </details>
@@ -154,7 +156,7 @@ report JSON.
 | `inv_08_missing_field` | PDF | sweet spot | invoice.json | 9/9 (100.0%) | 10/10 | 0/8 | — | — |
 | `form_01_clean` | PDF | sweet spot | membership_form.json | 10/10 (100.0%) | 0/0 | 0/10 | — | — |
 | `form_02_clean_image` | PNG | sweet spot | membership_form.json | 8/10 (80.0%) | 0/0 | 0/9 | full_name, street_address | — |
-| `form_03_handwritten` | PNG | weak spot | membership_form.json | 5/10 (50.0%) | 0/0 | 0/10 | full_name, email, phone, street_address, emergency_contact_name | — |
+| `form_03_handwritten` | PNG | weak spot | membership_form.json | 6/10 (60.0%) | 0/0 | 0/10 | full_name, phone, street_address, emergency_contact_name | — |
 | `form_04_multicolumn` | PDF | weak spot | membership_form.json | 10/10 (100.0%) | 0/0 | 0/10 | — | — |
 
 </details>
@@ -173,7 +175,7 @@ report JSON.
 | `inv_08_missing_field` | PDF | sweet spot | invoice.json | 9/9 (100.0%) | 10/10 | 8/8 | — | — |
 | `form_01_clean` | PDF | sweet spot | membership_form.json | 10/10 (100.0%) | 0/0 | 10/10 | — | — |
 | `form_02_clean_image` | PNG | sweet spot | membership_form.json | 10/10 (100.0%) | 0/0 | 0/9 | — | — |
-| `form_03_handwritten` | PNG | weak spot | membership_form.json | 5/10 (50.0%) | 0/0 | 0/10 | full_name, email, phone, street_address, emergency_contact_name | — |
+| `form_03_handwritten` | PNG | weak spot | membership_form.json | 6/10 (60.0%) | 0/0 | 0/10 | full_name, phone, street_address, emergency_contact_name | — |
 | `form_04_multicolumn` | PDF | weak spot | membership_form.json | 10/10 (100.0%) | 0/0 | 10/10 | — | — |
 
 </details>

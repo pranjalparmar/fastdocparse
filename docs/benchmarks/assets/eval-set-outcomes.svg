@@ -16,26 +16,26 @@
   <rect x="297.6" y="47.0" width="10.0" height="10.0" rx="2" fill="#dc2626"/>
   <text x="312.6" y="56.0" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Hallucination</text>
   <text x="126.0" y="127.3" font-size="11" font-weight="400" fill="#475569" text-anchor="end">legacy</text>
-  <rect x="136.0" y="108.3" width="471.6" height="30.0" rx="0" fill="#059669"/>
-  <text x="371.8" y="127.3" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">95</text>
-  <rect x="607.6" y="108.3" width="9.9" height="30.0" rx="0" fill="#94a3b8"/>
-  <rect x="617.5" y="108.3" width="74.5" height="30.0" rx="0" fill="#d97706"/>
-  <text x="654.8" y="127.3" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">15</text>
-  <text x="702.0" y="127.3" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start">97/112 (86.6%)</text>
+  <rect x="136.0" y="108.3" width="476.6" height="30.0" rx="0" fill="#059669"/>
+  <text x="374.3" y="127.3" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">96</text>
+  <rect x="612.6" y="108.3" width="9.9" height="30.0" rx="0" fill="#94a3b8"/>
+  <rect x="622.5" y="108.3" width="69.5" height="30.0" rx="0" fill="#d97706"/>
+  <text x="657.2" y="127.3" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">14</text>
+  <text x="702.0" y="127.3" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start">98/112 (87.5%)</text>
   <text x="126.0" y="174.0" font-size="11" font-weight="400" fill="#475569" text-anchor="end">structured</text>
-  <rect x="136.0" y="155.0" width="471.6" height="30.0" rx="0" fill="#059669"/>
-  <text x="371.8" y="174.0" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">95</text>
-  <rect x="607.6" y="155.0" width="9.9" height="30.0" rx="0" fill="#94a3b8"/>
-  <rect x="617.5" y="155.0" width="74.5" height="30.0" rx="0" fill="#d97706"/>
-  <text x="654.8" y="174.0" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">15</text>
-  <text x="702.0" y="174.0" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start">97/112 (86.6%)</text>
+  <rect x="136.0" y="155.0" width="476.6" height="30.0" rx="0" fill="#059669"/>
+  <text x="374.3" y="174.0" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">96</text>
+  <rect x="612.6" y="155.0" width="9.9" height="30.0" rx="0" fill="#94a3b8"/>
+  <rect x="622.5" y="155.0" width="69.5" height="30.0" rx="0" fill="#d97706"/>
+  <text x="657.2" y="174.0" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">14</text>
+  <text x="702.0" y="174.0" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start">98/112 (87.5%)</text>
   <text x="126.0" y="220.7" font-size="11" font-weight="400" fill="#475569" text-anchor="end">structured+evidence</text>
-  <rect x="136.0" y="201.7" width="481.5" height="30.0" rx="0" fill="#059669"/>
-  <text x="376.8" y="220.7" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">97</text>
-  <rect x="617.5" y="201.7" width="9.9" height="30.0" rx="0" fill="#94a3b8"/>
-  <rect x="627.5" y="201.7" width="64.5" height="30.0" rx="0" fill="#d97706"/>
-  <text x="659.7" y="220.7" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">13</text>
-  <text x="702.0" y="220.7" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start">99/112 (88.4%)</text>
+  <rect x="136.0" y="201.7" width="486.5" height="30.0" rx="0" fill="#059669"/>
+  <text x="379.2" y="220.7" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">98</text>
+  <rect x="622.5" y="201.7" width="9.9" height="30.0" rx="0" fill="#94a3b8"/>
+  <rect x="632.4" y="201.7" width="59.6" height="30.0" rx="0" fill="#d97706"/>
+  <text x="662.2" y="220.7" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">12</text>
+  <text x="702.0" y="220.7" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start">100/112 (89.3%)</text>
   <line x1="136.0" y1="100.0" x2="136.0" y2="240.0" stroke="#f1f5f9" stroke-width="1"/>
   <text x="136.0" y="256.0" font-size="10" font-weight="400" fill="#64748b" text-anchor="middle">0</text>
   <line x1="275.0" y1="100.0" x2="275.0" y2="240.0" stroke="#f1f5f9" stroke-width="1"/>

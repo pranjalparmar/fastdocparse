@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "items": [
     {
       "area": "Evaluation harness and committed baselines",
@@ -10,6 +10,15 @@
         { "label": "FUNSD", "url": "funsd.md" },
         { "label": "CORD v2", "url": "cord-v2.md" },
         { "label": "cTDaR", "url": "ctdar.md" }
+      ]
+    },
+    {
+      "area": "Field-level scoring harness (#100)",
+      "status": "done",
+      "summary": "An offline scorer in benchmarks/extraction/score.py compares predicted extraction JSON with ground truth per field and in aggregate, with normalized text, numeric/date matching, order-insensitive list fields, missing/extra/null outcomes, and grounding flag shares. The eval-set harness uses it as the shared scorer.",
+      "links": [
+        { "label": "Scorer", "url": "../../benchmarks/extraction/README.md" },
+        { "label": "#100", "url": "https://github.com/pranjalparmar/fastdocparse/issues/100" }
       ]
     },
     {

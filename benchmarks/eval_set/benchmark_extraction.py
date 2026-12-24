@@ -14,7 +14,6 @@ import argparse
 import importlib.metadata
 import json
 import platform
-import re
 import sys
 import time
 from pathlib import Path
@@ -29,10 +28,11 @@ if str(REPO_SRC) not in sys.path:
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from benchmarks.extraction.score import _as_number, score_extraction  # noqa: E402
 from fastdocparse.config import ExtractionConfig  # noqa: E402
 from fastdocparse.llm_client import LLMClient  # noqa: E402
 from fastdocparse.parser import DocumentParser  # noqa: E402
-from fastdocparse.schema import Field, Schema  # noqa: E402
+from fastdocparse.schema import Schema  # noqa: E402
 
 VARIANTS: dict[str, dict[str, bool]] = {
     "legacy": {"structured_pdf": False, "include_evidence": False},
@@ -60,92 +60,9 @@ class _BenchmarkLLMClient(LLMClient):
         )
 
 
-def _is_missing(value: Any) -> bool:
-    return value is None or (isinstance(value, str) and not value.strip())
-
-
-def _normalize_string(value: str) -> str:
-    return " ".join(value.split()).strip()
-
-
-_NUMBER_RE = re.compile(r"-?\d[\d,]*\.?\d*")
-
-
 def _to_number(value: Any) -> float | None:
-    if isinstance(value, bool) or value is None:
-        return None
-    if isinstance(value, (int, float)):
-        return float(value)
-    if isinstance(value, str):
-        match = _NUMBER_RE.search(value.strip())
-        if match is None:
-            return None
-        try:
-            return float(match.group(0).replace(",", ""))
-        except ValueError:
-            return None
-    return None
-
-
-def _scalar_equal(expected: Any, actual: Any, field: Field) -> bool:
-    if field.is_numeric:
-        expected_number = _to_number(expected)
-        actual_number = _to_number(actual)
-        if expected_number is not None and actual_number is not None:
-            return abs(expected_number - actual_number) <= 0.01
-        return False
-    if field.is_date:
-        return isinstance(actual, str) and _normalize_string(actual) == _normalize_string(str(expected))
-    if field.enum and isinstance(expected, str) and isinstance(actual, str):
-        return expected.strip().casefold() == actual.strip().casefold()
-    if isinstance(expected, str) and isinstance(actual, str):
-        return _normalize_string(expected) == _normalize_string(actual)
-    return expected == actual
-
-
-def _values_equal(expected: Any, actual: Any, field: Field) -> bool:
-    if field.type == "list" and field.sub_fields:
-        if not isinstance(actual, list) or len(actual) != len(expected or []):
-            return False
-        for expected_row, actual_row in zip(expected or [], actual):
-            if not isinstance(actual_row, dict):
-                return False
-            for sub_field in field.sub_fields:
-                if not _values_equal(
-                    expected_row.get(sub_field.name),
-                    actual_row.get(sub_field.name),
-                    sub_field,
-                ):
-                    return False
-        return True
-    return _scalar_equal(expected, actual, field)
-
-
-def _list_cell_counts(
-    expected_rows: Any,
-    actual_rows: Any,
-    sub_fields: list[Field],
-) -> dict[str, int]:
-    expected_list = expected_rows if isinstance(expected_rows, list) else []
-    actual_list = actual_rows if isinstance(actual_rows, list) else []
-    total = len(expected_list) * len(sub_fields)
-    matched = 0
-    for index, expected_row in enumerate(expected_list):
-        if index >= len(actual_list) or not isinstance(actual_list[index], dict):
-            continue
-        actual_row = actual_list[index]
-        for sub_field in sub_fields:
-            if _values_equal(
-                expected_row.get(sub_field.name) if isinstance(expected_row, dict) else None,
-                actual_row.get(sub_field.name),
-                sub_field,
-            ):
-                matched += 1
-    return {
-        "reference_cells": total,
-        "matched_cells": matched,
-        "extra_rows": max(0, len(actual_list) - len(expected_list)),
-    }
+    """Backward-compatible name for the scorer's numeric parser."""
+    return _as_number(value)
 
 
 def score_document(
@@ -153,81 +70,51 @@ def score_document(
     ground_truth: dict[str, Any],
     schema: Schema,
 ) -> dict[str, Any]:
-    """Score one extraction result against its ground truth."""
-    counts = {
-        "total": 0,
-        "match": 0,
-        "correct_null": 0,
-        "missing": 0,
-        "hallucination": 0,
-        "mismatch": 0,
-        "grounded": 0,
-        "ungrounded": 0,
-        "missing_required": 0,
-        "invalid_format": 0,
-        "failed_check": 0,
-        "fields_with_evidence_key": 0,
-        "fields_with_evidence": 0,
-        "non_null_fields_with_evidence": 0,
-        "non_null_fields": 0,
-    }
-    list_cells = {"reference_cells": 0, "matched_cells": 0, "extra_rows": 0}
-    fields: dict[str, Any] = {}
+    """Score one extraction result using the shared field-level scorer.
 
-    for field in schema.fields:
-        raw_entry = result.get(field.name)
-        entry = raw_entry if isinstance(raw_entry, dict) else {}
-        actual = entry.get("value")
-        expected = ground_truth.get(field.name)
-        expected_missing = _is_missing(expected)
-        actual_missing = _is_missing(actual)
-
-        if expected_missing and actual_missing:
-            outcome = "correct_null"
-        elif expected_missing:
-            outcome = "hallucination"
-        elif actual_missing:
-            outcome = "missing"
-        elif _values_equal(expected, actual, field):
-            outcome = "match"
-        else:
-            outcome = "mismatch"
-
-        flags = entry.get("flags") if isinstance(entry.get("flags"), list) else []
-        if "grounded" in flags:
-            counts["grounded"] += 1
-        if "ungrounded" in flags:
-            counts["ungrounded"] += 1
-        for flag in ("missing_required", "invalid_format", "failed_check"):
-            if flag in flags:
-                counts[flag] += 1
-
-        evidence = entry.get("evidence")
-        if isinstance(evidence, list):
-            counts["fields_with_evidence_key"] += 1
-            if evidence:
-                counts["fields_with_evidence"] += 1
-        if not actual_missing:
-            counts["non_null_fields"] += 1
-            if isinstance(evidence, list) and evidence:
-                counts["non_null_fields_with_evidence"] += 1
-
-        if field.type == "list" and field.sub_fields:
-            cell_score = _list_cell_counts(expected, actual, field.sub_fields)
-            for key in list_cells:
-                list_cells[key] += cell_score[key]
-
-        counts["total"] += 1
-        counts[outcome] += 1
-        fields[field.name] = {
-            "expected": expected,
-            "actual": actual,
-            "outcome": outcome,
-            "flags": flags,
-            "evidence_count": len(evidence) if isinstance(evidence, list) else None,
+    Projects the scorer onto the eval-set report's established score shape so stored
+    reports stay stable; richer per-field details are available from
+    ``score_extraction`` directly.
+    """
+    scored = score_extraction(
+        result,
+        ground_truth,
+        schema,
+        list_order_sensitive=False,
+    )
+    count_keys = (
+        "total",
+        "match",
+        "correct_null",
+        "missing",
+        "hallucination",
+        "mismatch",
+        "grounded",
+        "ungrounded",
+        "missing_required",
+        "invalid_format",
+        "failed_check",
+        "fields_with_evidence_key",
+        "fields_with_evidence",
+        "non_null_fields_with_evidence",
+        "non_null_fields",
+    )
+    fields = {
+        name: {
+            "expected": field_score["expected"],
+            "actual": field_score["actual"],
+            "outcome": field_score["outcome"],
+            "flags": field_score["flags"],
+            "evidence_count": field_score["evidence_count"],
         }
-
-    return {"counts": counts, "list_cells": list_cells, "fields": fields}
+        for name, field_score in scored["fields"].items()
+        if name not in scored["extra_fields"]
+    }
+    return {
+        "counts": {key: scored["counts"][key] for key in count_keys},
+        "list_cells": scored["list_cells"],
+        "fields": fields,
+    }
 
 
 def _aggregate_subset(per_document: dict[str, dict[str, Any]]) -> dict[str, Any]:

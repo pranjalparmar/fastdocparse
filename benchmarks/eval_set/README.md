@@ -64,13 +64,13 @@ raised for slow local models or gateway latency; the committed UPB report uses
 
 Per-document outcomes per schema field:
 
-- `match`: expected value equals extracted value (numeric/currency tolerance, case-insensitive enums, whitespace-normalized text).
+- `match`: expected value equals extracted value under the shared field-level scorer's rules ([`benchmarks/extraction/score.py`](../extraction/score.py)): case-insensitive whitespace-normalized text, numerically tolerant numbers/currency, parsed calendar dates, case-insensitive enums, and order-insensitive list rows.
 - `correct_null`: both expected and extracted are absent, where ground truth says the field is absent from the document.
 - `missing`: ground truth has a value but extraction returned null/blank.
 - `hallucination`: ground truth is null but extraction returned a value.
 - `mismatch`: both present but different.
 
-The aggregate report also records list-cell recall (expected `line_items` sub-fields matched), grounded/ungrounded flags, evidence coverage, and elapsed wall-clock time per document. Evidence coverage is expected to be zero for the legacy variant and for PNG documents, which do not carry a structured parse.
+The aggregate report also records list-cell recall (expected `line_items` sub-fields matched), grounded/ungrounded flags, evidence coverage, and elapsed wall-clock time per document. Evidence coverage is expected to be zero for the legacy variant and for PNG documents, which do not carry a structured parse. The eval-set report projects the shared scorer onto the schema-field count shape; the scorer itself also reports unexpected prediction fields as `extra` and exposes grounding shares over non-null fields.
 
 ### Committed result
 
@@ -82,12 +82,15 @@ No document errored.
 
 | variant | all 12 docs | 8 digital PDFs | 4 PNGs | line-item cells | PDF evidence coverage |
 |---|---|---|---|---|---|
-| `legacy` | 97/112 (86.6%) | 73/74 (98.6%) | 24/38 (63.2%) | 146/150 (97.3%) | 0/73 |
-| `structured` | 97/112 (86.6%) | 73/74 (98.6%) | 24/38 (63.2%) | 146/150 (97.3%) | 0/73 |
-| `structured+evidence` | 99/112 (88.4%) | 73/74 (98.6%) | 26/38 (68.4%) | 146/150 (97.3%) | 73/73 (100%) |
+| `legacy` | 98/112 (87.5%) | 73/74 (98.6%) | 25/38 (65.8%) | 146/150 (97.3%) | 0/73 |
+| `structured` | 98/112 (87.5%) | 73/74 (98.6%) | 25/38 (65.8%) | 146/150 (97.3%) | 0/73 |
+| `structured+evidence` | 100/112 (89.3%) | 73/74 (98.6%) | 27/38 (71.1%) | 146/150 (97.3%) | 73/73 (100%) |
 
-This run includes the invoice schema-example and date-grounding fixes. The
-structured variants still match legacy on digital PDFs and line-item cells;
+This run includes the invoice schema-example and date-grounding fixes; its
+scores were refreshed with the shared field-level scorer, whose
+case-insensitive text normalization accepts one handwritten-form email
+capitalization difference. The structured variants still match legacy on
+digital PDFs and line-item cells;
 evidence now covers all 73 non-null digital-PDF fields without changing PDF
 values or flags. PNG `form_02_clean_image` spacing errors vary between calls,
 so the two-field PNG difference between variants is model-call variance, not

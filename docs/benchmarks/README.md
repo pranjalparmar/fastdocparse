@@ -14,7 +14,7 @@ curated status file are checked by the generator.
 
 | Benchmark | Task & metric | Verified result | Scope | Evidence |
 | --- | --- | --- | --- | --- |
-| **Eval-set extraction A/B** | Schema-field extraction accuracy across three `ExtractionConfig` variants | 97–99/112 fields correct (86.6%–88.4%); PDF 73/74; PNG 24–26/38; PDF evidence `legacy` 0/73, `structured` 0/73, `structured+evidence` 73/73 | 12 synthetic docs (8 PDF, 4 PNG); one model, three configs — not a multi-model ranking | [Page](eval-set.md) · [JSON](../../reports/eval-set-extraction-ab-qwen3.5-397b-a17b-no-think.json) |
+| **Eval-set extraction A/B** | Schema-field extraction accuracy across three `ExtractionConfig` variants | 98–100/112 fields correct (87.5%–89.3%); PDF 73/74; PNG 25–27/38; PDF evidence `legacy` 0/73, `structured` 0/73, `structured+evidence` 73/73 | 12 synthetic docs (8 PDF, 4 PNG); one model, three configs — not a multi-model ranking | [Page](eval-set.md) · [JSON](../../reports/eval-set-extraction-ab-qwen3.5-397b-a17b-no-think.json) |
 | **FUNSD OCR** | OCR text and line localization against word-derived line labels | Line F1 0.835 @ IoU >= 0.50; F1 0.721 @ 0.75; CER 30.2% | 50 official test pages; single OCR baseline — not end-to-end extraction | [Page](funsd.md) · [JSON](../../reports/funsd-ocr-baseline.json) |
 | **CORD v2 receipts** | OCR text and line localization on receipt `valid_line` annotations | Test line F1 0.424, CER 102.7%; validation F1 0.468, CER 89.7% | 100 test + 100 validation receipts; single baseline per split; validation grouping sweep not adopted | [Page](cord-v2.md) · [Test JSON](../../reports/cord-v2-test-baseline.json) |
 | **cTDaR Track B1 tables** | Scanned table-region, cell, and adjacency-relation detection | 0/35 tables; 0/8,975 cells; relation recall 0 | 30-page public training/development sample; single zero baseline — missing capability, not a weak model | [Page](ctdar.md) · [JSON](../../reports/ctdar-trackb1-baseline.json) |
@@ -40,11 +40,12 @@ cross-vendor leaderboard yet.
 
 ## Status and what's next
 
-Curated in [`benchmarks/dashboard/status.json`](../../benchmarks/dashboard/status.json); as of 2026-12-23.
+Curated in [`benchmarks/dashboard/status.json`](../../benchmarks/dashboard/status.json); as of 2026-12-24.
 
 | Area | Status | What it means | Links |
 | --- | --- | --- | --- |
 | Evaluation harness and committed baselines | Done | The eval-set extraction A/B harness and FUNSD, CORD v2, and cTDaR baseline runners have saved reports in reports/. This dashboard renders those reports directly. | [Eval set](eval-set.md) · [FUNSD](funsd.md) · [CORD v2](cord-v2.md) · [cTDaR](ctdar.md) |
+| Field-level scoring harness (#100) | Done | An offline scorer in benchmarks/extraction/score.py compares predicted extraction JSON with ground truth per field and in aggregate, with normalized text, numeric/date matching, order-insensitive list fields, missing/extra/null outcomes, and grounding flag shares. The eval-set harness uses it as the shared scorer. | [Scorer](../../benchmarks/extraction/README.md) · [#100](https://github.com/pranjalparmar/fastdocparse/issues/100) |
 | Vision-LLM baseline (#19, #101) | In progress | The synthetic eval set and paired extraction harness exist, but a vision-LLM run on the same documents is still open. No external model is ranked here yet. | [#19](https://github.com/pranjalparmar/fastdocparse/issues/19) · [#101](https://github.com/pranjalparmar/fastdocparse/issues/101) · [Eval-set page](eval-set.md) |
 | Latency and cost per document (#102) | Next | Not measured as a benchmark result. Summed elapsed time in the latest eval report includes gateway stalls and must not be read as a speed comparison. | [#102](https://github.com/pranjalparmar/fastdocparse/issues/102) |
 | Field-level bbox-localization experiment (#103) | Next | An open experiment: measure how often bbox search alone locates an ungrounded field before any VLM call is needed. | [#103](https://github.com/pranjalparmar/fastdocparse/issues/103) |

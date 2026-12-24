@@ -12,6 +12,20 @@ Dates are the PyPI upload dates, which are what a user upgrading actually sees.
 ### Added
 
 - `fastdocparse extract --max-pages` to cap how much of a document is read ([#46]).
+- An offline field-level scoring harness in `benchmarks/extraction/score.py`
+  (`score_extraction`, `format_summary_table`, and a CLI) that compares
+  predicted extraction JSON with ground truth: normalized case-insensitive text,
+  numeric/currency and parsed-date matching, order-insensitive list matching by
+  default, missing/extra/null handling, and fastdocparse grounding and
+  `failed_check` shares over non-null fields. The eval-set extraction harness
+  now delegates scoring to it ([#100]).
+
+### Changed
+
+- The committed eval-set extraction A/B report was re-scored with the shared
+  scorer; its case-insensitive text comparison accepts one handwritten-form
+  email capitalization difference, lifting the three variants from 97/97/99 to
+  98/98/100 fields correct.
 
 ### Fixed
 
