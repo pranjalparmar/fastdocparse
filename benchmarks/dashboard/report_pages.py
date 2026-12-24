@@ -21,6 +21,55 @@ STATUS_LABELS = {
     "blocked": "Blocked",
 }
 
+README_PREVIEW_START = (
+    "<!-- BEGIN GENERATED BENCHMARK PREVIEW "
+    "(benchmarks/dashboard/build.py) -->"
+)
+README_PREVIEW_END = "<!-- END GENERATED BENCHMARK PREVIEW -->"
+README_PREVIEW_LINK_PATH = "docs/benchmarks/README.md"
+README_PREVIEW_IMAGE_PATH = "docs/benchmarks/assets/readme-preview.svg"
+README_PREVIEW_LINK = (
+    "https://github.com/pranjalparmar/fastdocparse/blob/main/"
+    "docs/benchmarks/README.md"
+)
+README_PREVIEW_IMAGE = (
+    "https://raw.githubusercontent.com/pranjalparmar/fastdocparse/main/"
+    "docs/benchmarks/assets/readme-preview.svg"
+)
+
+
+def render_readme_preview() -> str:
+    return "\n".join(
+        [
+            README_PREVIEW_START,
+            "## Benchmarks at a glance",
+            "",
+            "[![Benchmark dashboard preview: eval-set extraction, FUNSD OCR, "
+            f"CORD v2 receipts, and cTDaR table detection]({README_PREVIEW_IMAGE})]"
+            f"({README_PREVIEW_LINK})",
+            "",
+            "Verified in-repo baseline numbers, with scope caveats and "
+            "per-document drilldowns. "
+            f"**[Open the full benchmark dashboard →]({README_PREVIEW_LINK})**",
+            README_PREVIEW_END,
+        ]
+    )
+
+
+def apply_readme_preview(readme_text: str) -> str:
+    if (
+        readme_text.count(README_PREVIEW_START) != 1
+        or readme_text.count(README_PREVIEW_END) != 1
+    ):
+        raise ValueError(
+            "README.md must contain exactly one generated benchmark preview block"
+        )
+    start = readme_text.index(README_PREVIEW_START)
+    end = readme_text.index(README_PREVIEW_END) + len(README_PREVIEW_END)
+    if end < start:
+        raise ValueError("README.md benchmark preview markers are out of order")
+    return readme_text[:start] + render_readme_preview() + readme_text[end:]
+
 
 def render_overview_page(data: dict[str, Any], status: dict[str, Any]) -> str:
     eval_report = data["eval"]

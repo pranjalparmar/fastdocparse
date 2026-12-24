@@ -7,8 +7,8 @@
   <rect x="36.0" y="37.0" width="4.0" height="24.0" rx="2" fill="#2563eb"/>
   <text x="48.0" y="54.0" font-size="12" font-weight="600" fill="#475569" text-anchor="start">Eval-set extraction A/B</text>
   <text x="36.0" y="98.0" font-size="26" font-weight="700" fill="#0f172a" text-anchor="start">97–99 / 112</text>
-  <text x="36.0" y="120.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">fields correct across 3 configs</text>
-  <text x="36.0" y="143.0" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">12 synthetic docs · 1 model</text>
+  <text x="36.0" y="120.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">fields correct (86.6%–88.4%)</text>
+  <text x="36.0" y="143.0" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">12 synthetic docs · 3 configs · 1 model</text>
   <rect x="296.0" y="20.0" width="260.0" height="140.0" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
   <rect x="312.0" y="37.0" width="4.0" height="24.0" rx="2" fill="#059669"/>
   <text x="324.0" y="54.0" font-size="12" font-weight="600" fill="#475569" text-anchor="start">FUNSD OCR</text>

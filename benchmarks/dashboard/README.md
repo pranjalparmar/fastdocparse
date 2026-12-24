@@ -2,7 +2,10 @@
 
 The public dashboard lives in [`docs/benchmarks/`](../../docs/benchmarks/README.md).
 It is plain Markdown and static SVG, generated from the committed JSON reports
-under `reports/` so the numbers cannot drift from the raw artifacts.
+under `reports/` so the numbers cannot drift from the raw artifacts. A compact
+preview block in the root [`README.md`](../../README.md) links from a small
+dashboard graphic to the full dashboard. Only the block between the preview
+markers in `README.md` is generated; the rest of the root README is hand-written.
 
 ## Regenerate and check
 
@@ -15,9 +18,9 @@ python benchmarks/dashboard/build.py --validate-submission benchmarks/dashboard/
 python benchmarks/dashboard/build.py --hash-artifact reports/eval-set-extraction-ab-qwen3.5-397b-a17b-no-think.json
 ```
 
-`--check` compares every generated Markdown and SVG file with what is committed
-and exits non-zero if any file is stale. Run it after changing a report, status
-item, schema, or generator.
+`--check` compares every generated Markdown, SVG, and root-README preview file
+with what is committed and exits non-zero if any file is stale. Run it after
+changing a report, status item, schema, or generator.
 
 ## Sources
 
@@ -59,5 +62,9 @@ The generator owns:
 - `docs/benchmarks/ctdar.md`
 - `docs/benchmarks/submissions.md`
 - `docs/benchmarks/assets/*.svg`
+- the generated benchmark preview block in the root `README.md` (between
+  `<!-- BEGIN GENERATED BENCHMARK PREVIEW ... -->` and
+  `<!-- END GENERATED BENCHMARK PREVIEW -->`)
 
-Do not edit those files by hand; edit the generator or source data and rerun it.
+Do not edit those generated sections or files by hand; edit the generator or
+source data and rerun it.
