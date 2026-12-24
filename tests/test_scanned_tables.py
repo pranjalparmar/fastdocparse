@@ -7,8 +7,8 @@ from PIL import Image, ImageDraw
 
 from fastdocparse.parsing import parse_pdf_document
 from fastdocparse.parsing.scanned_tables import (
-    ScannedTableCell,
     ScannedTable,
+    ScannedTableCell,
     build_scanned_table_elements,
     detect_scanned_tables,
 )

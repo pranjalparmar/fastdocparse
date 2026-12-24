@@ -152,7 +152,7 @@ def _remove_frame_lines(line_mask, axis: int):
     at least 88% of the page are discarded.
     """
     height, width = line_mask.shape[:2]
-    count, labels, stats, _ = cv2.connectedComponentsWithStats(line_mask, 8)
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(line_mask, connectivity=8)
     cleaned = np.zeros_like(line_mask)
     for component in range(1, count):
         x, y, comp_width, comp_height, _ = stats[component]
@@ -190,7 +190,7 @@ def _coarse_table_regions(gray) -> list[list[int]]:
 
     grid = cv2.bitwise_or(horizontal, vertical)
     grid = cv2.dilate(grid, cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3)), iterations=1)
-    count, _, stats, _ = cv2.connectedComponentsWithStats(grid, 8)
+    count, _, stats, _ = cv2.connectedComponentsWithStats(grid, connectivity=8)
     regions: list[list[int]] = []
     for component in range(1, count):
         x, y, comp_width, comp_height, area = stats[component]
@@ -339,14 +339,14 @@ def _refine_table(gray, coarse_box: list[int]):
     radius = 3
 
     for row in range(row_count):
-        top = int(round(y_lines[row] - crop_y0))
-        bottom = int(round(y_lines[row + 1] - crop_y0))
+        top = round(y_lines[row] - crop_y0)
+        bottom = round(y_lines[row + 1] - crop_y0)
         start = min(top + 3, bottom)
         end = max(top + 3, bottom - 3)
         if end <= start:
             start, end = top, bottom
         for column in range(column_count - 1):
-            boundary_x = int(round(x_lines[column + 1] - crop_x0))
+            boundary_x = round(x_lines[column + 1] - crop_x0)
             strip = vertical[
                 max(0, start) : max(0, end),
                 max(0, boundary_x - radius) : min(crop_width, boundary_x + radius + 1),
@@ -355,12 +355,12 @@ def _refine_table(gray, coarse_box: list[int]):
             vertical_boundary_exists[row, column] = presence >= _BOUNDARY_PRESENCE_THRESHOLD
 
     for row in range(row_count - 1):
-        boundary_y = int(round(y_lines[row + 1] - crop_y0))
+        boundary_y = round(y_lines[row + 1] - crop_y0)
         start_y = max(0, boundary_y - radius)
         end_y = min(crop_height, boundary_y + radius + 1)
         for column in range(column_count):
-            left = int(round(x_lines[column] - crop_x0))
-            right = int(round(x_lines[column + 1] - crop_x0))
+            left = round(x_lines[column] - crop_x0)
+            right = round(x_lines[column + 1] - crop_x0)
             start_x = min(left + 3, right)
             end_x = max(left + 3, right - 3)
             if end_x <= start_x:
@@ -500,7 +500,7 @@ def build_scanned_table_elements(
     """
     normalized_detections: list[_OCRDetection] = []
     if image_width > 0 and image_height > 0:
-        for index, (text, raw_bbox, confidence) in enumerate(detections):
+        for index, (text, raw_bbox, detection_confidence) in enumerate(detections):
             normalized_bbox = _normalize_box(raw_bbox, image_width, image_height)
             clean_text = str(text or "").strip()
             if normalized_bbox is None or not clean_text:
@@ -510,7 +510,7 @@ def build_scanned_table_elements(
                     index=index,
                     text=clean_text,
                     bbox=normalized_bbox,
-                    confidence=max(0.0, min(1.0, float(confidence))),
+                    confidence=max(0.0, min(1.0, float(detection_confidence))),
                 )
             )
 
@@ -546,7 +546,7 @@ def build_scanned_table_elements(
         cell_elements: list[ParsedElement] = []
         for cell_index, cell in enumerate(table.cells):
             assigned = table_detections[cell_index]
-            confidence = (
+            confidence: float | None = (
                 sum(detection.confidence for detection in assigned) / len(assigned)
                 if assigned
                 else None
