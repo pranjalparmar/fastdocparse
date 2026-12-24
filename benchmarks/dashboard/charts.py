@@ -267,7 +267,7 @@ def _headline_cards(data: dict[str, Any]) -> list[tuple[str, str, str, str, str]
             "cTDaR tables",
             f"{ctdar_tables['matched']} / {ctdar_tables['reference_tables']}",
             "table regions detected",
-            f"{ctdar['documents']} scanned pages · capability gap",
+            f"{ctdar['documents']} scanned pages · ruled-grid baseline",
             RED,
         ),
     ]
@@ -858,7 +858,7 @@ def render_ctdar_counts_svg(report: dict[str, Any]) -> str:
     margin, gap, panel_w, panel_y, panel_h = 20, 16, 296, 58, 128
     body = _header(
         "cTDaR Track B1: reference annotations vs parser output",
-        "Seeded 30-page training sample · zero table regions or cells emitted",
+        "Seeded 30-page training sample · offline ruled-grid detector",
     )
     for index, (label, reference, predicted, color) in enumerate(panels):
         x = margin + index * (panel_w + gap)

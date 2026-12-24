@@ -11,7 +11,7 @@ repository.
 | --- | --- | --- |
 | FUNSD scanned-form OCR/line localization | Official test split, 50 pages | Line F1 0.835 at IoU >= 0.50; F1 0.721 at IoU >= 0.75; matched-line CER 30.2% |
 | CORD v2 receipt OCR/line localization | Official test split in the Hugging Face export, 100 receipts | Line F1 0.424 at IoU >= 0.50; F1 0.381 at IoU >= 0.75; CER 102.7%; annotation-line localization recall 0.363 |
-| cTDaR table-region/cell baseline | Seeded 30-document sample from public Track B1 training annotations | 0/35 table regions and 0/8,975 cells emitted; cTDaR polygon table-detection recall 0 and Track B1 adjacency-relation recall 0 |
+| cTDaR table-region/cell baseline | Seeded 30-document sample from public Track B1 training annotations | 23/35 table regions and 1,812/8,975 cells matched at envelope IoU >= 0.50; 22/35 tables at official polygon IoU >= 0.6; Track B1 adjacency-relation recall 0.079 at cell IoU 0.8 |
 
 Per-document outputs:
 
@@ -32,19 +32,25 @@ because edit errors include inserted text from unmatched OCR lines as well as
 errors on matched lines. This reveals substantial mismatch on this receipt test
 set, but is not an official CORD leaderboard score.
 
-For cTDaR, the parser currently emits no table/cell elements from the scanned
-images, so the zero result reflects a missing capability, not a weak learned
-model. The report includes envelope diagnostics and polygon-IoU table detection
-plus Track B1's directed adjacency-relation scoring, following the public
-evaluator's matching rules. With no predicted tables/relations, table detection
-and relation recall are zero; relation precision is undefined. This remains a
-30-document training/development sample, not a held-out test split. cTDaR has
-distinct modern and historical annotation conventions; the run used Track B1's
-historical table-structure subset. The dataset repository does not clearly
-state a license in its README, so verify usage rights with the organizers
-before redistribution or other non-research use. The adjacency-relation
-reimplementation was cross-checked against the public Python evaluator on all
-35 annotated tables in this sample; the relation sets matched exactly.
+For cTDaR, the parser now includes an offline OpenCV ruled-line backend on the
+image-only OCR path. It detects grid lines, reconstructs merged spans from
+missing rules, maps RapidOCR word boxes into cells, and returns table/cell
+elements while suppressing duplicate free OCR text. On this seeded sample it
+matches 23/35 tables and 1,812/8,975 cells at envelope IoU >= 0.50; 22/35 tables
+match at official polygon IoU >= 0.6, and Track B1 adjacency-relation recall is
+0.079 at cell IoU 0.8 (precision 0.138). The report includes envelope diagnostics
+and polygon-IoU table detection plus Track B1's directed adjacency-relation
+scoring, following the public evaluator's matching rules. Unruled, borderless,
+handwritten, and rule-free historical tables remain outside the detector's
+capability, and logical split rows without rules are under-segmented. This
+remains a 30-document training/development sample, not a held-out test split.
+cTDaR has distinct modern and historical annotation conventions; the run used
+Track B1's historical table-structure subset. The dataset repository does not
+clearly state a license in its README, so verify usage rights with the
+organizers before redistribution or other non-research use. The
+adjacency-relation reimplementation was cross-checked against the public
+Python evaluator on all 35 annotated tables in this sample; the relation sets
+matched exactly.
 
 ## Receipt error triage (CORD v2)
 
@@ -113,9 +119,11 @@ seed 2019; its exact IDs are recorded in the external sample's manifest.
 The two additions confirm the tasks should stay separate. Receipt OCR needs
 receipt-specific recognition and carefully evaluated line grouping; this
 validation sweep does not support the tested simple post-hoc grouping rule.
-Table reconstruction needs a scanned-table detector and structure recognizer.
-Benchmark numbers are baselines only and do not establish broad generality
-beyond these scanned-form, receipt, and table datasets. Keep the lightweight
-native-PDF path intact, implement an optional scanned-table backend behind a
-clear interface, and compare changes against fixed test splits before training
+An offline ruled-line scanned-table backend now provides a nonzero bounded
+baseline, while unruled and rule-free historical tables still need table
+structure recognition. Benchmark numbers are baselines only and do not establish
+broad generality beyond these scanned-form, receipt, and table datasets. Keep
+the lightweight native-PDF path intact, keep the scanned-table backend offline
+behind a clear interface, and compare changes against fixed test splits before
+training
 or enabling a model by default.

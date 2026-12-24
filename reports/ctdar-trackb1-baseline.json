@@ -3,7 +3,7 @@
   "dataset": "ICDAR 2019 cTDaR public training annotation repository",
   "subset": "training/TRACKB1",
   "documents": 30,
-  "parser": "parse_pdf_document on one-page image-only PDFs; no table recognition model",
+  "parser": "parse_pdf_document on one-page image-only PDFs; offline OpenCV ruled-line scanned-table detector with RapidOCR text mapping",
   "runtime": {
     "python": "3.12.7",
     "pymupdf": "1.28.2",
@@ -17,101 +17,101 @@
     "grid": "cell start/end row and column spans are parsed; exact span agreement is additionally reported on geometrically matched cells",
     "limitations": [
       "These are public training/development annotations, not a held-out official test set",
-      "The current parser emits no scanned-table regions or cells, so Track B relation precision is undefined (no predicted relations) and recall is zero",
+      "The offline detector recovers ruled grids and missing-rule spans; unruled, borderless, handwritten, or historical tables without drawn rules remain out of scope and logical split rows without rules are under-segmented",
       "Diagnostic envelope metrics are not the official cTDaR polygon metric"
     ]
   },
   "aggregate": {
     "table_detection_iou_0.50": {
-      "recall": 0.0,
-      "precision": 0.0,
-      "f1": 0.0,
+      "recall": 0.6571428571428571,
+      "precision": 0.6216216216216216,
+      "f1": 0.6388888888888888,
       "reference_tables": 35,
-      "predicted_tables": 0,
-      "matched": 0
+      "predicted_tables": 37,
+      "matched": 23
     },
     "cell_envelope_iou_0.50": {
-      "recall": 0.0,
-      "precision": 0.0,
-      "f1": 0.0,
+      "recall": 0.2018941504178273,
+      "precision": 0.5608170844939647,
+      "f1": 0.29690316237915776,
       "reference_cells": 8975,
-      "predicted_cells": 0,
-      "matched": 0
+      "predicted_cells": 3231,
+      "matched": 1812
     },
     "grid_span_exact_match": {
-      "matched_cells": 0,
-      "exact_span_matches": 0
+      "matched_cells": 1812,
+      "exact_span_matches": 415
     },
     "official_detection_by_polygon_iou": {
       "0.6": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "matched": 0,
+        "precision": 0.5945945945945946,
+        "recall": 0.6285714285714286,
+        "f1": 0.611111111111111,
+        "matched": 22,
         "reference": 35,
-        "prediction": 0
+        "prediction": 37
       },
       "0.7": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "matched": 0,
+        "precision": 0.5945945945945946,
+        "recall": 0.6285714285714286,
+        "f1": 0.611111111111111,
+        "matched": 22,
         "reference": 35,
-        "prediction": 0
+        "prediction": 37
       },
       "0.8": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "matched": 0,
+        "precision": 0.5945945945945946,
+        "recall": 0.6285714285714286,
+        "f1": 0.611111111111111,
+        "matched": 22,
         "reference": 35,
-        "prediction": 0
+        "prediction": 37
       },
       "0.9": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "matched": 0,
+        "precision": 0.4594594594594595,
+        "recall": 0.4857142857142857,
+        "f1": 0.47222222222222227,
+        "matched": 17,
         "reference": 35,
-        "prediction": 0
+        "prediction": 37
       }
     },
     "official_structure_adjacency_relations_by_cell_iou": {
       "0.6": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "matched_tables": 0,
+        "precision": 0.22185970636215335,
+        "recall": 0.12633534602879704,
+        "f1": 0.16099437703462563,
+        "matched_tables": 22,
         "reference_relations": 17224,
-        "prediction_relations": 0,
-        "correct_relations": 0
+        "prediction_relations": 9808,
+        "correct_relations": 2176
       },
       "0.7": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "matched_tables": 0,
+        "precision": 0.1886215334420881,
+        "recall": 0.10740826753367394,
+        "f1": 0.13687481503403373,
+        "matched_tables": 22,
         "reference_relations": 17224,
-        "prediction_relations": 0,
-        "correct_relations": 0
+        "prediction_relations": 9808,
+        "correct_relations": 1850
       },
       "0.8": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "matched_tables": 0,
+        "precision": 0.1380505709624796,
+        "recall": 0.0786112401300511,
+        "f1": 0.10017756732761174,
+        "matched_tables": 22,
         "reference_relations": 17224,
-        "prediction_relations": 0,
-        "correct_relations": 0
+        "prediction_relations": 9808,
+        "correct_relations": 1354
       },
       "0.9": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "matched_tables": 0,
+        "precision": 0.0632137030995106,
+        "recall": 0.03599628425452856,
+        "f1": 0.045871559633027525,
+        "matched_tables": 22,
         "reference_relations": 17224,
-        "prediction_relations": 0,
-        "correct_relations": 0
+        "prediction_relations": 9808,
+        "correct_relations": 620
       }
     }
   },
@@ -119,77 +119,77 @@
     {
       "document": "cTDaR_t00039",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
         "precision": 0.0,
         "recall": 0.0,
         "f1": 0.0,
         "true_positive": 0,
-        "false_positive": 0,
+        "false_positive": 1,
         "false_negative": 1
       },
       "reference_cells": 18,
-      "predicted_cells": 0,
+      "predicted_cells": 29,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 18
+        "precision": 0.4827586206896552,
+        "recall": 0.7777777777777778,
+        "f1": 0.5957446808510638,
+        "true_positive": 14,
+        "false_positive": 15,
+        "false_negative": 4
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
+        "matched_cells": 14,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
           "matched_tables": 0,
           "reference_relations": 29,
-          "prediction_relations": 0,
+          "prediction_relations": 54,
           "correct_relations": 0
         },
         "0.7": {
           "matched_tables": 0,
           "reference_relations": 29,
-          "prediction_relations": 0,
+          "prediction_relations": 54,
           "correct_relations": 0
         },
         "0.8": {
           "matched_tables": 0,
           "reference_relations": 29,
-          "prediction_relations": 0,
+          "prediction_relations": 54,
           "correct_relations": 0
         },
         "0.9": {
           "matched_tables": 0,
           "reference_relations": 29,
-          "prediction_relations": 0,
+          "prediction_relations": 54,
           "correct_relations": 0
         }
       }
@@ -221,7 +221,7 @@
       "exact_grid_coordinates": {
         "matched_cells": 0,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
@@ -275,155 +275,155 @@
     {
       "document": "cTDaR_t00100",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 131,
-      "predicted_cells": 0,
+      "predicted_cells": 146,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 131
+        "precision": 0.7876712328767124,
+        "recall": 0.8778625954198473,
+        "f1": 0.8303249097472925,
+        "true_positive": 115,
+        "false_positive": 31,
+        "false_negative": 16
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
-        "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "matched_cells": 115,
+        "exact_span_matches": 26,
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 250,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 281,
+          "correct_relations": 155
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 250,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 281,
+          "correct_relations": 155
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 250,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 281,
+          "correct_relations": 152
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 250,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 281,
+          "correct_relations": 102
         }
       }
     },
     {
       "document": "cTDaR_t00172",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 827,
-      "predicted_cells": 0,
+      "predicted_cells": 57,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 827
+        "precision": 0.49122807017543857,
+        "recall": 0.03385731559854897,
+        "f1": 0.06334841628959277,
+        "true_positive": 28,
+        "false_positive": 29,
+        "false_negative": 799
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
+        "matched_cells": 28,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
           "matched_tables": 0,
           "reference_relations": 1635,
-          "prediction_relations": 0,
+          "prediction_relations": 182,
           "correct_relations": 0
         },
         "0.7": {
           "matched_tables": 0,
           "reference_relations": 1635,
-          "prediction_relations": 0,
+          "prediction_relations": 182,
           "correct_relations": 0
         },
         "0.8": {
           "matched_tables": 0,
           "reference_relations": 1635,
-          "prediction_relations": 0,
+          "prediction_relations": 182,
           "correct_relations": 0
         },
         "0.9": {
           "matched_tables": 0,
           "reference_relations": 1635,
-          "prediction_relations": 0,
+          "prediction_relations": 182,
           "correct_relations": 0
         }
       }
@@ -431,77 +431,77 @@
     {
       "document": "cTDaR_t00177",
       "reference_tables": 2,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
         "precision": 0.0,
         "recall": 0.0,
         "f1": 0.0,
         "true_positive": 0,
-        "false_positive": 0,
+        "false_positive": 1,
         "false_negative": 2
       },
       "reference_cells": 84,
-      "predicted_cells": 0,
+      "predicted_cells": 2,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
         "precision": 0.0,
         "recall": 0.0,
         "f1": 0.0,
         "true_positive": 0,
-        "false_positive": 0,
+        "false_positive": 2,
         "false_negative": 84
       },
       "exact_grid_coordinates": {
         "matched_cells": 0,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
           "matched": 0,
           "reference": 2,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
           "matched": 0,
           "reference": 2,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
           "matched": 0,
           "reference": 2,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
           "matched": 0,
           "reference": 2,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
           "matched_tables": 0,
           "reference_relations": 142,
-          "prediction_relations": 0,
+          "prediction_relations": 3,
           "correct_relations": 0
         },
         "0.7": {
           "matched_tables": 0,
           "reference_relations": 142,
-          "prediction_relations": 0,
+          "prediction_relations": 3,
           "correct_relations": 0
         },
         "0.8": {
           "matched_tables": 0,
           "reference_relations": 142,
-          "prediction_relations": 0,
+          "prediction_relations": 3,
           "correct_relations": 0
         },
         "0.9": {
           "matched_tables": 0,
           "reference_relations": 142,
-          "prediction_relations": 0,
+          "prediction_relations": 3,
           "correct_relations": 0
         }
       }
@@ -509,77 +509,77 @@
     {
       "document": "cTDaR_t00247",
       "reference_tables": 2,
-      "predicted_tables": 0,
+      "predicted_tables": 5,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
         "precision": 0.0,
         "recall": 0.0,
         "f1": 0.0,
         "true_positive": 0,
-        "false_positive": 0,
+        "false_positive": 5,
         "false_negative": 2
       },
       "reference_cells": 236,
-      "predicted_cells": 0,
+      "predicted_cells": 58,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 236
+        "precision": 0.5344827586206896,
+        "recall": 0.13135593220338984,
+        "f1": 0.21088435374149664,
+        "true_positive": 31,
+        "false_positive": 27,
+        "false_negative": 205
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
-        "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "matched_cells": 31,
+        "exact_span_matches": 8,
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
           "matched": 0,
           "reference": 2,
-          "prediction": 0
+          "prediction": 5
         },
         "0.7": {
           "matched": 0,
           "reference": 2,
-          "prediction": 0
+          "prediction": 5
         },
         "0.8": {
           "matched": 0,
           "reference": 2,
-          "prediction": 0
+          "prediction": 5
         },
         "0.9": {
           "matched": 0,
           "reference": 2,
-          "prediction": 0
+          "prediction": 5
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
           "matched_tables": 0,
           "reference_relations": 432,
-          "prediction_relations": 0,
+          "prediction_relations": 135,
           "correct_relations": 0
         },
         "0.7": {
           "matched_tables": 0,
           "reference_relations": 432,
-          "prediction_relations": 0,
+          "prediction_relations": 135,
           "correct_relations": 0
         },
         "0.8": {
           "matched_tables": 0,
           "reference_relations": 432,
-          "prediction_relations": 0,
+          "prediction_relations": 135,
           "correct_relations": 0
         },
         "0.9": {
           "matched_tables": 0,
           "reference_relations": 432,
-          "prediction_relations": 0,
+          "prediction_relations": 135,
           "correct_relations": 0
         }
       }
@@ -587,77 +587,77 @@
     {
       "document": "cTDaR_t00255",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 2,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 1
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "true_positive": 1,
+        "false_positive": 1,
+        "false_negative": 0
       },
       "reference_cells": 1336,
-      "predicted_cells": 0,
+      "predicted_cells": 62,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
         "precision": 0.0,
         "recall": 0.0,
         "f1": 0.0,
         "true_positive": 0,
-        "false_positive": 0,
+        "false_positive": 62,
         "false_negative": 1336
       },
       "exact_grid_coordinates": {
         "matched_cells": 0,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 2
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 2
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 2
         },
         "0.9": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 2
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 2664,
-          "prediction_relations": 0,
+          "prediction_relations": 165,
           "correct_relations": 0
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 2664,
-          "prediction_relations": 0,
+          "prediction_relations": 165,
           "correct_relations": 0
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 2664,
-          "prediction_relations": 0,
+          "prediction_relations": 165,
           "correct_relations": 0
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 2664,
-          "prediction_relations": 0,
+          "prediction_relations": 165,
           "correct_relations": 0
         }
       }
@@ -665,77 +665,77 @@
     {
       "document": "cTDaR_t00259",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 1336,
-      "predicted_cells": 0,
+      "predicted_cells": 212,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 1336
+        "precision": 0.08018867924528301,
+        "recall": 0.012724550898203593,
+        "f1": 0.021963824289405683,
+        "true_positive": 17,
+        "false_positive": 195,
+        "false_negative": 1319
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
+        "matched_cells": 17,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 2664,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 475,
+          "correct_relations": 27
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 2664,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 475,
+          "correct_relations": 27
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 2664,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 475,
+          "correct_relations": 23
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 2664,
-          "prediction_relations": 0,
+          "prediction_relations": 475,
           "correct_relations": 0
         }
       }
@@ -743,77 +743,77 @@
     {
       "document": "cTDaR_t00343",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 2,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
         "precision": 0.0,
         "recall": 0.0,
         "f1": 0.0,
         "true_positive": 0,
-        "false_positive": 0,
+        "false_positive": 2,
         "false_negative": 1
       },
       "reference_cells": 441,
-      "predicted_cells": 0,
+      "predicted_cells": 260,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 441
+        "precision": 0.6653846153846154,
+        "recall": 0.3922902494331066,
+        "f1": 0.49358059914407987,
+        "true_positive": 173,
+        "false_positive": 87,
+        "false_negative": 268
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
-        "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "matched_cells": 173,
+        "exact_span_matches": 8,
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 2
         },
         "0.7": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 2
         },
         "0.8": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 2
         },
         "0.9": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 2
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
           "matched_tables": 0,
           "reference_relations": 867,
-          "prediction_relations": 0,
+          "prediction_relations": 765,
           "correct_relations": 0
         },
         "0.7": {
           "matched_tables": 0,
           "reference_relations": 867,
-          "prediction_relations": 0,
+          "prediction_relations": 765,
           "correct_relations": 0
         },
         "0.8": {
           "matched_tables": 0,
           "reference_relations": 867,
-          "prediction_relations": 0,
+          "prediction_relations": 765,
           "correct_relations": 0
         },
         "0.9": {
           "matched_tables": 0,
           "reference_relations": 867,
-          "prediction_relations": 0,
+          "prediction_relations": 765,
           "correct_relations": 0
         }
       }
@@ -821,233 +821,233 @@
     {
       "document": "cTDaR_t00394",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 109,
-      "predicted_cells": 0,
+      "predicted_cells": 126,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 109
+        "precision": 0.6190476190476191,
+        "recall": 0.7155963302752294,
+        "f1": 0.6638297872340425,
+        "true_positive": 78,
+        "false_positive": 48,
+        "false_negative": 31
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
+        "matched_cells": 78,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 207,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 272,
+          "correct_relations": 73
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 207,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 272,
+          "correct_relations": 61
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 207,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 272,
+          "correct_relations": 50
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 207,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 272,
+          "correct_relations": 39
         }
       }
     },
     {
       "document": "cTDaR_t00397",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 90,
-      "predicted_cells": 0,
+      "predicted_cells": 35,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 90
+        "precision": 0.37142857142857144,
+        "recall": 0.14444444444444443,
+        "f1": 0.20800000000000002,
+        "true_positive": 13,
+        "false_positive": 22,
+        "false_negative": 77
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
+        "matched_cells": 13,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 161,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 116,
+          "correct_relations": 5
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 161,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 116,
+          "correct_relations": 5
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 161,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 116,
+          "correct_relations": 5
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 161,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 116,
+          "correct_relations": 3
         }
       }
     },
     {
       "document": "cTDaR_t00404",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 25,
-      "predicted_cells": 0,
+      "predicted_cells": 5,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 25
+        "precision": 0.8,
+        "recall": 0.16,
+        "f1": 0.26666666666666666,
+        "true_positive": 4,
+        "false_positive": 1,
+        "false_negative": 21
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
+        "matched_cells": 4,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 40,
-          "prediction_relations": 0,
+          "prediction_relations": 9,
           "correct_relations": 0
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 40,
-          "prediction_relations": 0,
+          "prediction_relations": 9,
           "correct_relations": 0
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 40,
-          "prediction_relations": 0,
+          "prediction_relations": 9,
           "correct_relations": 0
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 40,
-          "prediction_relations": 0,
+          "prediction_relations": 9,
           "correct_relations": 0
         }
       }
@@ -1055,77 +1055,77 @@
     {
       "document": "cTDaR_t00408",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 65,
-      "predicted_cells": 0,
+      "predicted_cells": 2,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 65
+        "precision": 0.5,
+        "recall": 0.015384615384615385,
+        "f1": 0.029850746268656723,
+        "true_positive": 1,
+        "false_positive": 1,
+        "false_negative": 64
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
+        "matched_cells": 1,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 112,
-          "prediction_relations": 0,
+          "prediction_relations": 1,
           "correct_relations": 0
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 112,
-          "prediction_relations": 0,
+          "prediction_relations": 1,
           "correct_relations": 0
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 112,
-          "prediction_relations": 0,
+          "prediction_relations": 1,
           "correct_relations": 0
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 112,
-          "prediction_relations": 0,
+          "prediction_relations": 1,
           "correct_relations": 0
         }
       }
@@ -1133,77 +1133,77 @@
     {
       "document": "cTDaR_t00430",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 33,
-      "predicted_cells": 0,
+      "predicted_cells": 3,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 33
+        "precision": 0.6666666666666666,
+        "recall": 0.06060606060606061,
+        "f1": 0.1111111111111111,
+        "true_positive": 2,
+        "false_positive": 1,
+        "false_negative": 31
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
+        "matched_cells": 2,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 52,
-          "prediction_relations": 0,
+          "prediction_relations": 3,
           "correct_relations": 0
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 52,
-          "prediction_relations": 0,
+          "prediction_relations": 3,
           "correct_relations": 0
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 52,
-          "prediction_relations": 0,
+          "prediction_relations": 3,
           "correct_relations": 0
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 52,
-          "prediction_relations": 0,
+          "prediction_relations": 3,
           "correct_relations": 0
         }
       }
@@ -1211,233 +1211,233 @@
     {
       "document": "cTDaR_t00454",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 786,
-      "predicted_cells": 0,
+      "predicted_cells": 457,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 786
+        "precision": 0.9452954048140044,
+        "recall": 0.549618320610687,
+        "f1": 0.6950925181013677,
+        "true_positive": 432,
+        "false_positive": 25,
+        "false_negative": 354
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
-        "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "matched_cells": 432,
+        "exact_span_matches": 363,
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 1531,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 1537,
+          "correct_relations": 755
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 1531,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 1537,
+          "correct_relations": 753
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 1531,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 1537,
+          "correct_relations": 609
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 1531,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 1537,
+          "correct_relations": 223
         }
       }
     },
     {
       "document": "cTDaR_t00456",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 787,
-      "predicted_cells": 0,
+      "predicted_cells": 267,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 787
+        "precision": 0.850187265917603,
+        "recall": 0.2884371029224905,
+        "f1": 0.4307400379506642,
+        "true_positive": 227,
+        "false_positive": 40,
+        "false_negative": 560
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
+        "matched_cells": 227,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 1533,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 1126,
+          "correct_relations": 384
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 1533,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 1126,
+          "correct_relations": 383
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 1533,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 1126,
+          "correct_relations": 348
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 1533,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 1126,
+          "correct_relations": 114
         }
       }
     },
     {
       "document": "cTDaR_t00505",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
         "precision": 0.0,
         "recall": 0.0,
         "f1": 0.0,
         "true_positive": 0,
-        "false_positive": 0,
+        "false_positive": 1,
         "false_negative": 1
       },
       "reference_cells": 42,
-      "predicted_cells": 0,
+      "predicted_cells": 4,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
         "precision": 0.0,
         "recall": 0.0,
         "f1": 0.0,
         "true_positive": 0,
-        "false_positive": 0,
+        "false_positive": 4,
         "false_negative": 42
       },
       "exact_grid_coordinates": {
         "matched_cells": 0,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
           "matched_tables": 0,
           "reference_relations": 71,
-          "prediction_relations": 0,
+          "prediction_relations": 4,
           "correct_relations": 0
         },
         "0.7": {
           "matched_tables": 0,
           "reference_relations": 71,
-          "prediction_relations": 0,
+          "prediction_relations": 4,
           "correct_relations": 0
         },
         "0.8": {
           "matched_tables": 0,
           "reference_relations": 71,
-          "prediction_relations": 0,
+          "prediction_relations": 4,
           "correct_relations": 0
         },
         "0.9": {
           "matched_tables": 0,
           "reference_relations": 71,
-          "prediction_relations": 0,
+          "prediction_relations": 4,
           "correct_relations": 0
         }
       }
@@ -1445,779 +1445,779 @@
     {
       "document": "cTDaR_t00509",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 52,
-      "predicted_cells": 0,
+      "predicted_cells": 28,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 52
+        "precision": 0.42857142857142855,
+        "recall": 0.23076923076923078,
+        "f1": 0.3,
+        "true_positive": 12,
+        "false_positive": 16,
+        "false_negative": 40
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
+        "matched_cells": 12,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 94,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 78,
+          "correct_relations": 6
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 94,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 78,
+          "correct_relations": 5
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 94,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 78,
+          "correct_relations": 5
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 94,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 78,
+          "correct_relations": 3
         }
       }
     },
     {
       "document": "cTDaR_t00534",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 60,
-      "predicted_cells": 0,
+      "predicted_cells": 76,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 60
+        "precision": 0.4605263157894737,
+        "recall": 0.5833333333333334,
+        "f1": 0.5147058823529412,
+        "true_positive": 35,
+        "false_positive": 41,
+        "false_negative": 25
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
+        "matched_cells": 35,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 108,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 153,
+          "correct_relations": 45
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 108,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 153,
+          "correct_relations": 40
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 108,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 153,
+          "correct_relations": 39
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 108,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 153,
+          "correct_relations": 37
         }
       }
     },
     {
       "document": "cTDaR_t00568",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 89,
-      "predicted_cells": 0,
+      "predicted_cells": 164,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 89
+        "precision": 0.42073170731707316,
+        "recall": 0.7752808988764045,
+        "f1": 0.5454545454545454,
+        "true_positive": 69,
+        "false_positive": 95,
+        "false_negative": 20
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
+        "matched_cells": 69,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 163,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 360,
+          "correct_relations": 51
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 163,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 360,
+          "correct_relations": 31
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 163,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 360,
+          "correct_relations": 25
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 163,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 360,
+          "correct_relations": 21
         }
       }
     },
     {
       "document": "cTDaR_t00570",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 57,
-      "predicted_cells": 0,
+      "predicted_cells": 60,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 57
+        "precision": 0.8,
+        "recall": 0.8421052631578947,
+        "f1": 0.8205128205128205,
+        "true_positive": 48,
+        "false_positive": 12,
+        "false_negative": 9
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
-        "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "matched_cells": 48,
+        "exact_span_matches": 2,
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 103,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 116,
+          "correct_relations": 65
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 103,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 116,
+          "correct_relations": 61
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 103,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 116,
+          "correct_relations": 60
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 103,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 116,
+          "correct_relations": 54
         }
       }
     },
     {
       "document": "cTDaR_t00604",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 57,
-      "predicted_cells": 0,
+      "predicted_cells": 143,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 57
+        "precision": 0.2867132867132867,
+        "recall": 0.7192982456140351,
+        "f1": 0.41000000000000003,
+        "true_positive": 41,
+        "false_positive": 102,
+        "false_negative": 16
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
+        "matched_cells": 41,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 103,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 335,
+          "correct_relations": 20
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 103,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 335,
+          "correct_relations": 10
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 103,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 335,
+          "correct_relations": 8
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 103,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 335,
+          "correct_relations": 8
         }
       }
     },
     {
       "document": "cTDaR_t00611",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 49,
-      "predicted_cells": 0,
+      "predicted_cells": 152,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 49
+        "precision": 0.08552631578947369,
+        "recall": 0.2653061224489796,
+        "f1": 0.12935323383084577,
+        "true_positive": 13,
+        "false_positive": 139,
+        "false_negative": 36
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
+        "matched_cells": 13,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 88,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 391,
+          "correct_relations": 3
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 88,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 391,
+          "correct_relations": 2
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 88,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 391,
+          "correct_relations": 1
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 88,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 391,
+          "correct_relations": 1
         }
       }
     },
     {
       "document": "cTDaR_t00617",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 65,
-      "predicted_cells": 0,
+      "predicted_cells": 203,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 65
+        "precision": 0.19704433497536947,
+        "recall": 0.6153846153846154,
+        "f1": 0.2985074626865672,
+        "true_positive": 40,
+        "false_positive": 163,
+        "false_negative": 25
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
+        "matched_cells": 40,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 118,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 472,
+          "correct_relations": 18
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 118,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 472,
+          "correct_relations": 13
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 118,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 472,
+          "correct_relations": 11
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 118,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 472,
+          "correct_relations": 7
         }
       }
     },
     {
       "document": "cTDaR_t00665",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 330,
-      "predicted_cells": 0,
+      "predicted_cells": 19,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 330
+        "precision": 0.42105263157894735,
+        "recall": 0.024242424242424242,
+        "f1": 0.04584527220630373,
+        "true_positive": 8,
+        "false_positive": 11,
+        "false_negative": 322
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
-        "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "matched_cells": 8,
+        "exact_span_matches": 8,
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 617,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 28,
+          "correct_relations": 7
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 617,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 28,
+          "correct_relations": 7
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 617,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 28,
+          "correct_relations": 7
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 617,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 28,
+          "correct_relations": 7
         }
       }
     },
     {
       "document": "cTDaR_t00710",
       "reference_tables": 3,
-      "predicted_tables": 0,
+      "predicted_tables": 3,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 3
+        "precision": 0.3333333333333333,
+        "recall": 0.3333333333333333,
+        "f1": 0.3333333333333333,
+        "true_positive": 1,
+        "false_positive": 2,
+        "false_negative": 2
       },
       "reference_cells": 448,
-      "predicted_cells": 0,
+      "predicted_cells": 199,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 448
+        "precision": 0.25125628140703515,
+        "recall": 0.11160714285714286,
+        "f1": 0.15455950540958271,
+        "true_positive": 50,
+        "false_positive": 149,
+        "false_negative": 398
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
+        "matched_cells": 50,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 3,
-          "prediction": 0
+          "prediction": 3
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 3,
-          "prediction": 0
+          "prediction": 3
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 3,
-          "prediction": 0
+          "prediction": 3
         },
         "0.9": {
-          "matched": 0,
+          "matched": 1,
           "reference": 3,
-          "prediction": 0
+          "prediction": 3
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 804,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 436,
+          "correct_relations": 6
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 804,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 436,
+          "correct_relations": 4
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 804,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 436,
+          "correct_relations": 2
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 804,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 436,
+          "correct_relations": 1
         }
       }
     },
     {
       "document": "cTDaR_t00802",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 654,
-      "predicted_cells": 0,
+      "predicted_cells": 356,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 654
+        "precision": 0.9269662921348315,
+        "recall": 0.5045871559633027,
+        "f1": 0.6534653465346535,
+        "true_positive": 330,
+        "false_positive": 26,
+        "false_negative": 324
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
+        "matched_cells": 330,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 1302,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 2048,
+          "correct_relations": 553
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 1302,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 2048,
+          "correct_relations": 293
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 1302,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 2048,
+          "correct_relations": 9
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 1302,
-          "prediction_relations": 0,
+          "prediction_relations": 2048,
           "correct_relations": 0
         }
       }
@@ -2225,77 +2225,77 @@
     {
       "document": "cTDaR_t00821",
       "reference_tables": 2,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
         "precision": 0.0,
         "recall": 0.0,
         "f1": 0.0,
         "true_positive": 0,
-        "false_positive": 0,
+        "false_positive": 1,
         "false_negative": 2
       },
       "reference_cells": 612,
-      "predicted_cells": 0,
+      "predicted_cells": 94,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 612
+        "precision": 0.2765957446808511,
+        "recall": 0.042483660130718956,
+        "f1": 0.07365439093484419,
+        "true_positive": 26,
+        "false_positive": 68,
+        "false_negative": 586
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
+        "matched_cells": 26,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
           "matched": 0,
           "reference": 2,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
           "matched": 0,
           "reference": 2,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
           "matched": 0,
           "reference": 2,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
           "matched": 0,
           "reference": 2,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
           "matched_tables": 0,
           "reference_relations": 1066,
-          "prediction_relations": 0,
+          "prediction_relations": 251,
           "correct_relations": 0
         },
         "0.7": {
           "matched_tables": 0,
           "reference_relations": 1066,
-          "prediction_relations": 0,
+          "prediction_relations": 251,
           "correct_relations": 0
         },
         "0.8": {
           "matched_tables": 0,
           "reference_relations": 1066,
-          "prediction_relations": 0,
+          "prediction_relations": 251,
           "correct_relations": 0
         },
         "0.9": {
           "matched_tables": 0,
           "reference_relations": 1066,
-          "prediction_relations": 0,
+          "prediction_relations": 251,
           "correct_relations": 0
         }
       }
@@ -2303,77 +2303,77 @@
     {
       "document": "cTDaR_t00905",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 96,
-      "predicted_cells": 0,
+      "predicted_cells": 5,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
         "precision": 0.0,
         "recall": 0.0,
         "f1": 0.0,
         "true_positive": 0,
-        "false_positive": 0,
+        "false_positive": 5,
         "false_negative": 96
       },
       "exact_grid_coordinates": {
         "matched_cells": 0,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 170,
-          "prediction_relations": 0,
+          "prediction_relations": 4,
           "correct_relations": 0
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 170,
-          "prediction_relations": 0,
+          "prediction_relations": 4,
           "correct_relations": 0
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 170,
-          "prediction_relations": 0,
+          "prediction_relations": 4,
           "correct_relations": 0
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 170,
-          "prediction_relations": 0,
+          "prediction_relations": 4,
           "correct_relations": 0
         }
       }
@@ -2381,77 +2381,77 @@
     {
       "document": "cTDaR_t00907",
       "reference_tables": 1,
-      "predicted_tables": 0,
+      "predicted_tables": 1,
       "table_detection_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positive": 1,
         "false_positive": 0,
-        "false_negative": 1
+        "false_negative": 0
       },
       "reference_cells": 48,
-      "predicted_cells": 0,
+      "predicted_cells": 7,
       "cell_envelope_iou_0.50": {
         "iou_threshold": 0.5,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "true_positive": 0,
-        "false_positive": 0,
-        "false_negative": 48
+        "precision": 0.7142857142857143,
+        "recall": 0.10416666666666667,
+        "f1": 0.18181818181818182,
+        "true_positive": 5,
+        "false_positive": 2,
+        "false_negative": 43
       },
       "exact_grid_coordinates": {
-        "matched_cells": 0,
+        "matched_cells": 5,
         "exact_span_matches": 0,
-        "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness."
+        "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes."
       },
       "official_detection_counts_by_iou": {
         "0.6": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.7": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.8": {
-          "matched": 0,
+          "matched": 1,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         },
         "0.9": {
           "matched": 0,
           "reference": 1,
-          "prediction": 0
+          "prediction": 1
         }
       },
       "official_structure_relation_counts_by_cell_iou": {
         "0.6": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 82,
-          "prediction_relations": 0,
-          "correct_relations": 0
+          "prediction_relations": 8,
+          "correct_relations": 3
         },
         "0.7": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 82,
-          "prediction_relations": 0,
+          "prediction_relations": 8,
           "correct_relations": 0
         },
         "0.8": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 82,
-          "prediction_relations": 0,
+          "prediction_relations": 8,
           "correct_relations": 0
         },
         "0.9": {
-          "matched_tables": 0,
+          "matched_tables": 1,
           "reference_relations": 82,
-          "prediction_relations": 0,
+          "prediction_relations": 8,
           "correct_relations": 0
         }
       }

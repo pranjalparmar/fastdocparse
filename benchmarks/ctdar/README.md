@@ -1,21 +1,21 @@
 # cTDaR scanned-table baseline
 
-This benchmark evaluates the parser's current scanned-image output against cTDaR
-table regions and cells. The cTDaR repository has Track A table detection
-annotations and Track B1 table-region/cell annotations. The current parser does
-not emit table regions or cells for image-only scanned pages, so a zero score is
-the honest current baseline. The benchmark does not train, download, or invoke
-an alternate model.
+This benchmark evaluates the parser's scanned-image output against cTDaR table
+regions and cells. The cTDaR repository has Track A table detection annotations
+and Track B1 table-region/cell annotations. The parser now includes an offline
+scanned-table backend that detects ruled grids with OpenCV morphology, maps
+RapidOCR word boxes into cells, and emits table/cell elements with row/column
+spans. It does not train, download, or invoke an alternate model.
 
 ## Scope and limitations
 
-Structured PDF table extraction (including native and inferred tables) applies
-only to digital PDFs with a text layer. Image-only scanned pages, such as this
-cTDaR sample, go through OCR and yield positioned text lines, not table regions
-or cells. The project has no scanned-table recognition model in its current
-dependencies, so this zero result is a scoped capability gap rather than a
-parser regression or an evaluator bug. Fixing it requires adding a visual table
-detection/recognition model and wiring it into OCR ingestion.
+The scanned-table backend applies only to image-only/full-page-scan OCR paths;
+digital-PDF table extraction (including native and inferred tables) is unchanged.
+Classical line-grid detection recovers ruled tables and missing-rule merged
+spans. It does not recover unruled, borderless, handwritten, or historical
+tables without drawn rules, and it can under-segment logical rows that have no
+drawn rules. Its tracked metrics on this sample are therefore nonzero but remain
+bounded by those limits.
 
 The reproducible default sample selects 30 documents from the public Track B1
 annotation repository using seed 2019. It is a **sample of training/development
@@ -32,7 +32,8 @@ Reported diagnostics:
 - Cell geometry: one-to-one matching of cell axis-aligned envelopes at IoU >=
   0.50 as a diagnostic.
 - Grid spans: exact start/end row and column span agreement among spatially
-  matched cells, when the parser emits such attributes.
+  matched cells, using parser `row`/`column`/span attributes normalized to
+  cTDaR's `start_*`/`end_*` grid contract.
 - Track B1 adjacency relations: relation precision and recall at each cell IoU
   threshold, reproducing the public evaluator's table match IoU of 0.8 and
   directed horizontal/vertical nearest-neighbor relation definition.
@@ -41,11 +42,11 @@ cTDaR cell and table annotations are polygons. The envelope measures are only
 diagnostics; the additional Track A and Track B1 polygon/relation counters
 follow the public evaluator logic on parser outputs. The adjacency relation
 sets were cross-checked against the evaluator on all 35 tables in this sample.
-Track B1 supplies a
-table region, while this baseline passes the full scan to the unchanged parser;
-no ground-truth region crop is provided. Treat results as a zero baseline of
-parser capability, not a comparison with cTDaR leaderboard systems. Shapely is
-required for polygon IoU (`pip install -r benchmarks/ctdar/requirements.txt`).
+Track B1 supplies a table region, while this baseline passes the full scan to
+the unchanged parser; no ground-truth region crop is provided. These are scoped
+parser diagnostics on a training/development sample, not a comparison with
+cTDaR leaderboard systems. Shapely is required for polygon IoU
+(`pip install -r benchmarks/ctdar/requirements.txt`).
 
 ## Download and run
 
