@@ -18,6 +18,7 @@ _COLUMN_TOLERANCE = 0.025  # about 15 pt on an A4 page
 _MAX_TABLE_ROW_GAP = 0.08  # reject unrelated lower-page blocks / footers
 _HEADER_SEARCH_DISTANCE = 0.12
 _CURRENCY_CODES = {"EUR", "USD", "GBP", "CHF", "CAD", "AUD", "JPY", "CNY"}
+_SCAN_RENDER_MAX_DIM = 2400  # cap OCR raster size on high-resolution scanned pages
 
 
 def _normalized_bbox(
@@ -215,13 +216,18 @@ def _page_elements(
 
 
 def _ocr_page_elements(page: Any, min_confidence: float = 0.3) -> list[ParsedElement]:
-    """OCR an image-only page and map detection boxes back to normalized page space."""
+    """OCR an image-only page, detect ruled tables, and emit normalized geometry."""
     from ..ocr_engine import extract_positioned_text_from_image_ocr
+    from .scanned_tables import build_scanned_table_elements, detect_scanned_tables
 
     try:
-        pixmap = page.get_pixmap(matrix=pymupdf.Matrix(2, 2), alpha=False)
+        page_width, page_height = float(page.rect.width), float(page.rect.height)
+        max_dimension = max(page_width, page_height)
+        scale = min(2.0, _SCAN_RENDER_MAX_DIM / max_dimension) if max_dimension > 0 else 2.0
+        pixmap = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), alpha=False)
+        image_bytes = pixmap.tobytes("png")
         detections = extract_positioned_text_from_image_ocr(
-            pixmap.tobytes("png"), min_confidence=min_confidence
+            image_bytes, min_confidence=min_confidence
         )
     except (RuntimeError, TypeError, ValueError):
         logger.debug("Could not render image-only PDF page for OCR.", exc_info=True)
@@ -229,8 +235,23 @@ def _ocr_page_elements(page: Any, min_confidence: float = 0.3) -> list[ParsedEle
 
     if pixmap.width <= 0 or pixmap.height <= 0:
         return []
+
+    try:
+        tables = detect_scanned_tables(image_bytes)
+        table_elements, consumed_detections = build_scanned_table_elements(
+            tables,
+            detections,
+            pixmap.width,
+            pixmap.height,
+        )
+    except (RuntimeError, TypeError, ValueError):
+        logger.debug("Could not detect tables on image-only PDF page.", exc_info=True)
+        table_elements, consumed_detections = [], set()
+
     positioned_words: list[ParsedElement] = []
-    for text, (x0, y0, x1, y1), det_confidence in detections:
+    for detection_index, (text, (x0, y0, x1, y1), det_confidence) in enumerate(detections):
+        if detection_index in consumed_detections:
+            continue
         word_bbox = BBox(
             x0=max(0.0, min(1.0, x0 / pixmap.width)),
             y0=max(0.0, min(1.0, y0 / pixmap.height)),
@@ -309,7 +330,7 @@ def _ocr_page_elements(page: Any, min_confidence: float = 0.3) -> list[ParsedEle
                 children=[line],
             )
         )
-    return elements
+    return [*table_elements, *elements]
 
 
 def _leaf_words(element: ParsedElement) -> list[ParsedElement]:
@@ -849,10 +870,11 @@ def parse_pdf_document(
     """Parse PDF text into a geometry-preserving document model.
 
     This adapter handles text already present in a PDF text layer, runs positioned OCR
-    on full-page scan images, and extracts tables detected by PyMuPDF's ``find_tables``
-    or conservative aligned-text heuristics. Text blocks contain line children, lines
-    contain positioned words, and tables contain positioned cells. It does not
-    reconstruct table structure from image-only/scanned tables.
+    on full-page scan images, and extracts tables detected by PyMuPDF's ``find_tables``,
+    conservative aligned-text heuristics, or offline rule-line detection on OCR pages.
+    Text blocks contain line children, lines contain positioned words, and tables
+    contain positioned cells. OCR text inside detected scanned tables is represented by
+    cell text rather than duplicate free text blocks.
     """
     if max_pages <= 0:
         raise ValueError(f"max_pages must be positive, got {max_pages}")

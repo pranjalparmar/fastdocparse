@@ -222,6 +222,27 @@ def _counts_to_metrics(counts: dict[str, int], reference_key: str, prediction_ke
     return {"precision": precision, "recall": recall, "f1": f1, **counts}
 
 
+def _normalize_predicted_cell(cell: dict[str, Any]) -> dict[str, Any]:
+    """Ensure predicted cells expose cTDaR's start/end row/column contract.
+
+    Parser elements carry ``row``/``column`` plus optional spans. This adapter
+    accepts those attributes or already-normalized ``start_*``/``end_*`` fields
+    and always returns the keys expected by ``adjacency_relations``.
+    """
+    normalized = dict(cell)
+    if all(key in cell for key in ("start_row", "end_row", "start_column", "end_column")):
+        return normalized
+    row = int(cell.get("row") or 0)
+    column = int(cell.get("column") or 0)
+    row_span = max(1, int(cell.get("row_span") or 1))
+    column_span = max(1, int(cell.get("column_span") or 1))
+    normalized["start_row"] = row
+    normalized["end_row"] = row + row_span - 1
+    normalized["start_column"] = column
+    normalized["end_column"] = column + column_span - 1
+    return normalized
+
+
 def _flatten(elements: list[ParsedElement], kind: str) -> list[ParsedElement]:
     output = []
     for element in elements:
@@ -288,23 +309,28 @@ def run_benchmark(data_dir: Path, subset: str, limit: int | None = None) -> dict
         structured_predictions = []
         predicted_cells = []
         for table in page_tables:
-            table_cells = [
-                {
-                    "box": cell.bbox.to_source(width, height),
-                    "points": [
-                        (cell.bbox.to_source(width, height)[0], cell.bbox.to_source(width, height)[1]),
-                        (cell.bbox.to_source(width, height)[2], cell.bbox.to_source(width, height)[1]),
-                        (cell.bbox.to_source(width, height)[2], cell.bbox.to_source(width, height)[3]),
-                        (cell.bbox.to_source(width, height)[0], cell.bbox.to_source(width, height)[3]),
-                    ],
-                    "row": cell.attributes.get("row"),
-                    "column": cell.attributes.get("column"),
-                    "row_span": cell.attributes.get("row_span", 1),
-                    "column_span": cell.attributes.get("column_span", 1),
-                }
-                for cell in _flatten(table.children, "table_cell")
-                if cell.bbox
-            ]
+            table_cells = []
+            for cell in _flatten(table.children, "table_cell"):
+                if not cell.bbox:
+                    continue
+                box = cell.bbox.to_source(width, height)
+                table_cells.append(
+                    _normalize_predicted_cell(
+                        {
+                            "box": box,
+                            "points": [
+                                (box[0], box[1]),
+                                (box[2], box[1]),
+                                (box[2], box[3]),
+                                (box[0], box[3]),
+                            ],
+                            "row": cell.attributes.get("row"),
+                            "column": cell.attributes.get("column"),
+                            "row_span": cell.attributes.get("row_span", 1),
+                            "column_span": cell.attributes.get("column_span", 1),
+                        }
+                    )
+                )
             predicted_cells.extend(table_cells)
             if table.bbox:
                 table_box = table.bbox.to_source(width, height)
@@ -341,12 +367,10 @@ def run_benchmark(data_dir: Path, subset: str, limit: int | None = None) -> dict
                 gt_cells[ref_index]["end_column"],
             )
             == (
-                predicted_cells[pred_index]["row"],
-                predicted_cells[pred_index]["row"] + predicted_cells[pred_index]["row_span"] - 1
-                if predicted_cells[pred_index]["row"] is not None else None,
-                predicted_cells[pred_index]["column"],
-                predicted_cells[pred_index]["column"] + predicted_cells[pred_index]["column_span"] - 1
-                if predicted_cells[pred_index]["column"] is not None else None,
+                predicted_cells[pred_index]["start_row"],
+                predicted_cells[pred_index]["end_row"],
+                predicted_cells[pred_index]["start_column"],
+                predicted_cells[pred_index]["end_column"],
             )
             for ref_index, pred_index, _ in matches
         )
@@ -361,7 +385,7 @@ def run_benchmark(data_dir: Path, subset: str, limit: int | None = None) -> dict
             "exact_grid_coordinates": {
                 "matched_cells": len(matches),
                 "exact_span_matches": exact_grid_matches,
-                "note": "Current parser output has row/column attributes but no predictions exist for scanned cTDaR images; spans are included for completeness.",
+                "note": "Exact start/end row and column agreement among geometrically matched cells; predicted spans are derived from parser row/column and span attributes.",
             },
             "official_detection_counts_by_iou": detection_by_threshold,
             "official_structure_relation_counts_by_cell_iou": structure_by_threshold,
@@ -402,7 +426,7 @@ def run_benchmark(data_dir: Path, subset: str, limit: int | None = None) -> dict
         "dataset": "ICDAR 2019 cTDaR public training annotation repository",
         "subset": subset,
         "documents": len(docs),
-        "parser": "parse_pdf_document on one-page image-only PDFs; no table recognition model",
+        "parser": "parse_pdf_document on one-page image-only PDFs; offline OpenCV ruled-line scanned-table detector with RapidOCR text mapping",
         "runtime": {
             "python": sys.version.split()[0],
             "pymupdf": importlib.metadata.version("pymupdf"),
@@ -414,7 +438,7 @@ def run_benchmark(data_dir: Path, subset: str, limit: int | None = None) -> dict
             "cell_structure": "one-to-one axis-aligned-envelope IoU matching at threshold 0.50",
             "official_track_b_structure": "reimplementation of public cTDaR evaluator: table matching at polygon IoU >= 0.8; match cells at each reported IoU; score directed horizontal/vertical adjacency relation precision and recall",
             "grid": "cell start/end row and column spans are parsed; exact span agreement is additionally reported on geometrically matched cells",
-            "limitations": ["These are public training/development annotations, not a held-out official test set", "The current parser emits no scanned-table regions or cells, so Track B relation precision is undefined (no predicted relations) and recall is zero", "Diagnostic envelope metrics are not the official cTDaR polygon metric"],
+            "limitations": ["These are public training/development annotations, not a held-out official test set", "The offline detector recovers ruled grids and missing-rule spans; unruled, borderless, handwritten, or historical tables without drawn rules remain out of scope and logical split rows without rules are under-segmented", "Diagnostic envelope metrics are not the official cTDaR polygon metric"],
         },
         "aggregate": {
             "table_detection_iou_0.50": {"recall": table_recall, "precision": table_precision, "f1": (2 * table_precision * table_recall / (table_precision + table_recall) if table_recall is not None and table_precision + table_recall else 0.0), "reference_tables": summed_tables, "predicted_tables": summed_pred_tables, "matched": matched_tables},

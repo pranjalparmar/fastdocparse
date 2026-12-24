@@ -4,10 +4,10 @@
 [← Benchmark dashboard](README.md)
 
 Evaluates whether the parser emits table regions, cells, and Track B1
-adjacency relations for image-only scanned tables. It does **not**: the
-current parser has no scanned-table recognition model, so every emitted count
-is zero. This is a documented capability gap, not a comparison with cTDaR
-leaderboard systems.
+adjacency relations for image-only scanned tables. The offline backend
+detects ruled grids with OpenCV morphology and maps RapidOCR boxes into
+cells with row/column spans. This is a ruled-line baseline, not a
+comparison with cTDaR leaderboard systems.
 
 - Raw report: [`ctdar-trackb1-baseline.json`](../../reports/ctdar-trackb1-baseline.json)
 - Harness: [`benchmarks/ctdar/benchmark_tables.py`](../../benchmarks/ctdar/benchmark_tables.py)
@@ -17,29 +17,30 @@ leaderboard systems.
 
 | Run | Status | Docs | Tables (matched/ref) | Table recall @ 0.50 | Table F1 @ 0.50 | Cells (matched/ref) | Cell recall @ 0.50 | Relation recall @ 0.8 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Verified baseline** (single) | No scanned-table model | 30 | 0/35 | 0.000 | 0.000 | 0/8,975 | 0.000 | 0.000 |
+| **Verified baseline** (single) | Offline ruled-grid detector | 30 | 23/35 | 0.657 | 0.639 | 1,812/8,975 | 0.202 | 0.079 |
 
-This is a **single zero baseline** on a seeded 30-page sample of public
-training/development data, not a held-out test split. Precision is undefined
-when nothing is emitted; the raw JSON stores zero so metrics serialize cleanly.
+This is a **single offline ruled-grid baseline** on a seeded 30-page sample
+of public training/development data, not a held-out test split. Precision is
+undefined when nothing is emitted; the raw JSON stores zero so metrics serialize
+cleanly.
 
 ### cTDaR polygon table detection by threshold
 
 | Polygon IoU | Matched/ref | Predicted | Recall | Precision |
 | --- | --- | --- | --- | --- |
-| 0.6 | 0/35 | 0 | 0.000 | undefined* |
-| 0.7 | 0/35 | 0 | 0.000 | undefined* |
-| 0.8 | 0/35 | 0 | 0.000 | undefined* |
-| 0.9 | 0/35 | 0 | 0.000 | undefined* |
+| 0.6 | 22/35 | 37 | 0.629 | 59.5% |
+| 0.7 | 22/35 | 37 | 0.629 | 59.5% |
+| 0.8 | 22/35 | 37 | 0.629 | 59.5% |
+| 0.9 | 17/35 | 37 | 0.486 | 45.9% |
 
 ### Track B1 adjacency relations by cell IoU threshold
 
 | Cell IoU | Matched tables | Ref relations | Emitted relations | Correct relations | Recall | Precision |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0.6 | 0 | 17224 | 0 | 0 | 0.000 | undefined* |
-| 0.7 | 0 | 17224 | 0 | 0 | 0.000 | undefined* |
-| 0.8 | 0 | 17224 | 0 | 0 | 0.000 | undefined* |
-| 0.9 | 0 | 17224 | 0 | 0 | 0.000 | undefined* |
+| 0.6 | 22 | 17224 | 9808 | 2176 | 0.126 | 0.222 |
+| 0.7 | 22 | 17224 | 9808 | 1850 | 0.107 | 0.189 |
+| 0.8 | 22 | 17224 | 9808 | 1354 | 0.079 | 0.138 |
+| 0.9 | 22 | 17224 | 9808 | 620 | 0.036 | 0.063 |
 
 *`undefined*` means there were no emitted predictions to divide by; the report
 serializes precision as `0.0` in that case.
@@ -58,19 +59,21 @@ serializes precision as `0.0` in that case.
   matched at each reported IoU; directed horizontal/vertical adjacency-relation
   precision and recall follow the public evaluator logic.
 - **Grid spans**: exact start/end row and column span agreement among matched
-  cells, when the parser emits span attributes.
-- Relation precision is reported as undefined (0 emitted) at the 0.8 threshold.
+  cells, using parser `row`/`column`/span attributes normalized to the
+  cTDaR grid contract.
+- Relation precision is reported as 13.8% at the 0.8 threshold.
 
 ## Caveats
 
 - These are public training/development annotations, not a held-out official test set.
-- The current parser emits no scanned-table regions or cells, so Track B relation precision is undefined (no predicted relations) and recall is zero.
+- The offline detector recovers ruled grids and missing-rule spans; unruled, borderless, handwritten, or historical tables without drawn rules remain out of scope and logical split rows without rules are under-segmented.
 - Diagnostic envelope metrics are not the official cTDaR polygon metric.
 - The sample uses seed 2019; images are not committed to this repository.
 - The dataset repository does not clearly state a license in its README; check
   with organizers before redistribution or non-research use.
-- Structured PDF table extraction applies only to digital PDFs with a text
-  layer; these image-only scans need a separate scanned-table backend.
+- The scanned-table backend is a classical ruled-line detector, not a learned
+  model; it targets full-page scans and leaves digital-PDF table extraction
+  unchanged.
 
 ## Per-document drilldown
 
@@ -79,35 +82,35 @@ serializes precision as `0.0` in that case.
 
 | Document | Ref/emitted tables | Table recall @ 0.50 | Ref/emitted cells | Cell recall @ 0.50 | Ref/emitted relations @ 0.8 | Relation recall @ 0.8 |
 | --- | --- | --- | --- | --- | --- | --- |
-| `cTDaR_t00039` | 1/0 | 0.000 | 18/0 | 0.000 | 29/0 | 0.000 |
+| `cTDaR_t00039` | 1/1 | 0.000 | 18/29 | 0.778 | 29/54 | 0.000 |
 | `cTDaR_t00060` | 1/0 | 0.000 | 12/0 | 0.000 | 16/0 | 0.000 |
-| `cTDaR_t00100` | 1/0 | 0.000 | 131/0 | 0.000 | 250/0 | 0.000 |
-| `cTDaR_t00172` | 1/0 | 0.000 | 827/0 | 0.000 | 1635/0 | 0.000 |
-| `cTDaR_t00177` | 2/0 | 0.000 | 84/0 | 0.000 | 142/0 | 0.000 |
-| `cTDaR_t00247` | 2/0 | 0.000 | 236/0 | 0.000 | 432/0 | 0.000 |
-| `cTDaR_t00255` | 1/0 | 0.000 | 1336/0 | 0.000 | 2664/0 | 0.000 |
-| `cTDaR_t00259` | 1/0 | 0.000 | 1336/0 | 0.000 | 2664/0 | 0.000 |
-| `cTDaR_t00343` | 1/0 | 0.000 | 441/0 | 0.000 | 867/0 | 0.000 |
-| `cTDaR_t00394` | 1/0 | 0.000 | 109/0 | 0.000 | 207/0 | 0.000 |
-| `cTDaR_t00397` | 1/0 | 0.000 | 90/0 | 0.000 | 161/0 | 0.000 |
-| `cTDaR_t00404` | 1/0 | 0.000 | 25/0 | 0.000 | 40/0 | 0.000 |
-| `cTDaR_t00408` | 1/0 | 0.000 | 65/0 | 0.000 | 112/0 | 0.000 |
-| `cTDaR_t00430` | 1/0 | 0.000 | 33/0 | 0.000 | 52/0 | 0.000 |
-| `cTDaR_t00454` | 1/0 | 0.000 | 786/0 | 0.000 | 1531/0 | 0.000 |
-| `cTDaR_t00456` | 1/0 | 0.000 | 787/0 | 0.000 | 1533/0 | 0.000 |
-| `cTDaR_t00505` | 1/0 | 0.000 | 42/0 | 0.000 | 71/0 | 0.000 |
-| `cTDaR_t00509` | 1/0 | 0.000 | 52/0 | 0.000 | 94/0 | 0.000 |
-| `cTDaR_t00534` | 1/0 | 0.000 | 60/0 | 0.000 | 108/0 | 0.000 |
-| `cTDaR_t00568` | 1/0 | 0.000 | 89/0 | 0.000 | 163/0 | 0.000 |
-| `cTDaR_t00570` | 1/0 | 0.000 | 57/0 | 0.000 | 103/0 | 0.000 |
-| `cTDaR_t00604` | 1/0 | 0.000 | 57/0 | 0.000 | 103/0 | 0.000 |
-| `cTDaR_t00611` | 1/0 | 0.000 | 49/0 | 0.000 | 88/0 | 0.000 |
-| `cTDaR_t00617` | 1/0 | 0.000 | 65/0 | 0.000 | 118/0 | 0.000 |
-| `cTDaR_t00665` | 1/0 | 0.000 | 330/0 | 0.000 | 617/0 | 0.000 |
-| `cTDaR_t00710` | 3/0 | 0.000 | 448/0 | 0.000 | 804/0 | 0.000 |
-| `cTDaR_t00802` | 1/0 | 0.000 | 654/0 | 0.000 | 1302/0 | 0.000 |
-| `cTDaR_t00821` | 2/0 | 0.000 | 612/0 | 0.000 | 1066/0 | 0.000 |
-| `cTDaR_t00905` | 1/0 | 0.000 | 96/0 | 0.000 | 170/0 | 0.000 |
-| `cTDaR_t00907` | 1/0 | 0.000 | 48/0 | 0.000 | 82/0 | 0.000 |
+| `cTDaR_t00100` | 1/1 | 1.000 | 131/146 | 0.878 | 250/281 | 0.608 |
+| `cTDaR_t00172` | 1/1 | 1.000 | 827/57 | 0.034 | 1635/182 | 0.000 |
+| `cTDaR_t00177` | 2/1 | 0.000 | 84/2 | 0.000 | 142/3 | 0.000 |
+| `cTDaR_t00247` | 2/5 | 0.000 | 236/58 | 0.131 | 432/135 | 0.000 |
+| `cTDaR_t00255` | 1/2 | 1.000 | 1336/62 | 0.000 | 2664/165 | 0.000 |
+| `cTDaR_t00259` | 1/1 | 1.000 | 1336/212 | 0.013 | 2664/475 | 0.009 |
+| `cTDaR_t00343` | 1/2 | 0.000 | 441/260 | 0.392 | 867/765 | 0.000 |
+| `cTDaR_t00394` | 1/1 | 1.000 | 109/126 | 0.716 | 207/272 | 0.242 |
+| `cTDaR_t00397` | 1/1 | 1.000 | 90/35 | 0.144 | 161/116 | 0.031 |
+| `cTDaR_t00404` | 1/1 | 1.000 | 25/5 | 0.160 | 40/9 | 0.000 |
+| `cTDaR_t00408` | 1/1 | 1.000 | 65/2 | 0.015 | 112/1 | 0.000 |
+| `cTDaR_t00430` | 1/1 | 1.000 | 33/3 | 0.061 | 52/3 | 0.000 |
+| `cTDaR_t00454` | 1/1 | 1.000 | 786/457 | 0.550 | 1531/1537 | 0.398 |
+| `cTDaR_t00456` | 1/1 | 1.000 | 787/267 | 0.288 | 1533/1126 | 0.227 |
+| `cTDaR_t00505` | 1/1 | 0.000 | 42/4 | 0.000 | 71/4 | 0.000 |
+| `cTDaR_t00509` | 1/1 | 1.000 | 52/28 | 0.231 | 94/78 | 0.053 |
+| `cTDaR_t00534` | 1/1 | 1.000 | 60/76 | 0.583 | 108/153 | 0.361 |
+| `cTDaR_t00568` | 1/1 | 1.000 | 89/164 | 0.775 | 163/360 | 0.153 |
+| `cTDaR_t00570` | 1/1 | 1.000 | 57/60 | 0.842 | 103/116 | 0.583 |
+| `cTDaR_t00604` | 1/1 | 1.000 | 57/143 | 0.719 | 103/335 | 0.078 |
+| `cTDaR_t00611` | 1/1 | 1.000 | 49/152 | 0.265 | 88/391 | 0.011 |
+| `cTDaR_t00617` | 1/1 | 1.000 | 65/203 | 0.615 | 118/472 | 0.093 |
+| `cTDaR_t00665` | 1/1 | 1.000 | 330/19 | 0.024 | 617/28 | 0.011 |
+| `cTDaR_t00710` | 3/3 | 0.333 | 448/199 | 0.112 | 804/436 | 0.002 |
+| `cTDaR_t00802` | 1/1 | 1.000 | 654/356 | 0.505 | 1302/2048 | 0.007 |
+| `cTDaR_t00821` | 2/1 | 0.000 | 612/94 | 0.042 | 1066/251 | 0.000 |
+| `cTDaR_t00905` | 1/1 | 1.000 | 96/5 | 0.000 | 170/4 | 0.000 |
+| `cTDaR_t00907` | 1/1 | 1.000 | 48/7 | 0.104 | 82/8 | 0.000 |
 
 </details>

@@ -17,7 +17,7 @@ curated status file are checked by the generator.
 | **Eval-set extraction A/B** | Schema-field extraction accuracy across three `ExtractionConfig` variants | 98–100/112 fields correct (87.5%–89.3%); PDF 73/74; PNG 25–27/38; PDF evidence `legacy` 0/73, `structured` 0/73, `structured+evidence` 73/73 | 12 synthetic docs (8 PDF, 4 PNG); one model, three configs — not a multi-model ranking | [Page](eval-set.md) · [JSON](../../reports/eval-set-extraction-ab-qwen3.5-397b-a17b-no-think.json) |
 | **FUNSD OCR** | OCR text and line localization against word-derived line labels | Line F1 0.835 @ IoU >= 0.50; F1 0.721 @ 0.75; CER 30.2% | 50 official test pages; single OCR baseline — not end-to-end extraction | [Page](funsd.md) · [JSON](../../reports/funsd-ocr-baseline.json) |
 | **CORD v2 receipts** | OCR text and line localization on receipt `valid_line` annotations | Test line F1 0.424, CER 102.7%; validation F1 0.468, CER 89.7% | 100 test + 100 validation receipts; single baseline per split; validation grouping sweep not adopted | [Page](cord-v2.md) · [Test JSON](../../reports/cord-v2-test-baseline.json) |
-| **cTDaR Track B1 tables** | Scanned table-region, cell, and adjacency-relation detection | 0/35 tables; 0/8,975 cells; relation recall 0 | 30-page public training/development sample; single zero baseline — missing capability, not a weak model | [Page](ctdar.md) · [JSON](../../reports/ctdar-trackb1-baseline.json) |
+| **cTDaR Track B1 tables** | Scanned table-region, cell, and adjacency-relation detection | 23/35 tables; 1,812/8,975 cells; relation recall 0.079 | 30-page public training/development sample; single offline ruled-grid baseline | [Page](ctdar.md) · [JSON](../../reports/ctdar-trackb1-baseline.json) |
 
 Only verified in-repo runs appear here in v1. FUNSD and cTDaR are single
 baselines, CORD is a single baseline per split, and the eval-set run compares
@@ -35,8 +35,9 @@ cross-vendor leaderboard yet.
 - **These are project diagnostics, not official dataset leaderboard scores.**
   Each benchmark page documents its metric definitions, matching rules, and
   data caveats.
-- **Capability gaps are shown as zeros.** cTDaR scores zero because the
-  current parser emits no table regions or cells for image-only scans.
+- **Known capability gaps are labeled.** cTDaR's offline ruled-line
+  backend recovers ruled tables, while unruled and rule-free historical
+  tables remain a documented gap.
 
 ## Status and what's next
 
@@ -49,7 +50,7 @@ Curated in [`benchmarks/dashboard/status.json`](../../benchmarks/dashboard/statu
 | Vision-LLM baseline (#19, #101) | In progress | The synthetic eval set and paired extraction harness exist, but a vision-LLM run on the same documents is still open. No external model is ranked here yet. | [#19](https://github.com/pranjalparmar/fastdocparse/issues/19) · [#101](https://github.com/pranjalparmar/fastdocparse/issues/101) · [Eval-set page](eval-set.md) |
 | Latency and cost per document (#102) | Next | Not measured as a benchmark result. Summed elapsed time in the latest eval report includes gateway stalls and must not be read as a speed comparison. | [#102](https://github.com/pranjalparmar/fastdocparse/issues/102) |
 | Field-level bbox-localization experiment (#103) | Next | An open experiment: measure how often bbox search alone locates an ungrounded field before any VLM call is needed. | [#103](https://github.com/pranjalparmar/fastdocparse/issues/103) |
-| Scanned-table recognition (cTDaR) | Known gap | The parser emits no table regions or cells for image-only scans (0/35 tables, 0/8,975 cells in the sample). Closing this needs a separate scanned-table backend, not a prompt change. | [cTDaR page](ctdar.md) · [Benchmark notes](../../benchmarks/ctdar/README.md) |
+| Scanned-table recognition (cTDaR) | In progress | An offline OpenCV ruled-line backend now detects scanned tables and maps OCR text into cells (23/35 tables and 1,812/8,975 cells in the seeded sample; adjacency relation recall 0.079 @ IoU 0.8). Unruled and rule-free historical tables remain a known gap. | [cTDaR page](ctdar.md) · [Benchmark notes](../../benchmarks/ctdar/README.md) |
 | CORD line grouping and receipt metrics | Not adopted | The validation-only grouping sweep did not beat the validation baseline and is not adopted. CORD scores here measure OCR plus agreement with valid_line box segmentation, not official CORD leaderboard scores or semantic grouping. | [CORD v2 page](cord-v2.md) · [Manual audit](../../reports/cord-v2-manual-failure-audit.md) |
 | Eval-set extraction options | Opt-in / hold | structured_pdf and include_evidence remain off by default. On the current 12-document, one-model run structured_pdf adds no PDF accuracy over legacy; include_evidence adds 100% PDF evidence coverage without changing PDF values or flags. | [Eval-set page](eval-set.md) · [Report](../../reports/eval-set-extraction-ab-qwen3.5-397b-a17b-no-think.md) |
 | Known eval-set edge cases | Known gap | Remaining misses are OCR spacing/corruption on PNGs, enum casing flagged as invalid_format, call-to-call variance on form_02_clean_image, and importer/ship-to address mixing on inv_07_multicolumn_tables. | [Eval-set page](eval-set.md) |
@@ -64,8 +65,8 @@ Curated in [`benchmarks/dashboard/status.json`](../../benchmarks/dashboard/statu
 - [CORD v2 receipt baseline](cord-v2.md): test and validation line metrics,
   the rejected validation grouping sweep, failure diagnostics, and all
   200 per-receipt results.
-- [cTDaR Track B1 table baseline](ctdar.md): the zero scanned-table
-  baseline, metric definitions, and per-page counts.
+- [cTDaR Track B1 table baseline](ctdar.md): the offline ruled-line
+  scanned-table baseline, metric definitions, and per-page counts.
 - [Submissions and verification](submissions.md): the JSON manifest format
   for future verified model or variant runs.
 

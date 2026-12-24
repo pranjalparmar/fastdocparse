@@ -117,9 +117,10 @@ does not establish a speed difference.
   case-insensitive comparison, but fail the schema's lowercase enum check
   (`invalid_format`).
 - **Scanned-table baseline is separately scoped.** The cTDaR sample is
-  image-only scans with no table recognition model, so its 0/35 table and
-  0/8,975 cell score is a documented capability gap in the
-  [cTDaR README](../benchmarks/ctdar/README.md), not a regression addressed by
+  image-only scans evaluated by the offline ruled-line backend (23/35 tables
+  and 1,812/8,975 cells searched at envelope IoU 0.50; unruled historical
+  tables remain a documented gap in the
+  [cTDaR README](../benchmarks/ctdar/README.md)), not a regression addressed by
   this A/B run.
 
 ## Conclusion

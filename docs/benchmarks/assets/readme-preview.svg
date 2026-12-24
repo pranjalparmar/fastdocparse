@@ -26,7 +26,7 @@
   <rect x="436.0" y="156.0" width="406.0" height="88.0" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
   <rect x="450.0" y="169.0" width="3.0" height="19.0" rx="2" fill="#dc2626"/>
   <text x="460.0" y="183.0" font-size="11.5" font-weight="600" fill="#475569" text-anchor="start">cTDaR tables</text>
-  <text x="450.0" y="210.0" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">0 / 35</text>
+  <text x="450.0" y="210.0" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">23 / 35</text>
   <text x="450.0" y="225.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start">table regions detected</text>
-  <text x="450.0" y="238.0" font-size="9.5" font-weight="400" fill="#64748b" text-anchor="start">30 scanned pages · capability gap</text>
+  <text x="450.0" y="238.0" font-size="9.5" font-weight="400" fill="#64748b" text-anchor="start">30 scanned pages · ruled-grid baseline</text>
 </svg>
