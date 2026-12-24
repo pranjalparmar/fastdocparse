@@ -8,8 +8,8 @@
   <rect x="18.0" y="56.0" width="406.0" height="88.0" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
   <rect x="32.0" y="69.0" width="3.0" height="19.0" rx="2" fill="#2563eb"/>
   <text x="42.0" y="83.0" font-size="11.5" font-weight="600" fill="#475569" text-anchor="start">Eval-set extraction A/B</text>
-  <text x="32.0" y="110.0" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">97–99 / 112</text>
-  <text x="32.0" y="125.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start">fields correct (86.6%–88.4%)</text>
+  <text x="32.0" y="110.0" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">98–100 / 112</text>
+  <text x="32.0" y="125.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start">fields correct (87.5%–89.3%)</text>
   <text x="32.0" y="138.0" font-size="9.5" font-weight="400" fill="#64748b" text-anchor="start">12 synthetic docs · 3 configs · 1 model</text>
   <rect x="436.0" y="56.0" width="406.0" height="88.0" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
   <rect x="450.0" y="69.0" width="3.0" height="19.0" rx="2" fill="#059669"/>

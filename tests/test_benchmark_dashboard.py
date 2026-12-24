@@ -135,8 +135,8 @@ def test_dashboard_pages_state_scope_and_caveats():
     assert "0/8,975 cells" in overview
 
     eval_page = _normalized(DOCS / "eval-set.md")
-    assert "97/112 (86.6%)" in eval_page
-    assert "99/112 (88.4%)" in eval_page
+    assert "98/112 (87.5%)" in eval_page
+    assert "100/112 (89.3%)" in eval_page
     assert "`structured_pdf` does not add accuracy on this run." in eval_page
     assert "remain opt-in defaults" in eval_page
     assert "Call-to-call variance" in eval_page
@@ -378,7 +378,7 @@ def test_dashboard_cli_check_and_submission_validation(tmp_path, capsys):
         == 0
     )
     assert capsys.readouterr().out.strip() == (
-        "a20f62331e155f3342e7c2a63c3849aebb5913504d5e26202a3eae0545a57394"
+        "cb18404641937789251a297f819f6df304e576b0a8c55009d3005f431babb63d"
     )
 
     invalid = copy.deepcopy(_load_example())

@@ -30,7 +30,7 @@
   "artifact": {
     "path": "reports/eval-set-extraction-ab-qwen3.5-397b-a17b-no-think.json",
     "format": "fastdocparse-report-json",
-    "sha256": "a20f62331e155f3342e7c2a63c3849aebb5913504d5e26202a3eae0545a57394"
+    "sha256": "cb18404641937789251a297f819f6df304e576b0a8c55009d3005f431babb63d"
   },
   "verification": {
     "status": "verified_in_repo",

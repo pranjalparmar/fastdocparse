@@ -19,11 +19,11 @@
       "aggregate": {
         "top_level": {
           "total": 112,
-          "match": 95,
+          "match": 96,
           "correct_null": 2,
           "missing": 0,
           "hallucination": 0,
-          "mismatch": 15,
+          "mismatch": 14,
           "grounded": 108,
           "ungrounded": 2,
           "missing_required": 0,
@@ -33,9 +33,9 @@
           "fields_with_evidence": 0,
           "non_null_fields": 110,
           "non_null_fields_with_evidence": 0,
-          "correct": 97,
-          "accuracy": 0.8660714285714286,
-          "present_value_accuracy": 0.8636363636363636
+          "correct": 98,
+          "accuracy": 0.875,
+          "present_value_accuracy": 0.8727272727272727
         },
         "grounding": {
           "grounded": 108,
@@ -159,12 +159,12 @@
           },
           "email": {
             "total": 4,
-            "match": 3,
+            "match": 4,
             "correct_null": 0,
             "missing": 0,
             "hallucination": 0,
-            "mismatch": 1,
-            "accuracy": 0.75
+            "mismatch": 0,
+            "accuracy": 1.0
           },
           "phone": {
             "total": 4,
@@ -451,11 +451,11 @@
             "documents": 4,
             "top_level": {
               "total": 38,
-              "match": 23,
+              "match": 24,
               "correct_null": 1,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 14,
+              "mismatch": 13,
               "grounded": 35,
               "ungrounded": 2,
               "missing_required": 0,
@@ -465,9 +465,9 @@
               "fields_with_evidence": 0,
               "non_null_fields": 37,
               "non_null_fields_with_evidence": 0,
-              "correct": 24,
-              "accuracy": 0.631578947368421,
-              "present_value_accuracy": 0.6216216216216216
+              "correct": 25,
+              "accuracy": 0.6578947368421053,
+              "present_value_accuracy": 0.6486486486486487
             },
             "grounding": {
               "grounded": 35,
@@ -591,12 +591,12 @@
               },
               "email": {
                 "total": 2,
-                "match": 1,
+                "match": 2,
                 "correct_null": 0,
                 "missing": 0,
                 "hallucination": 0,
-                "mismatch": 1,
-                "accuracy": 0.5
+                "mismatch": 0,
+                "accuracy": 1.0
               },
               "phone": {
                 "total": 2,
@@ -3187,11 +3187,11 @@
           "score": {
             "counts": {
               "total": 10,
-              "match": 5,
+              "match": 6,
               "correct_null": 0,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 5,
+              "mismatch": 4,
               "grounded": 10,
               "ungrounded": 0,
               "missing_required": 0,
@@ -3229,7 +3229,7 @@
               "email": {
                 "expected": "ewhitfield@example.net",
                 "actual": "eWhitfield@example.net",
-                "outcome": "mismatch",
+                "outcome": "match",
                 "flags": [
                   "grounded"
                 ],
@@ -3590,11 +3590,11 @@
       "aggregate": {
         "top_level": {
           "total": 112,
-          "match": 95,
+          "match": 96,
           "correct_null": 2,
           "missing": 0,
           "hallucination": 0,
-          "mismatch": 15,
+          "mismatch": 14,
           "grounded": 108,
           "ungrounded": 2,
           "missing_required": 0,
@@ -3604,9 +3604,9 @@
           "fields_with_evidence": 0,
           "non_null_fields": 110,
           "non_null_fields_with_evidence": 0,
-          "correct": 97,
-          "accuracy": 0.8660714285714286,
-          "present_value_accuracy": 0.8636363636363636
+          "correct": 98,
+          "accuracy": 0.875,
+          "present_value_accuracy": 0.8727272727272727
         },
         "grounding": {
           "grounded": 108,
@@ -3730,12 +3730,12 @@
           },
           "email": {
             "total": 4,
-            "match": 3,
+            "match": 4,
             "correct_null": 0,
             "missing": 0,
             "hallucination": 0,
-            "mismatch": 1,
-            "accuracy": 0.75
+            "mismatch": 0,
+            "accuracy": 1.0
           },
           "phone": {
             "total": 4,
@@ -4022,11 +4022,11 @@
             "documents": 4,
             "top_level": {
               "total": 38,
-              "match": 23,
+              "match": 24,
               "correct_null": 1,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 14,
+              "mismatch": 13,
               "grounded": 35,
               "ungrounded": 2,
               "missing_required": 0,
@@ -4036,9 +4036,9 @@
               "fields_with_evidence": 0,
               "non_null_fields": 37,
               "non_null_fields_with_evidence": 0,
-              "correct": 24,
-              "accuracy": 0.631578947368421,
-              "present_value_accuracy": 0.6216216216216216
+              "correct": 25,
+              "accuracy": 0.6578947368421053,
+              "present_value_accuracy": 0.6486486486486487
             },
             "grounding": {
               "grounded": 35,
@@ -4162,12 +4162,12 @@
               },
               "email": {
                 "total": 2,
-                "match": 1,
+                "match": 2,
                 "correct_null": 0,
                 "missing": 0,
                 "hallucination": 0,
-                "mismatch": 1,
-                "accuracy": 0.5
+                "mismatch": 0,
+                "accuracy": 1.0
               },
               "phone": {
                 "total": 2,
@@ -6807,11 +6807,11 @@
           "score": {
             "counts": {
               "total": 10,
-              "match": 5,
+              "match": 6,
               "correct_null": 0,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 5,
+              "mismatch": 4,
               "grounded": 10,
               "ungrounded": 0,
               "missing_required": 0,
@@ -6849,7 +6849,7 @@
               "email": {
                 "expected": "ewhitfield@example.net",
                 "actual": "eWhitfield@example.net",
-                "outcome": "mismatch",
+                "outcome": "match",
                 "flags": [
                   "grounded"
                 ],
@@ -7217,11 +7217,11 @@
       "aggregate": {
         "top_level": {
           "total": 112,
-          "match": 97,
+          "match": 98,
           "correct_null": 2,
           "missing": 0,
           "hallucination": 0,
-          "mismatch": 13,
+          "mismatch": 12,
           "grounded": 108,
           "ungrounded": 2,
           "missing_required": 0,
@@ -7231,9 +7231,9 @@
           "fields_with_evidence": 73,
           "non_null_fields": 110,
           "non_null_fields_with_evidence": 73,
-          "correct": 99,
-          "accuracy": 0.8839285714285714,
-          "present_value_accuracy": 0.8818181818181818
+          "correct": 100,
+          "accuracy": 0.8928571428571429,
+          "present_value_accuracy": 0.8909090909090909
         },
         "grounding": {
           "grounded": 108,
@@ -7357,12 +7357,12 @@
           },
           "email": {
             "total": 4,
-            "match": 3,
+            "match": 4,
             "correct_null": 0,
             "missing": 0,
             "hallucination": 0,
-            "mismatch": 1,
-            "accuracy": 0.75
+            "mismatch": 0,
+            "accuracy": 1.0
           },
           "phone": {
             "total": 4,
@@ -7649,11 +7649,11 @@
             "documents": 4,
             "top_level": {
               "total": 38,
-              "match": 25,
+              "match": 26,
               "correct_null": 1,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 12,
+              "mismatch": 11,
               "grounded": 35,
               "ungrounded": 2,
               "missing_required": 0,
@@ -7663,9 +7663,9 @@
               "fields_with_evidence": 0,
               "non_null_fields": 37,
               "non_null_fields_with_evidence": 0,
-              "correct": 26,
-              "accuracy": 0.6842105263157895,
-              "present_value_accuracy": 0.6756756756756757
+              "correct": 27,
+              "accuracy": 0.7105263157894737,
+              "present_value_accuracy": 0.7027027027027027
             },
             "grounding": {
               "grounded": 35,
@@ -7789,12 +7789,12 @@
               },
               "email": {
                 "total": 2,
-                "match": 1,
+                "match": 2,
                 "correct_null": 0,
                 "missing": 0,
                 "hallucination": 0,
-                "mismatch": 1,
-                "accuracy": 0.5
+                "mismatch": 0,
+                "accuracy": 1.0
               },
               "phone": {
                 "total": 2,
@@ -11694,11 +11694,11 @@
           "score": {
             "counts": {
               "total": 10,
-              "match": 5,
+              "match": 6,
               "correct_null": 0,
               "missing": 0,
               "hallucination": 0,
-              "mismatch": 5,
+              "mismatch": 4,
               "grounded": 10,
               "ungrounded": 0,
               "missing_required": 0,
@@ -11736,7 +11736,7 @@
               "email": {
                 "expected": "ewhitfield@example.net",
                 "actual": "eWhitfield@example.net",
-                "outcome": "mismatch",
+                "outcome": "match",
                 "flags": [
                   "grounded"
                 ],

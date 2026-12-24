@@ -583,8 +583,10 @@ def render_eval_page(data: dict[str, Any]) -> str:
         "",
         "## Metric definitions",
         "",
-        "- `match`: expected value equals extracted value under the harness's",
-        "  numeric tolerance, case-insensitive enum comparison, and text normalization.",
+        "- `match`: expected value equals extracted value under the shared",
+        "  field-level scorer's rules: case-insensitive whitespace-normalized text,",
+        "  numeric/currency tolerance, parsed calendar dates, case-insensitive enums,",
+        "  and order-insensitive list matching.",
         "- `correct_null`: both expected and extracted are absent, matching ground truth.",
         "- `missing`, `hallucination`, `mismatch`: value absent when present,",
         "  present when absent, or present but different.",
@@ -610,8 +612,8 @@ def render_eval_page(data: dict[str, Any]) -> str:
         (
             "- **PNG field errors are shared OCR issues.** On "
             f"{', '.join(f'`{item}`' for item in shared_png_docs)}, the mismatched "
-            "fields are identical across all three variants, reflecting OCR spacing, "
-            "case, and recognition failures. All four missed line-item cells are PNG "
+            "fields are identical across all three variants, reflecting OCR spacing "
+            "and recognition failures. All four missed line-item cells are PNG "
             "product-name spacing errors."
         ),
         f"- **Call-to-call variance.** {form_variance_text}",
