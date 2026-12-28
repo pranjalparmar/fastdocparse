@@ -485,28 +485,29 @@ def schema_from_text(
     names and types from your description, and a wrong guess here affects every
     document you later run against this schema.
     """
-    if from_file is not None and description is not None:
-        typer.echo("Provide either an inline description or --from-file, not both.", err=True)
-        raise typer.Exit(code=1)
-    if from_file is None and description is None:
-        typer.echo("Provide an inline description or --from-file.", err=True)
-        raise typer.Exit(code=1)
-
     if from_file is not None:
+        if description is not None:
+            typer.echo("Provide either an inline description or --from-file, not both.", err=True)
+            raise typer.Exit(code=1)
         try:
-            description = from_file.read_text(encoding="utf-8-sig")
+            text = from_file.read_text(encoding="utf-8-sig")
         except (OSError, UnicodeError) as e:
             typer.echo(f"Could not read description file: {e}", err=True)
             raise typer.Exit(code=1)
-        if not description.strip():
+        if not text.strip():
             typer.echo("Description file must not be empty.", err=True)
             raise typer.Exit(code=1)
+    else:
+        if description is None:
+            typer.echo("Provide an inline description or --from-file.", err=True)
+            raise typer.Exit(code=1)
+        text = description
 
     _check_llm_credentials(base_url, api_key)
 
     client = LLMClient(base_url=base_url, api_key=api_key, model=model)
     try:
-        doc_schema = compile_schema_from_description(description, client)
+        doc_schema = compile_schema_from_description(text, client)
     except (ValueError, LLMClientError) as e:
         typer.echo(f"Could not generate a schema: {e}", err=True)
         raise typer.Exit(code=1)
