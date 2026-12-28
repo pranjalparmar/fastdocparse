@@ -60,6 +60,15 @@ fastdocparse schema-from-text \
 
 This makes one LLM call, writes `schemas/my_invoice.json`, and prints a confirmation. **Open the file and check it before using it for real extraction.** The LLM is guessing field names/types from your wording, and a wrong guess here will affect every document you run against this schema afterward.
 
+For longer descriptions, save the text in a UTF-8 file and use `--from-file`:
+
+```bash
+fastdocparse schema-from-text --from-file description.txt --output schemas/my_invoice.json
+```
+
+Provide either an inline description or `--from-file`, not both.
+The description file must contain non-whitespace text.
+
 ### A.2 Run extraction
 
 ```bash
