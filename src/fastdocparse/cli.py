@@ -472,11 +472,12 @@ def inspect(
 
 @app.command(name="schema-from-text")
 def schema_from_text(
-    description: str = typer.Argument(..., help="Plain-English description of the fields you want extracted, e.g. \"invoice number, total price, and a list of line items with product name and quantity\"."),
+    description: str | None = typer.Argument(None, help="Plain-English description of the fields you want extracted, e.g. \"invoice number, total price, and a list of line items with product name and quantity\". Alternatively, use --from-file to read the description from a text file."),
     output: Path = typer.Option(..., "--output", "-o", help="Where to save the generated schema (.json)."),
     model: str = typer.Option("gpt-4o-mini", "--model", "-m", envvar="FASTDOCPARSE_MODEL", help="Model name, e.g. gpt-4o-mini, llama3."),
     base_url: str | None = typer.Option(None, "--base-url", envvar="FASTDOCPARSE_BASE_URL", help="OpenAI-compatible API base URL. Omit for OpenAI; use e.g. http://localhost:11434/v1 for Ollama."),
     api_key: str | None = typer.Option(None, "--api-key", envvar=["LLM_API_KEY", "OPENAI_API_KEY"], help="API key. Not needed for local Ollama."),
+    from_file: Path | None = typer.Option(None, "--from-file", help="Read the description from a text file."),
 ):
     """Turn a plain-English description of the fields you want into a schema file.
 
@@ -484,11 +485,29 @@ def schema_from_text(
     names and types from your description, and a wrong guess here affects every
     document you later run against this schema.
     """
+    if from_file is not None:
+        if description is not None:
+            typer.echo("Provide either an inline description or --from-file, not both.", err=True)
+            raise typer.Exit(code=1)
+        try:
+            text = from_file.read_text(encoding="utf-8-sig")
+        except (OSError, UnicodeError) as e:
+            typer.echo(f"Could not read description file: {e}", err=True)
+            raise typer.Exit(code=1)
+        if not text.strip():
+            typer.echo("Description file must not be empty.", err=True)
+            raise typer.Exit(code=1)
+    else:
+        if description is None:
+            typer.echo("Provide an inline description or --from-file.", err=True)
+            raise typer.Exit(code=1)
+        text = description
+
     _check_llm_credentials(base_url, api_key)
 
     client = LLMClient(base_url=base_url, api_key=api_key, model=model)
     try:
-        doc_schema = compile_schema_from_description(description, client)
+        doc_schema = compile_schema_from_description(text, client)
     except (ValueError, LLMClientError) as e:
         typer.echo(f"Could not generate a schema: {e}", err=True)
         raise typer.Exit(code=1)

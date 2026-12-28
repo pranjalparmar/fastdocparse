@@ -11,6 +11,7 @@ Dates are the PyPI upload dates, which are what a user upgrading actually sees.
 
 ### Added
 
+- `fastdocparse schema-from-text --from-file` to read the description from a UTF-8 file ([#91]).
 - `fastdocparse extract --max-pages` to cap how much of a document is read ([#46]).
 - An offline field-level scoring harness in `benchmarks/extraction/score.py`
   (`score_extraction`, `format_summary_table`, and a CLI) that compares
@@ -133,6 +134,7 @@ Dates are the PyPI upload dates, which are what a user upgrading actually sees.
 [#53]: https://github.com/pranjalparmar/fastdocparse/pull/53
 [#82]: https://github.com/pranjalparmar/fastdocparse/issues/82
 [#63]: https://github.com/pranjalparmar/fastdocparse/issues/63
+[#91]: https://github.com/pranjalparmar/fastdocparse/issues/91
 [#83]: https://github.com/pranjalparmar/fastdocparse/issues/83
 [Unreleased]: https://github.com/pranjalparmar/fastdocparse/compare/v0.3.0...HEAD
 [0.3.0]: https://github.com/pranjalparmar/fastdocparse/releases/tag/v0.3.0
