@@ -1,0 +1,12 @@
+{
+  "full_name": "Marcus Delgado",
+  "date_of_birth": "2004-02-19",
+  "email": "m.delgado@example.org",
+  "phone": "(617) 555-0198",
+  "street_address": "19 Hemenway St, Apt 4",
+  "city": "Boston",
+  "postal_code": "02115",
+  "membership_type": "student",
+  "start_date": "2025-09-01",
+  "emergency_contact_name": null
+}

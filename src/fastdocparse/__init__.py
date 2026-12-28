@@ -18,6 +18,7 @@ from .grounding import (
     numeric_sum_rule,
     validate_field_constraints,
 )
+from .ingest import IngestedDocument
 from .llm_client import LLMClient, LLMClientError
 from .parser import (
     DocumentParser,
@@ -49,6 +50,7 @@ __all__ = [
     "Field",
     "FieldResult",
     "InMemoryCache",
+    "IngestedDocument",
     "Issue",
     "LLMClient",
     "LLMClientError",

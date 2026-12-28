@@ -1,0 +1,12 @@
+{
+  "full_name": "Priya Raman",
+  "date_of_birth": "1991-07-08",
+  "email": "priya.raman@example.com",
+  "phone": "(503) 555-0142",
+  "street_address": "2847 SE Clinton St",
+  "city": "Portland",
+  "postal_code": "97202",
+  "membership_type": "family",
+  "start_date": "2025-05-01",
+  "emergency_contact_name": "Arjun Raman"
+}

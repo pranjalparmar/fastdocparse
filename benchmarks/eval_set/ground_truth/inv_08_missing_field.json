@@ -1,0 +1,26 @@
+{
+  "invoice_number": "2025-118",
+  "invoice_date": "2025-10-30",
+  "exporter_name": "Tamsin Okafor Design Studio",
+  "exporter_address": "51 Wexford Court, Austin, TX 78704, USA",
+  "importer_name": "Brightwater Marketing",
+  "importer_address": null,
+  "currency": "USD",
+  "total_price": 2122.6,
+  "line_items": [
+    {
+      "product_name": "Consulting Hours",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 95.0,
+      "quantity": 18
+    },
+    {
+      "product_name": "Travel Expenses",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 412.6,
+      "quantity": 1
+    }
+  ]
+}

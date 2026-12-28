@@ -128,6 +128,32 @@ def test_check_substring_passes_date_flag_into_lists():
 @pytest.mark.parametrize(
     "value, source",
     [
+        ("2025-06-12", "Invoice date: 12.06.2025"),
+        ("2025-01-15", "Date: 15-Jan-2025"),
+        ("2025-12-06", "Date: 06.12.2025"),
+        ("2021-04-22", "Shipped 22-Apr-2021"),
+        ("2025-04-22", "Shipped 22/04/2025"),
+    ],
+)
+def test_check_substring_grounds_printed_date_formats(value, source):
+    assert check_substring(value, source, date=True) is True
+
+
+@pytest.mark.parametrize(
+    "value, source",
+    [
+        ("2025-06-13", "Invoice date: 12.06.2025"),
+        ("2025-01-16", "Date: 15-Jan-2025"),
+        ("2025-12-05", "Date: 06.12.2025"),
+    ],
+)
+def test_check_substring_rejects_wrong_printed_dates(value, source):
+    assert check_substring(value, source, date=True) is False
+
+
+@pytest.mark.parametrize(
+    "value, source",
+    [
         ("100000", "Total 1,000.00"),
         ("12", "1.2"),
         ("12", "1/2"),

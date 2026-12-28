@@ -83,7 +83,7 @@ def test_scanned_pdf_ocr_fallback_processes_all_configured_pages():
             side_effect=["first page text", "second page text"],
         ) as ocr,
     ):
-        text = _ingest_pdf(b"dummy_pdf", structured_mode=False, config=config)
+        ingested = _ingest_pdf(b"dummy_pdf", structured_mode=False, config=config)
 
     render_pages.assert_called_once_with(
         b"dummy_pdf",
@@ -95,7 +95,384 @@ def test_scanned_pdf_ocr_fallback_processes_all_configured_pages():
         b"page-one",
         b"page-two",
     ]
-    assert text == "first page text\n\nsecond page text"
+    assert ingested.text == "first page text\n\nsecond page text"
+    assert ingested.source == "pdf_ocr"
+    assert ingested.parsed is None
+
+
+def test_pdf_ingestion_uses_structured_parse_when_configured():
+    config = ExtractionConfig(structured_pdf=True)
+    parsed_document = MagicMock()
+
+    with (
+        patch("fastdocparse.parser.parse_pdf_document", return_value=parsed_document) as parse_pdf,
+        patch(
+            "fastdocparse.parser.parsed_document_to_markdown",
+            return_value="Invoice INV-42 with enough text to avoid fallback.",
+        ) as render_markdown,
+        patch("fastdocparse.parser.extract_text_from_pdf") as legacy_text,
+    ):
+        ingested = _ingest_pdf(b"pdf-bytes", structured_mode=False, config=config)
+
+    parse_pdf.assert_called_once_with(
+        b"pdf-bytes",
+        max_pages=config.max_pages,
+        ocr_min_confidence=config.ocr_min_confidence,
+        ocr_scans=False,
+    )
+    render_markdown.assert_called_once_with(parsed_document, structured_mode=False)
+    legacy_text.assert_not_called()
+    assert ingested.text == "Invoice INV-42 with enough text to avoid fallback."
+    assert ingested.parsed is parsed_document
+    assert ingested.source == "pdf_structured"
+
+
+def test_pdf_ingestion_falls_back_to_legacy_path_when_structured_render_is_short():
+    config = ExtractionConfig(structured_pdf=True)
+    parsed_document = MagicMock()
+
+    with (
+        patch("fastdocparse.parser.parse_pdf_document", return_value=parsed_document) as parse_pdf,
+        patch(
+            "fastdocparse.parser.parsed_document_to_markdown",
+            return_value="",
+        ) as render_markdown,
+        patch(
+            "fastdocparse.parser.extract_text_from_pdf",
+            return_value="Invoice INV-42 with enough text to avoid fallback.",
+        ) as legacy_text,
+    ):
+        ingested = _ingest_pdf(b"pdf-bytes", structured_mode=False, config=config)
+
+    parse_pdf.assert_called_once()
+    render_markdown.assert_called_once_with(parsed_document, structured_mode=False)
+    legacy_text.assert_called_once()
+    assert ingested.text == "Invoice INV-42 with enough text to avoid fallback."
+    assert ingested.parsed is None
+    assert ingested.source == "pdf_text"
+    assert "shorter than 30 characters" in ingested.diagnostics["structured_fallback"]
+
+
+def test_pdf_ingestion_ignores_structured_parse_when_not_configured():
+    config = ExtractionConfig()
+    with (
+        patch("fastdocparse.parser.parse_pdf_document") as parse_pdf,
+        patch("fastdocparse.parser.parsed_document_to_markdown") as render_markdown,
+        patch(
+            "fastdocparse.parser.extract_text_from_pdf",
+            return_value="Legacy text with enough length.",
+        ),
+    ):
+        ingested = _ingest_pdf(b"pdf-bytes", structured_mode=False, config=config)
+
+    parse_pdf.assert_not_called()
+    render_markdown.assert_not_called()
+    assert ingested.text == "Legacy text with enough length."
+    assert ingested.source == "pdf_text"
+    assert ingested.parsed is None
+
+
+def test_pdf_ingestion_falls_back_when_structured_parse_raises():
+    config = ExtractionConfig(structured_pdf=True)
+
+    with (
+        patch(
+            "fastdocparse.parser.parse_pdf_document",
+            side_effect=ValueError("cannot parse"),
+        ),
+        patch("fastdocparse.parser.parsed_document_to_markdown") as render_markdown,
+        patch(
+            "fastdocparse.parser.extract_text_from_pdf",
+            return_value="Invoice INV-42 with enough text to avoid fallback.",
+        ),
+    ):
+        ingested = _ingest_pdf(b"pdf-bytes", structured_mode=False, config=config)
+
+    assert ingested.text == "Invoice INV-42 with enough text to avoid fallback."
+    assert ingested.parsed is None
+    assert ingested.source == "pdf_text"
+    assert "parse failed" in ingested.diagnostics["structured_fallback"]
+    render_markdown.assert_not_called()
+
+
+def test_document_parser_ingest_exposes_parsed_document_without_llm_call():
+    from fastdocparse.parsing import ParsedDocument, ParsedElement, ParsedPage
+
+    parsed_document = ParsedDocument(
+        source_format="pdf",
+        pages=[
+            ParsedPage(
+                number=1,
+                width=300,
+                height=200,
+                units="pt",
+                elements=[ParsedElement(type="text_block", text="Invoice INV-42", source="pdf_text")],
+            )
+        ],
+    )
+    mock_client = MagicMock()
+    parser = DocumentParser(
+        client=mock_client,
+        config=ExtractionConfig(structured_pdf=True),
+    )
+
+    with (
+        patch("fastdocparse.parser.parse_pdf_document", return_value=parsed_document),
+        patch(
+            "fastdocparse.parser.parsed_document_to_markdown",
+            return_value="Invoice INV-42 with enough text to avoid fallback.",
+        ),
+    ):
+        ingested = parser.ingest(b"pdf-bytes", structured_mode=False)
+
+    assert ingested.text == "Invoice INV-42 with enough text to avoid fallback."
+    assert ingested.parsed is parsed_document
+    assert ingested.has_structured_parse
+    assert ingested.source == "pdf_structured"
+    mock_client.extract.assert_not_called()
+
+
+def test_extract_meta_reports_ingest_summary():
+    from fastdocparse.parsing import ParsedDocument, ParsedElement, ParsedPage
+    from fastdocparse.result import ExtractionResult
+
+    schema = Schema(name="Test", fields=[Field(name="invoice_number", description="invoice")])
+    mock_client = MagicMock()
+    mock_client.extract.return_value = '{"invoice_number": "INV-42"}'
+    parser = DocumentParser(
+        client=mock_client,
+        config=ExtractionConfig(structured_pdf=True),
+    )
+    parsed_document = ParsedDocument(
+        source_format="pdf",
+        pages=[
+            ParsedPage(
+                number=1,
+                width=300,
+                height=200,
+                units="pt",
+                elements=[
+                    ParsedElement(type="text_block", text="Invoice INV-42", source="pdf_text"),
+                    ParsedElement(type="table", source="pdf_table", children=[]),
+                ],
+            )
+        ],
+    )
+
+    with (
+        patch("fastdocparse.parser.parse_pdf_document", return_value=parsed_document),
+        patch(
+            "fastdocparse.parser.parsed_document_to_markdown",
+            return_value="Invoice INV-42 with enough text to avoid fallback.",
+        ),
+    ):
+        result = parser.extract(b"pdf-bytes", schema)
+
+    assert result["_meta"]["ingest"] == {
+        "source": "pdf_structured",
+        "pages": 1,
+        "elements": 2,
+        "tables": 1,
+    }
+    typed = ExtractionResult.from_raw(result)
+    assert typed.meta.ingest == result["_meta"]["ingest"]
+
+
+def _structured_evidence_fixture():
+    from fastdocparse.parsing import BBox, ParsedDocument, ParsedElement, ParsedPage
+
+    schema = Schema(
+        name="Test",
+        fields=[
+            Field(name="invoice_number", description="invoice"),
+            Field(name="total", description="total", type="number"),
+            Field(name="missing", description="missing"),
+        ],
+    )
+    mock_client = MagicMock()
+    mock_client.extract.return_value = '{"invoice_number": "INV-42", "total": 42.0}'
+    parsed_document = ParsedDocument(
+        source_format="pdf",
+        pages=[
+            ParsedPage(
+                number=1,
+                width=300,
+                height=200,
+                units="pt",
+                elements=[
+                    ParsedElement(
+                        type="text_block",
+                        text="Invoice INV-42",
+                        bbox=BBox(0.1, 0.1, 0.5, 0.15),
+                        source="pdf_text",
+                        id="p1-e1",
+                    ),
+                    ParsedElement(
+                        type="text_block",
+                        text="Total $42.00",
+                        bbox=BBox(0.1, 0.2, 0.5, 0.25),
+                        source="pdf_text",
+                        id="p1-e2",
+                    ),
+                ],
+            )
+        ],
+    )
+    return schema, mock_client, parsed_document
+
+
+def test_extract_includes_per_field_evidence_when_enabled():
+    schema, mock_client, parsed_document = _structured_evidence_fixture()
+    parser = DocumentParser(
+        client=mock_client,
+        config=ExtractionConfig(structured_pdf=True, include_evidence=True),
+    )
+
+    with (
+        patch("fastdocparse.parser.parse_pdf_document", return_value=parsed_document),
+        patch(
+            "fastdocparse.parser.parsed_document_to_markdown",
+            return_value="Invoice INV-42 Total $42.00 with enough text to avoid fallback.",
+        ),
+    ):
+        result = parser.extract(b"pdf-bytes", schema)
+
+    assert result["invoice_number"]["evidence"] == [
+        {
+            "page": 1,
+            "type": "text_block",
+            "source": "pdf_text",
+            "text": "Invoice INV-42",
+            "element_id": "p1-e1",
+            "bbox": {"x0": 0.1, "y0": 0.1, "x1": 0.5, "y1": 0.15},
+        }
+    ]
+    assert result["total"]["evidence"][0]["element_id"] == "p1-e2"
+    assert result["missing"]["evidence"] == []
+
+
+def test_extract_omits_evidence_key_by_default():
+    schema, mock_client, parsed_document = _structured_evidence_fixture()
+    parser = DocumentParser(
+        client=mock_client,
+        config=ExtractionConfig(structured_pdf=True),
+    )
+
+    with (
+        patch("fastdocparse.parser.parse_pdf_document", return_value=parsed_document),
+        patch(
+            "fastdocparse.parser.parsed_document_to_markdown",
+            return_value="Invoice INV-42 Total $42.00 with enough text to avoid fallback.",
+        ),
+    ):
+        result = parser.extract(b"pdf-bytes", schema)
+
+    assert "evidence" not in result["invoice_number"]
+    assert "evidence" not in result["total"]
+    assert "evidence" not in result["missing"]
+
+
+def test_extract_evidence_is_empty_without_structured_parse():
+    schema, mock_client, _ = _structured_evidence_fixture()
+    parser = DocumentParser(
+        client=mock_client,
+        config=ExtractionConfig(include_evidence=True),
+    )
+
+    with patch(
+        "fastdocparse.parser.extract_text_from_pdf",
+        return_value="Invoice INV-42 Total $42.00 with enough text to avoid fallback.",
+    ):
+        result = parser.extract(b"pdf-bytes", schema)
+
+    assert result["invoice_number"]["evidence"] == []
+    assert result["total"]["evidence"] == []
+
+
+def test_structured_extraction_uses_evidence_aware_chunking_and_prompt():
+    from fastdocparse.parsing import ParsedDocument, ParsedElement, ParsedPage
+    from fastdocparse.parsing.markdown import _INFERRED_TABLE_NOTE
+
+    schema = Schema(name="Test", fields=[Field(name="invoice_number", description="invoice")])
+    mock_client = MagicMock()
+    mock_client.extract.return_value = '{"invoice_number": "INV-42"}'
+    rows = [
+        ParsedElement(
+            type="table_row",
+            source="pdf_layout_inference",
+            children=[
+                ParsedElement(type="table_cell", text=f"Item {index}", source="pdf_text"),
+                ParsedElement(type="table_cell", text=f"${index}.00", source="pdf_text"),
+            ],
+        )
+        for index in range(8)
+    ]
+    parsed_document = ParsedDocument(
+        source_format="pdf",
+        pages=[
+            ParsedPage(
+                number=1,
+                width=300,
+                height=200,
+                units="pt",
+                elements=[
+                    ParsedElement(
+                        type="table",
+                        source="pdf_layout_inference",
+                        attributes={"column_headers": ["Description", "Price"]},
+                        children=rows,
+                    )
+                ],
+            )
+        ],
+    )
+    parser = DocumentParser(
+        client=mock_client,
+        config=ExtractionConfig(structured_pdf=True, chunk_max_tokens=45),
+    )
+
+    with (
+        patch("fastdocparse.parser.parse_pdf_document", return_value=parsed_document),
+        patch(
+            "fastdocparse.parser.parsed_document_to_markdown",
+            return_value="Invoice INV-42 with enough text to avoid fallback.",
+        ),
+    ):
+        result = parser.extract(b"pdf-bytes", schema)
+
+    assert result["invoice_number"]["value"] == "INV-42"
+    calls = mock_client.extract.call_args_list
+    assert len(calls) > 1
+    prompt = calls[0].args[0]
+    assert "structured Markdown rendering" in prompt
+    assert "Inferred table" in prompt
+    assert all(call.args[1].startswith("--- PAGE 1 ---") for call in calls)
+    assert all(_INFERRED_TABLE_NOTE in call.args[1] for call in calls)
+
+
+def test_structured_prompt_guidance_is_only_added_when_enabled():
+    from fastdocparse.prompt_compiler import compile_prompt
+
+    schema = Schema(name="Test", fields=[Field(name="invoice_number", description="invoice")])
+    legacy = compile_prompt(schema)
+    structured = compile_prompt(schema, structured=True)
+
+    assert "structured Markdown rendering" not in legacy
+    assert "Inferred table" not in legacy
+    assert "structured Markdown rendering" in structured
+    assert "Inferred table" in structured
+
+
+def test_custom_handler_returning_ingested_document_preserves_parsed_data():
+    from fastdocparse.ingest import IngestedDocument
+
+    ingested_document = IngestedDocument(text="Custom document text", source="custom")
+    parser = DocumentParser(
+        client=MagicMock(),
+        ingestion_handlers={"custom": lambda b, s, c: ingested_document},
+    )
+
+    assert parser.ingest(b"custom-bytes", kind="custom") is ingested_document
 
 
 def test_tc1_4_different_endpoints():

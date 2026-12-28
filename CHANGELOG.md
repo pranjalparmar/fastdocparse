@@ -13,6 +13,20 @@ Dates are the PyPI upload dates, which are what a user upgrading actually sees.
 
 - `fastdocparse schema-from-text --from-file` to read the description from a UTF-8 file ([#91]).
 - `fastdocparse extract --max-pages` to cap how much of a document is read ([#46]).
+- An offline field-level scoring harness in `benchmarks/extraction/score.py`
+  (`score_extraction`, `format_summary_table`, and a CLI) that compares
+  predicted extraction JSON with ground truth: normalized case-insensitive text,
+  numeric/currency and parsed-date matching, order-insensitive list matching by
+  default, missing/extra/null handling, and fastdocparse grounding and
+  `failed_check` shares over non-null fields. The eval-set extraction harness
+  now delegates scoring to it ([#100]).
+
+### Changed
+
+- The committed eval-set extraction A/B report was re-scored with the shared
+  scorer; its case-insensitive text comparison accepts one handwritten-form
+  email capitalization difference, lifting the three variants from 97/97/99 to
+  98/98/100 fields correct.
 
 ### Fixed
 
@@ -24,6 +38,19 @@ Dates are the PyPI upload dates, which are what a user upgrading actually sees.
   so the guard under test never fired and the assertion compared against an
   unrelated credentials error. It now patches `os.access`, which exercises the same
   code path on every platform ([#63]).
+
+### Documentation
+
+- A resume parsing cookbook page, `docs/cookbook/resume-parsing.md`: a resume
+  schema, a synthetic sample resume, and the real output of one extraction run,
+  including what grounding flagged and what it can't check ([#83]).
+- A generated Markdown + SVG benchmark dashboard in `docs/benchmarks/`, covering
+  the eval-set extraction A/B run, FUNSD OCR, CORD v2 receipts, and cTDaR Track B1
+  tables with leaderboards, charts, per-document drilldowns, caveats, a curated
+  status panel, and a JSON submission manifest format. A compact generated
+  dashboard preview in the root `README.md` links to the full dashboard.
+  Regenerate or verify drift with `python benchmarks/dashboard/build.py` /
+  `--check`.
 
 ## [0.3.0] — 2026-09-02
 
@@ -108,5 +135,6 @@ Dates are the PyPI upload dates, which are what a user upgrading actually sees.
 [#82]: https://github.com/pranjalparmar/fastdocparse/issues/82
 [#63]: https://github.com/pranjalparmar/fastdocparse/issues/63
 [#91]: https://github.com/pranjalparmar/fastdocparse/issues/91
+[#83]: https://github.com/pranjalparmar/fastdocparse/issues/83
 [Unreleased]: https://github.com/pranjalparmar/fastdocparse/compare/v0.3.0...HEAD
 [0.3.0]: https://github.com/pranjalparmar/fastdocparse/releases/tag/v0.3.0

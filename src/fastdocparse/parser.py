@@ -12,6 +12,7 @@ import pymupdf
 
 from .cache import Cache, make_cache_key
 from .config import ExtractionConfig
+from .evidence import find_field_evidence
 from .grounding import (
     CrossCheckRule,
     Issue,
@@ -20,9 +21,12 @@ from .grounding import (
     cross_check,
     validate_field_constraints,
 )
+from .ingest import IngestedDocument
 from .json_repair import parse_json_from_llm as _parse_json_from_llm
 from .llm_client import LLMClient
 from .ocr_engine import extract_text_from_image_ocr
+from .parsing import ParsedDocument, parse_pdf_document, parsed_document_to_markdown
+from .parsing.markdown import chunk_parsed_document
 from .pdf_utils import chunk_document_text, extract_text_from_pdf, pdf_to_page_images
 from .prompt_compiler import compile_prompt
 from .schema import Schema
@@ -102,8 +106,47 @@ def _merge_extracted_data(results: list[dict[str, Any]], chunks: list[str], sche
 # Ingestion handlers keyed by document kind. To support a new input format
 # (e.g. DOCX), add a handler here and register it — no changes needed to
 # DocumentParser itself.
-def _ingest_pdf(document_bytes: bytes, structured_mode: bool, config: ExtractionConfig) -> str:
-    doc_text = extract_text_from_pdf(document_bytes, max_pages=config.max_pages, structured_mode=structured_mode)
+def _ingest_pdf(document_bytes: bytes, structured_mode: bool, config: ExtractionConfig) -> IngestedDocument:
+    diagnostics: dict[str, Any] = {}
+    parsed_document: ParsedDocument | None = None
+
+    if config.structured_pdf:
+        # Opt-in: prefer the geometry-preserving parse rendered as Markdown.
+        try:
+            parsed_document = parse_pdf_document(
+                document_bytes,
+                max_pages=config.max_pages,
+                ocr_min_confidence=config.ocr_min_confidence,
+                ocr_scans=False,
+            )
+            doc_text = parsed_document_to_markdown(parsed_document, structured_mode=structured_mode)
+        except (OSError, RuntimeError, ValueError) as exc:
+            logger.warning(
+                "Structured PDF parse failed; falling back to the established text/OCR path.",
+                exc_info=True,
+            )
+            diagnostics["structured_fallback"] = f"parse failed: {exc}"
+            parsed_document = None
+        else:
+            if len(doc_text.strip()) >= 30:
+                return IngestedDocument(
+                    text=doc_text,
+                    parsed=parsed_document,
+                    source="pdf_structured",
+                    diagnostics=diagnostics,
+                )
+            # Preserve the established text/OCR path for PDFs whose structured
+            # render contains too little usable text. Do not attach the parse as
+            # evidence when its rendered view is not what extraction will see.
+            diagnostics["structured_fallback"] = "rendered text shorter than 30 characters"
+            parsed_document = None
+
+    doc_text = extract_text_from_pdf(
+        document_bytes,
+        max_pages=config.max_pages,
+        structured_mode=structured_mode,
+    )
+    source = "pdf_text"
     if len(doc_text.strip()) < 30:
         # Scanned PDF: render and OCR the same configured page range as digital PDFs.
         logger.info(
@@ -126,22 +169,36 @@ def _ingest_pdf(document_bytes: bytes, structured_mode: bool, config: Extraction
                 )
                 for page in pages
             )
-    return doc_text
-
-
-def _ingest_image(document_bytes: bytes, structured_mode: bool, config: ExtractionConfig) -> str:
-    return extract_text_from_image_ocr(
-        document_bytes, structured_mode=structured_mode, min_confidence=config.ocr_min_confidence
+            source = "pdf_ocr"
+    return IngestedDocument(
+        text=doc_text,
+        parsed=parsed_document,
+        source=source,
+        diagnostics=diagnostics,
     )
 
 
-INGESTION_HANDLERS: dict[str, Callable[[bytes, bool, ExtractionConfig], str]] = {
+def _ingest_image(document_bytes: bytes, structured_mode: bool, config: ExtractionConfig) -> IngestedDocument:
+    return IngestedDocument(
+        text=extract_text_from_image_ocr(
+            document_bytes,
+            structured_mode=structured_mode,
+            min_confidence=config.ocr_min_confidence,
+        ),
+        source="image_ocr",
+    )
+
+
+IngestionHandler = Callable[[bytes, bool, ExtractionConfig], "str | IngestedDocument"]
+
+
+INGESTION_HANDLERS: dict[str, IngestionHandler] = {
     "pdf": _ingest_pdf,
     "image": _ingest_image,
 }
 
 
-def register_default_ingestion_handler(kind: str, handler: Callable[[bytes, bool, ExtractionConfig], str]) -> None:
+def register_default_ingestion_handler(kind: str, handler: IngestionHandler) -> None:
     """Register a new default ingestion route, e.g. for DOCX/XLSX support, process-wide.
 
     Named distinctly from DocumentParser.register_ingestion_handler() on purpose — that
@@ -166,7 +223,7 @@ class DocumentParser:
         client: LLMClient,
         config: ExtractionConfig | None = None,
         cache: Cache | None = None,
-        ingestion_handlers: dict[str, Callable[[bytes, bool, ExtractionConfig], str]] | None = None,
+        ingestion_handlers: dict[str, IngestionHandler] | None = None,
     ):
         self.client = client
         self.config = config or ExtractionConfig()
@@ -175,9 +232,31 @@ class DocumentParser:
         # after this instance already exists) never affects an instance already in use.
         self._ingestion_handlers = dict(ingestion_handlers) if ingestion_handlers is not None else dict(INGESTION_HANDLERS)
 
-    def register_ingestion_handler(self, kind: str, handler: Callable[[bytes, bool, ExtractionConfig], str]) -> None:
+    def register_ingestion_handler(self, kind: str, handler: IngestionHandler) -> None:
         """Register an ingestion route scoped to this DocumentParser instance only."""
         self._ingestion_handlers[kind] = handler
+
+    def ingest(
+        self,
+        document_bytes: bytes,
+        *,
+        is_image: bool = False,
+        kind: str | None = None,
+        structured_mode: bool = False,
+    ) -> IngestedDocument:
+        """Run an ingestion handler and return its text plus optional parsed document.
+
+        This is the same route ``extract()`` uses. Call it directly when you need
+        the geometry-preserving parse (for example for inspection or evidence
+        mapping) without running schema extraction or an LLM call. Custom handlers
+        that return a plain string are normalized into an ``IngestedDocument``.
+        """
+        resolved_kind = kind or ("image" if is_image else "pdf")
+        handler = self._resolve_handler(resolved_kind)
+        result = handler(document_bytes, structured_mode, self.config)
+        if isinstance(result, IngestedDocument):
+            return result
+        return IngestedDocument(text=result, source=resolved_kind)
 
     def extract(
         self,
@@ -212,7 +291,13 @@ class DocumentParser:
                 logger.info("Cache hit for schema=%r.", schema.name)
                 return cached
 
-        doc_text = handler(document_bytes, structured_mode, self.config)
+        ingested = self.ingest(
+            document_bytes,
+            is_image=is_image,
+            kind=kind,
+            structured_mode=structured_mode,
+        )
+        doc_text = ingested.text
         is_truncated, truncation_reason = self._check_truncation(document_bytes, resolved_kind)
         if is_truncated:
             logger.warning(truncation_reason)
@@ -220,11 +305,35 @@ class DocumentParser:
         if not doc_text.strip():
             raise EmptyDocumentError("Could not extract any text from the document.")
 
-        chunks = chunk_document_text(doc_text, max_tokens=self.config.chunk_max_tokens)
+        parsed_document = (
+            ingested.parsed
+            if ingested is not None and ingested.has_structured_parse
+            else None
+        )
+        if parsed_document is not None:
+            chunks = chunk_parsed_document(
+                parsed_document,
+                max_tokens=self.config.chunk_max_tokens,
+                structured_mode=structured_mode,
+            )
+        else:
+            chunks = chunk_document_text(doc_text, max_tokens=self.config.chunk_max_tokens)
         logger.info("Document split into %d chunk(s) for extraction.", len(chunks))
-        merged_data = self._run_extraction(chunks, schema)
+        merged_data = self._run_extraction(
+            chunks,
+            schema,
+            structured=parsed_document is not None,
+        )
 
-        result = self._build_result(schema, merged_data, doc_text, rules, is_truncated, truncation_reason)
+        result = self._build_result(
+            schema,
+            merged_data,
+            doc_text,
+            rules,
+            is_truncated,
+            truncation_reason,
+            ingested=ingested,
+        )
 
         if cache_key is not None and cache is not None:
             cache.set(cache_key, result)
@@ -248,7 +357,7 @@ class DocumentParser:
         call = functools.partial(self.extract, document_bytes, schema, is_image=is_image, rules=rules, kind=kind)
         return await loop.run_in_executor(None, call)
 
-    def _resolve_handler(self, kind: str) -> Callable[[bytes, bool, ExtractionConfig], str]:
+    def _resolve_handler(self, kind: str) -> IngestionHandler:
         handler = self._ingestion_handlers.get(kind)
         if handler is None:
             raise UnknownIngestionKindError(f"No ingestion handler registered for document kind {kind!r}")
@@ -268,8 +377,14 @@ class DocumentParser:
         except (pymupdf.EmptyFileError, pymupdf.FileDataError, RuntimeError):
             return False, None
 
-    def _run_extraction(self, chunks: list[str], schema: Schema) -> dict[str, Any]:
-        prompt_template = compile_prompt(schema)
+    def _run_extraction(
+        self,
+        chunks: list[str],
+        schema: Schema,
+        *,
+        structured: bool = False,
+    ) -> dict[str, Any]:
+        prompt_template = compile_prompt(schema, structured=structured)
         max_workers = self.config.max_concurrent_chunks
 
         if max_workers <= 1 or len(chunks) <= 1:
@@ -293,6 +408,7 @@ class DocumentParser:
         rules: list | None,
         is_truncated: bool,
         truncation_reason: str | None,
+        ingested: IngestedDocument | None = None,
     ) -> dict[str, Any]:
         issues = cross_check(schema, merged_data, rules) + validate_field_constraints(schema, merged_data)
         issues_by_field: dict[str, list[Issue]] = {}
@@ -310,7 +426,16 @@ class DocumentParser:
                 "truncation_reason": truncation_reason,
             }
         }
+        # Keep the default result shape unchanged for text-only routes. Structured
+        # parse diagnostics are additive and appear only when a parse was actually used.
+        if ingested is not None and ingested.has_structured_parse:
+            final_result["_meta"]["ingest"] = ingested.to_metadata()
         grounding_text = _strip_layout_tags(doc_text)
+        parsed_document = (
+            ingested.parsed
+            if ingested is not None and ingested.has_structured_parse
+            else None
+        )
         for f in schema.fields:
             value = merged_data.get(f.name, None)
             flags = []
@@ -328,10 +453,17 @@ class DocumentParser:
                 if flag not in flags:
                     flags.append(flag)
 
-            final_result[f.name] = {
+            field_result: dict[str, Any] = {
                 "value": value,
                 "confidence": confidence,
                 "flags": flags,
             }
+            if self.config.include_evidence:
+                field_result["evidence"] = find_field_evidence(
+                    value,
+                    f,
+                    parsed_document,
+                )
+            final_result[f.name] = field_result
 
         return final_result

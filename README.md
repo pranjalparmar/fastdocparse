@@ -33,7 +33,15 @@ No extra LLM call for any of this: it's deterministic, string/rule-based validat
 | **[Sparrow](https://github.com/katanaml/sparrow)** (katanaml) | Vision-LLM first (MLX/vLLM/Ollama/Mistral OCR), multi-service platform, API-first | Layout-aware (sees the page), mature, table templates for complex tables | No GPU required, single `pip install`, Pydantic-schema devex vs. raw JSON-string CLI args |
 | **[LangExtract](https://github.com/google/langextract)** (Google) | Text-first, source-grounding (character-offset mapping), few-shot examples required | Real grounding/traceability, brand trust | Purpose-built for documents (OCR routing) vs. text-in/text-out |
 
-**The honest edge:** *fast, cheap, local-model-friendly extraction for clean-to-moderate documents*, not "better than Sparrow at everything." This has not yet been validated with a real head-to-head benchmark ([tracking issue](https://github.com/pranjalparmar/fastdocparse/issues/19)). Treat it as a design goal, not a proven claim, until that lands.
+**The honest edge:** *fast, cheap, local-model-friendly extraction for clean-to-moderate documents*, not "better than Sparrow at everything." Existing in-repo baselines and their scope are documented in the [benchmark dashboard](docs/benchmarks/README.md); the head-to-head comparison is still open ([tracking issue](https://github.com/pranjalparmar/fastdocparse/issues/19)). Treat it as a design goal, not a proven claim, until that lands.
+
+<!-- BEGIN GENERATED BENCHMARK PREVIEW (benchmarks/dashboard/build.py) -->
+## Benchmarks at a glance
+
+[![Benchmark dashboard preview: eval-set extraction, FUNSD OCR, CORD v2 receipts, and cTDaR table detection](https://raw.githubusercontent.com/pranjalparmar/fastdocparse/main/docs/benchmarks/assets/readme-preview.svg)](https://github.com/pranjalparmar/fastdocparse/blob/main/docs/benchmarks/README.md)
+
+Verified in-repo baseline numbers, with scope caveats and per-document drilldowns. **[Open the full benchmark dashboard →](https://github.com/pranjalparmar/fastdocparse/blob/main/docs/benchmarks/README.md)**
+<!-- END GENERATED BENCHMARK PREVIEW -->
 
 ## Two ways to use it
 
@@ -129,6 +137,8 @@ print(result["invoice_number"])  # {'value': 'INV-9011', 'confidence': 'high', '
 - [Getting Started](docs/getting-started.md): step-by-step install, CLI, and API walkthroughs
 - [Schema Guide](docs/schema-guide.md): every field option (`type`, `required`, `pattern`, `enum`, `sub_fields`, few-shot `examples`), for JSON, YAML, and plain-English authoring
 - [Output & Validation](docs/output-format.md): the full result shape, what each confidence flag means, and how to write custom cross-check rules
+- [Cookbook: Resume Parsing](docs/cookbook/resume-parsing.md): an end-to-end worked example on a sample resume, with real output and what grounding did and didn't catch
+- [Benchmark Dashboard](docs/benchmarks/README.md): verified in-repo baseline results, metric definitions, per-document drilldowns, and what's next for the eval set, FUNSD, CORD v2, and cTDaR
 - [Architecture](docs/architecture.md): diagrams of the pipeline, the module dependency graph, and where to plug in a contribution
 - [Build History](docs/build-history.md): how the library was built, phase by phase, and the honest competitive positioning
 - [Roadmap](ROADMAP.md): what's planned or under discussion next
@@ -138,4 +148,4 @@ Want to contribute? Start with [docs/architecture.md](docs/architecture.md) for 
 
 ## Status
 
-Core extraction, grounding, chunking, both CLI/API paths, and real packaging are implemented and tested (83 tests, `pytest -v`). Published on PyPI as [`fastdocparse`](https://pypi.org/project/fastdocparse/). `pip install fastdocparse` installs a working `fastdocparse` command and a proper `fastdocparse.*` import namespace, verified end to end with a clean-virtualenv install straight from the real public index. Not yet done: a hosted API, a real accuracy/latency benchmark. See [ROADMAP.md](ROADMAP.md) for what's next.
+Core extraction, grounding, chunking, both CLI/API paths, and real packaging are implemented and tested (83 tests, `pytest -v`). Published on PyPI as [`fastdocparse`](https://pypi.org/project/fastdocparse/). `pip install fastdocparse` installs a working `fastdocparse` command and a proper `fastdocparse.*` import namespace, verified end to end with a clean-virtualenv install straight from the real public index. Not yet done: a hosted API, a vision-LLM head-to-head comparison, and latency/cost measurements (existing baselines are in the [benchmark dashboard](docs/benchmarks/README.md)). See [ROADMAP.md](ROADMAP.md) for what's next.

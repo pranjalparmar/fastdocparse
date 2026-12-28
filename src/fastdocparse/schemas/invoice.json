@@ -64,8 +64,8 @@
         "currency": "USD",
         "total_price": 100.0,
         "line_items": [
-          { "product_name": "Widget A", "product_description": "Widget A", "hs_code": null, "unit_price": 5.0, "quantity": 10 },
-          { "product_name": "Super Widget", "product_description": "Super Widget", "hs_code": null, "unit_price": 25.0, "quantity": 2 }
+          { "product_name": "Widget A", "product_description": null, "hs_code": null, "unit_price": 5.0, "quantity": 10 },
+          { "product_name": "Super Widget", "product_description": null, "hs_code": null, "unit_price": 25.0, "quantity": 2 }
         ]
       }
     ]

@@ -1,0 +1,33 @@
+{
+  "invoice_number": "SE-7741",
+  "invoice_date": "2025-08-19",
+  "exporter_name": "Sunfield Energy Systems",
+  "exporter_address": "Unit 9, Riverside Park, Bristol BS1 6EZ, United Kingdom",
+  "importer_name": "Atlantic Renewables BV",
+  "importer_address": "Havenweg 31, 3011 AB Rotterdam, Netherlands",
+  "currency": "USD",
+  "total_price": 8774.0,
+  "line_items": [
+    {
+      "product_name": "Solar Panel 400W",
+      "product_description": "Monocrystalline",
+      "hs_code": "8541.43",
+      "unit_price": 165.0,
+      "quantity": 20
+    },
+    {
+      "product_name": "Inverter 5kW",
+      "product_description": "Hybrid, single phase",
+      "hs_code": "8504.40",
+      "unit_price": 720.0,
+      "quantity": 4
+    },
+    {
+      "product_name": "Mounting Rail 2m",
+      "product_description": "Anodised aluminium",
+      "hs_code": "7610.90",
+      "unit_price": 21.0,
+      "quantity": 40
+    }
+  ]
+}

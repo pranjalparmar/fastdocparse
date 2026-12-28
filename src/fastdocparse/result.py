@@ -25,10 +25,13 @@ class FieldResult(BaseModel):
             source text, 'low' otherwise.
         flags: List of status flags, e.g. 'grounded', 'ungrounded',
             'missing_required', 'invalid_format', 'failed_check'.
+        evidence: Optional positioned source elements grounding the value,
+            present when ExtractionConfig.include_evidence is enabled.
     """
     value: Any
     confidence: str
     flags: list[str]
+    evidence: list[dict[str, Any]] | None = None
 
 
 class ExtractionMeta(BaseModel):
@@ -38,9 +41,13 @@ class ExtractionMeta(BaseModel):
         truncated: True if the document exceeded max_pages and was truncated.
         truncation_reason: Human-readable explanation of truncation, or None
             if the document was processed in full.
+        ingest: Summary of the ingestion route, including whether a structured
+            parse was available. None for results produced before this field
+            existed.
     """
     truncated: bool
     truncation_reason: str | None = None
+    ingest: dict[str, Any] | None = None
 
 
 class ExtractionResult(BaseModel):

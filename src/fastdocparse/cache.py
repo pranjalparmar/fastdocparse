@@ -56,7 +56,7 @@ def make_cache_key(
     schema: Schema,
     kind: str,
     config: ExtractionConfig,
-    handler: Callable[..., str],
+    handler: Callable[..., Any],
 ) -> str:
     """Fingerprint a (document, schema, ingestion kind, config, handler) combination.
 

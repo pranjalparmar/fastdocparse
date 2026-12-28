@@ -1,0 +1,96 @@
+{
+  "invoice_number": "FX-55120",
+  "invoice_date": "2025-11-03",
+  "exporter_name": "Ironbridge Fasteners Inc.",
+  "exporter_address": "905 Mill Road, Akron, OH 44308, USA",
+  "importer_name": "Cedar Ridge Hardware",
+  "importer_address": "77 Pine Street, Burlington, VT 05401, USA",
+  "currency": "USD",
+  "total_price": 749.0,
+  "line_items": [
+    {
+      "product_name": "Hex Bolt M8",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 0.18,
+      "quantity": 500
+    },
+    {
+      "product_name": "Hex Nut M8",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 0.06,
+      "quantity": 500
+    },
+    {
+      "product_name": "Washer M8",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 0.03,
+      "quantity": 1000
+    },
+    {
+      "product_name": "Hex Bolt M10",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 0.27,
+      "quantity": 300
+    },
+    {
+      "product_name": "Hex Nut M10",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 0.09,
+      "quantity": 300
+    },
+    {
+      "product_name": "Washer M10",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 0.04,
+      "quantity": 600
+    },
+    {
+      "product_name": "Wood Screw 4x40",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 0.05,
+      "quantity": 2000
+    },
+    {
+      "product_name": "Wood Screw 5x60",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 0.08,
+      "quantity": 1500
+    },
+    {
+      "product_name": "Wall Plug 6 mm",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 0.04,
+      "quantity": 800
+    },
+    {
+      "product_name": "Wall Plug 8 mm",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 0.05,
+      "quantity": 800
+    },
+    {
+      "product_name": "Cable Tie 200 mm",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 0.02,
+      "quantity": 5000
+    },
+    {
+      "product_name": "Cable Tie 300 mm",
+      "product_description": null,
+      "hs_code": null,
+      "unit_price": 0.03,
+      "quantity": 2500
+    }
+  ]
+}
