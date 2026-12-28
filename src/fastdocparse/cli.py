@@ -199,7 +199,7 @@ def extract(
 
 @app.command(name="schema-from-text")
 def schema_from_text(
-    description: str | None = typer.Argument(None, help="Plain-English description of the fields you want extracted, e.g. \"invoice number, total price, and a list of line items with product name and quantity\"."),
+    description: str | None = typer.Argument(None, help="Plain-English description of the fields you want extracted, e.g. \"invoice number, total price, and a list of line items with product name and quantity\". Alternatively, use --from-file to read the description from a text file."),
     output: Path = typer.Option(..., "--output", "-o", help="Where to save the generated schema (.json)."),
     model: str = typer.Option("gpt-4o-mini", "--model", "-m", envvar="FASTDOCPARSE_MODEL", help="Model name, e.g. gpt-4o-mini, llama3."),
     base_url: str | None = typer.Option(None, "--base-url", envvar="FASTDOCPARSE_BASE_URL", help="OpenAI-compatible API base URL. Omit for OpenAI; use e.g. http://localhost:11434/v1 for Ollama."),
@@ -215,20 +215,19 @@ def schema_from_text(
     if from_file is not None and description is not None:
         typer.echo("Provide either an inline description or --from-file, not both.", err=True)
         raise typer.Exit(code=1)
-    elif from_file is not None and description is None:
+    if from_file is None and description is None:
+        typer.echo("Provide an inline description or --from-file.", err=True)
+        raise typer.Exit(code=1)
+
+    if from_file is not None:
         try:
             description = from_file.read_text(encoding="utf-8-sig")
-            if not description.strip():
-                typer.echo("Description file must not be empty.", err=True)
-                raise typer.Exit(code=1)
         except (OSError, UnicodeError) as e:
             typer.echo(f"Could not read description file: {e}", err=True)
             raise typer.Exit(code=1)
-    elif from_file is None and description is not None:
-        pass
-    elif from_file is None and description is None:
-        typer.echo("Provide an inline description or --from-file.", err=True)
-        raise typer.Exit(code=1)
+        if not description.strip():
+            typer.echo("Description file must not be empty.", err=True)
+            raise typer.Exit(code=1)
 
     _check_llm_credentials(base_url, api_key)
 
