@@ -131,6 +131,7 @@ def render_overview_page(data: dict[str, Any], status: dict[str, Any]) -> str:
     ctdar_agg = ctdar["aggregate"]
     ctdar_tables = ctdar_agg["table_detection_iou_0.50"]
     ctdar_cells = ctdar_agg["cell_envelope_iou_0.50"]
+    ctdar_relations = ctdar_agg["official_structure_adjacency_relations_by_cell_iou"]["0.8"]
 
     leaderboard_rows = [
         [
@@ -175,9 +176,9 @@ def render_overview_page(data: dict[str, Any], status: dict[str, Any]) -> str:
             (
                 f"{ctdar_tables['matched']}/{ctdar_tables['reference_tables']} tables; "
                 f"{ctdar_cells['matched']:,}/{ctdar_cells['reference_cells']:,} cells; "
-                f"relation recall 0"
+                f"relation recall {ctdar_relations['recall']:.3f}"
             ),
-            "30-page public training/development sample; single zero baseline — missing capability, not a weak model",
+            "30-page public training/development sample; single offline ruled-grid baseline",
             "[Page](ctdar.md) · [JSON](../../reports/"
             "ctdar-trackb1-baseline.json)",
         ],
@@ -233,8 +234,9 @@ def render_overview_page(data: dict[str, Any], status: dict[str, Any]) -> str:
         "- **These are project diagnostics, not official dataset leaderboard scores.**",
         "  Each benchmark page documents its metric definitions, matching rules, and",
         "  data caveats.",
-        "- **Capability gaps are shown as zeros.** cTDaR scores zero because the",
-        "  current parser emits no table regions or cells for image-only scans.",
+        "- **Known capability gaps are labeled.** cTDaR's offline ruled-line",
+        "  backend recovers ruled tables, while unruled and rule-free historical",
+        "  tables remain a documented gap.",
         "",
         "## Status and what's next",
         "",
@@ -253,8 +255,8 @@ def render_overview_page(data: dict[str, Any], status: dict[str, Any]) -> str:
         "- [CORD v2 receipt baseline](cord-v2.md): test and validation line metrics,",
         "  the rejected validation grouping sweep, failure diagnostics, and all",
         "  200 per-receipt results.",
-        "- [cTDaR Track B1 table baseline](ctdar.md): the zero scanned-table",
-        "  baseline, metric definitions, and per-page counts.",
+        "- [cTDaR Track B1 table baseline](ctdar.md): the offline ruled-line",
+        "  scanned-table baseline, metric definitions, and per-page counts.",
         "- [Submissions and verification](submissions.md): the JSON manifest format",
         "  for future verified model or variant runs.",
         "",

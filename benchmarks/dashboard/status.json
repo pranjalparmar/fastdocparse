@@ -49,8 +49,8 @@
     },
     {
       "area": "Scanned-table recognition (cTDaR)",
-      "status": "known_gap",
-      "summary": "The parser emits no table regions or cells for image-only scans (0/35 tables, 0/8,975 cells in the sample). Closing this needs a separate scanned-table backend, not a prompt change.",
+      "status": "in_progress",
+      "summary": "An offline OpenCV ruled-line backend now detects scanned tables and maps OCR text into cells (23/35 tables and 1,812/8,975 cells in the seeded sample; adjacency relation recall 0.079 @ IoU 0.8). Unruled and rule-free historical tables remain a known gap.",
       "links": [
         { "label": "cTDaR page", "url": "ctdar.md" },
         { "label": "Benchmark notes", "url": "../../benchmarks/ctdar/README.md" }

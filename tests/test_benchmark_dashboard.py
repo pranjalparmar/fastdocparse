@@ -130,9 +130,10 @@ def test_dashboard_pages_state_scope_and_caveats():
     assert f"as of {status['as_of']}" in overview
     assert "Only verified in-repo runs appear here in v1." in overview
     assert "single baseline per split" in overview
-    assert "missing capability, not a weak model" in overview
-    assert "0/35 tables" in overview
-    assert "0/8,975 cells" in overview
+    assert "single offline ruled-grid baseline" in overview
+    assert "23/35 tables" in overview
+    assert "1,812/8,975 cells" in overview
+    assert "relation recall 0.079" in overview
 
     eval_page = _normalized(DOCS / "eval-set.md")
     assert "98/112 (87.5%)" in eval_page
@@ -163,12 +164,12 @@ def test_dashboard_pages_state_scope_and_caveats():
     assert "receipt `0039`" in cord
 
     ctdar = _normalized(DOCS / "ctdar.md")
-    assert "documented capability gap" in ctdar
-    assert "no scanned-table recognition model" in ctdar
+    assert "Offline ruled-grid detector" in ctdar
+    assert "not a comparison with cTDaR leaderboard systems" in ctdar
     assert "not a held-out official test set" in ctdar
     assert "seed 2019" in ctdar
-    assert "0/35" in ctdar
-    assert "0/8,975" in ctdar
+    assert "23/35" in ctdar
+    assert "1,812/8,975" in ctdar
 
     submissions = _normalized(DOCS / "submissions.md")
     assert "verified in-repo runs" in submissions

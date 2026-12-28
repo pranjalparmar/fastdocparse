@@ -4,6 +4,7 @@ from benchmarks.cord.benchmark_grouping_sweep import group_detections
 from benchmarks.cord.benchmark_receipts import _annotation_lines, _grouping_coverage
 from benchmarks.ctdar.benchmark_tables import (
     _counts_to_metrics,
+    _normalize_predicted_cell,
     adjacency_relations,
     official_detection_counts,
     official_structure_counts,
@@ -94,6 +95,25 @@ def test_ctdar_official_polygon_metrics_match_identical_table_and_relations():
     assert structure["reference_relations"] == 1
     assert structure["prediction_relations"] == 1
     assert structure["correct_relations"] == 1
+
+
+def test_ctdar_normalizes_parser_cell_spans_for_adjacency_scoring():
+    parsed_cell = {"row": 1, "column": 2, "row_span": 2, "column_span": 3}
+
+    normalized = _normalize_predicted_cell(parsed_cell)
+
+    assert normalized["start_row"] == 1
+    assert normalized["end_row"] == 2
+    assert normalized["start_column"] == 2
+    assert normalized["end_column"] == 4
+
+    direct = {
+        "start_row": 0,
+        "end_row": 1,
+        "start_column": 0,
+        "end_column": 0,
+    }
+    assert _normalize_predicted_cell(direct)["end_row"] == 1
 
 
 def test_ctdar_zero_prediction_precision_is_undefined_but_recall_is_zero():
