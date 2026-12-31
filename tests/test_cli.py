@@ -302,13 +302,67 @@ def test_schema_from_text_from_file_success(tmp_path):
     messages = mock_client.chat.completions.create.call_args.kwargs["messages"]
     assert description in messages[0]["content"]
 
-def test_schema_from_text_rejects_both_inputs(tmp_path):
+
+def test_schema_from_text_stdin_success(tmp_path):
+    description = 'Extract the invoice number – café.\nInclude the total amount.\n'
+    fake_schema = json.dumps({
+        "name": "Invoice",
+        "fields": [{"name": "invoice_number", "description": "Invoice number", "required": True}],
+    })
+    output_path = tmp_path / "generated.json"
+    mock_client = _mock_openai_returning(fake_schema)
+    with patch("fastdocparse.llm_client.OpenAI", return_value=mock_client):
+        result = runner.invoke(app, [
+            "schema-from-text", "-", "--output", str(output_path), "--api-key", "test-key",
+        ], input=description)
+
+    assert result.exit_code == 0, result.output
+    assert json.loads(output_path.read_text())["name"] == "Invoice"
+    mock_client.chat.completions.create.assert_called_once()
+    messages = mock_client.chat.completions.create.call_args.kwargs["messages"]
+    assert description in messages[0]["content"]
+
+
+@pytest.mark.parametrize("description", ["", " \n\t"])
+def test_schema_from_text_rejects_empty_stdin(tmp_path, description):
+    output_path = tmp_path / "generated.json"
+
+    with patch("fastdocparse.cli.LLMClient") as mock_client:
+        result = runner.invoke(app, [
+            "schema-from-text", "-", "--output", str(output_path),
+        ], input=description)
+
+    assert result.exit_code == 1
+    assert "Description from stdin must not be empty." in result.output
+    mock_client.assert_not_called()
+    assert not output_path.exists()
+
+
+def test_schema_from_text_rejects_unreadable_stdin(tmp_path):
+    output_path = tmp_path / "generated.json"
+
+    with (
+        patch("fastdocparse.cli.typer.get_text_stream", side_effect=OSError("Read failed")),
+        patch("fastdocparse.cli.LLMClient") as mock_client,
+    ):
+        result = runner.invoke(app, [
+            "schema-from-text", "-", "--output", str(output_path),
+        ])
+
+    assert result.exit_code == 1
+    assert "Could not read description from stdin: Read failed" in result.output
+    mock_client.assert_not_called()
+    assert not output_path.exists()
+
+
+@pytest.mark.parametrize("description", ["Extract name", "-"])
+def test_schema_from_text_rejects_both_inputs(tmp_path, description):
     output_path = tmp_path / "generated.json"
 
     with patch("fastdocparse.cli.LLMClient") as mock_client:
         result = runner.invoke(app, [
             "schema-from-text",
-            "Extract name",
+            description,
             "--from-file", str(tmp_path / "description.txt"),
             "--output", str(output_path),
         ])
