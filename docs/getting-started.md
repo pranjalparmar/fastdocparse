@@ -66,8 +66,14 @@ For longer descriptions, save the text in a UTF-8 file and use `--from-file`:
 fastdocparse schema-from-text --from-file description.txt --output schemas/my_invoice.json
 ```
 
-Provide either an inline description or `--from-file`, not both.
-The description file must contain non-whitespace text.
+To pipe a description from another command, use `-` as the description argument:
+
+```bash
+cat description.txt | fastdocparse schema-from-text - --output schemas/my_invoice.json
+```
+
+Provide exactly one input: an inline description, `-` for stdin, or `--from-file`.
+Descriptions read from a file or stdin must contain non-whitespace text.
 
 ### A.2 Run extraction
 
