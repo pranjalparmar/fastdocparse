@@ -472,7 +472,7 @@ def inspect(
 
 @app.command(name="schema-from-text")
 def schema_from_text(
-    description: str | None = typer.Argument(None, help="Plain-English description of the fields you want extracted, e.g. \"invoice number, total price, and a list of line items with product name and quantity\". Alternatively, use --from-file to read the description from a text file."),
+    description: str | None = typer.Argument(None, help="Plain-English description of the fields you want extracted, e.g. \"invoice number, total price, and a list of line items with product name and quantity\". Pass - to read from stdin, or use --from-file to read from a text file."),
     output: Path = typer.Option(..., "--output", "-o", help="Where to save the generated schema (.json)."),
     model: str = typer.Option("gpt-4o-mini", "--model", "-m", envvar="FASTDOCPARSE_MODEL", help="Model name, e.g. gpt-4o-mini, llama3."),
     base_url: str | None = typer.Option(None, "--base-url", envvar="FASTDOCPARSE_BASE_URL", help="OpenAI-compatible API base URL. Omit for OpenAI; use e.g. http://localhost:11434/v1 for Ollama."),
@@ -487,7 +487,7 @@ def schema_from_text(
     """
     if from_file is not None:
         if description is not None:
-            typer.echo("Provide either an inline description or --from-file, not both.", err=True)
+            typer.echo("Provide either a description argument or --from-file, not both.", err=True)
             raise typer.Exit(code=1)
         try:
             text = from_file.read_text(encoding="utf-8-sig")
@@ -497,9 +497,18 @@ def schema_from_text(
         if not text.strip():
             typer.echo("Description file must not be empty.", err=True)
             raise typer.Exit(code=1)
+    elif description == "-":
+        try:
+            text = typer.get_text_stream("stdin").read()
+        except (OSError, UnicodeError) as e:
+            typer.echo(f"Could not read description from stdin: {e}", err=True)
+            raise typer.Exit(code=1)
+        if not text.strip():
+            typer.echo("Description from stdin must not be empty.", err=True)
+            raise typer.Exit(code=1)
     else:
         if description is None:
-            typer.echo("Provide an inline description or --from-file.", err=True)
+            typer.echo("Provide an inline description or --from-file. Use '-' to read from stdin.", err=True)
             raise typer.Exit(code=1)
         text = description
 
